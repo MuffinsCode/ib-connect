@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find Artisans | IB Connect</title>
+  <meta name="description" content="Find trusted artisans and local professionals on IB Connect.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/tailwind.css">
+  <script type="module" src="../assets/js/site-ui.js"></script>
+  <link rel="stylesheet" href="../assets/css/shared-nav.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <script defer src="../assets/js/shared-nav.js"></script>
+</head>
+
+<body class="bg-slate-50 font-body">
+  <header id="directory-header" class="bg-white shadow-sm">
+    <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <nav class="directory-nav" aria-label="Main navigation">
+        <a id="directory-logo" href="../index.html" class="flex items-center gap-2">
+          <i class="fa-solid fa-location-dot text-primary text-2xl"></i>
+          <span class="logo-text">IB Connect</span>
+        </a>
+        <button class="directory-menu-toggle" id="directory-menu-toggle" type="button" aria-label="Toggle navigation"
+          aria-expanded="false">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <div class="directory-nav-links" id="directory-nav-links">
+          <a href="../index.html">Home</a>
+          <a href="../index.html#categories">Categories</a>
+          <a class="active" href="artisans.html">Find a Professional</a>
+          <a href="how-it-works.html">How It Works</a>
+          <a href="contact.html">Contact</a>
+          <a class="btn-outline directory-login" href="professional-login.html">Professional Login</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="directory-hero" class="py-14 sm:py-20">
+      <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+          <span class="section-badge">Trusted Professionals</span>
+          <h1 class="directory-title mt-5">Find the Right Artisan</h1>
+          <p class="directory-description">Browse trusted professionals and find the right person for your next job.</p>
+        </div>
+        <div id="artisan-search" class="directory-search mt-10">
+          <input id="artisan-search-input" type="search" placeholder="Search artisans, businesses or services..."
+            aria-label="Search artisans">
+          <input id="artisan-location-filter" type="search" placeholder="Filter by location..."
+            aria-label="Filter by location">
+          <select id="artisan-category-filter" aria-label="Filter by category">
+            <option value="all">All Categories</option>
+            <option value="electrician">Electrician</option>
+            <option value="plumbing">Plumbing / Plumber</option>
+            <option value="mechanic">Mechanic</option>
+            <option value="photography">Photography / Photographer</option>
+            <option value="fashion designer">Fashion Designer</option>
+            <option value="makeup artist">Makeup Artist</option>
+          </select>
+          <button id="artisan-search-btn" class="btn-primary" type="button"><i class="fa-solid fa-magnifying-glass"></i>
+            Search</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="artisan-results" class="pb-20">
+      <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-7">
+          <h2 class="text-2xl font-heading font-bold">Available Artisans</h2>
+          <span id="artisan-count" class="text-slate-500" aria-live="polite"></span>
+        </div>
+        <div id="artisan-grid" class="directory-artisan-grid">
+          <!-- Artisan cards are rendered by artisans.js -->
+        </div>
+        <p id="artisan-empty-state" class="hidden text-center text-slate-500 py-12">No professionals match your search.
+          Try another service or category.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer">
+
+        <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-12 py-16">
+
+                <!-- Brand -->
+
+                <div>
+
+                    <!-- Footer Logo >>> IB CONNECT -->
+                    <a id="footer-logo" href="../index.html" class="footer-logo">
+
+                        <i class="fa-solid fa-location-dot"></i>
+
+                        IB Connect
+
+                    </a>
+
+                    <p class="footer-description">
+
+                        Connecting you with trusted local
+                        professionals and businesses.
+
+                    </p>
+
+                    <div class="footer-socials">
+
+                        <!-- FACEBOOK -->
+                        <a id="facebook-link" href="#" aria-label="Facebook">
+
+                            <i class="fa-brands fa-facebook-f"></i>
+
+                        </a>
+
+                        <!-- INSTAGRAM -->
+                        <a id="instagram-link" href="#" aria-label="Instagram">
+
+                            <i class="fa-brands fa-instagram"></i>
+
+                        </a>
+
+                        <!-- TWITTER -->
+                        <a id="twitter-link" href="#" aria-label="X">
+
+                            <i class="fa-brands fa-x-twitter"></i>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Platform -->
+
+                <div>
+
+                    <h3 class="footer-heading">
+                        Platform
+                    </h3>
+
+                    <ul class="footer-links">
+
+                        <li>
+                            <a href="../pages/artisans.html">Find an Artisan</a>
+                        </li>
+
+                        <li>
+                            <a href="../index.html#categories">Categories</a>
+                        </li>
+
+                        <li>
+                            <a href="../pages/professional-register.html">Become a Partner</a>
+                        </li>
+
+                        <li>
+                            <a href="../pages/how-it-works.html">How It Works</a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <!-- Company -->
+
+                <div>
+
+                    <h3 class="footer-heading">
+                        Company
+                    </h3>
+
+                    <ul class="footer-links">
+
+                        <li>
+                            <a href="../index.html#why-choose-us">About IB Connect</a>
+                        </li>
+
+                        <li>
+                            <a href="../pages/contact.html">Contact</a>
+                        </li>
+
+                        <li>
+                            <a href="../pages/privacy-policy.html">Privacy Policy</a>
+                        </li>
+
+                        <li>
+                            <a href="../pages/support.html">Support</a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <!-- Contact -->
+
+                <div>
+
+                    <h3 class="footer-heading">
+                        Contact
+                    </h3>
+
+                    <ul class="footer-contact">
+
+                        <li>
+                            <i class="fa-solid fa-location-dot"></i>
+                            Ibadan, Oyo State
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-envelope"></i>
+                            hello@ibconnect.com
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-phone"></i>
+                            +234 813 535 0296
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+
+            <div class="footer-bottom">
+
+                <p>
+                    © <span id="current-year"></span> IB Connect.
+                    All rights reserved.
+                </p>
+
+                <p>
+                    Built for local businesses.
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+  <script src="../assets/js/app.js"></script>
+  <script src="../assets/js/artisans-data.js"></script>
+  <script src="../assets/js/artisans.js"></script>
+  <script>
+    // Navigation is handled centrally by shared-nav.js.
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+  </script>
+</body>
+
+</html>

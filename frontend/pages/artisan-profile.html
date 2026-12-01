@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Artisan Profile | IB Connect</title>
+
+    <meta name="description" content="View a trusted artisan profile on IB Connect.">
+
+    <!-- Google Fonts -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Tailwind -->
+<!-- Main CSS -->
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/site.css">
+
+<link rel="stylesheet" href="../assets/css/tailwind.css">
+<link rel="stylesheet" href="../assets/css/shared-nav.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<script defer src="../assets/js/shared-nav.js"></script>
+</head>
+
+
+<body class="bg-slate-50 font-body">
+
+
+    <!-- =========================================
+         HEADER
+    ========================================== -->
+
+    <header id="profile-header" class="bg-white shadow-sm">
+
+        <div class="max-w-7xl mx-auto px-6">
+
+            <nav class="h-20 flex items-center justify-between">
+
+                <!-- Logo -->
+
+                <a id="profile-logo" href="../index.html" class="flex items-center gap-2">
+
+                    <i class="fa-solid fa-location-dot text-primary text-2xl">
+                    </i>
+
+                    <span class="logo-text">
+                        IB Connect
+                    </span>
+
+                </a>
+
+
+                <!-- Back Button -->
+
+                <a id="profile-back-btn" href="artisans.html" class="btn-outline">
+
+                    <i class="fa-solid fa-arrow-left mr-2">
+                    </i>
+
+                    Back to Artisans
+
+                </a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================================
+         MAIN
+    ========================================== -->
+
+    <main>
+
+        <section id="artisan-profile" class="py-16">
+
+            <div class="max-w-7xl mx-auto px-6">
+
+                <div class="profile-layout">
+
+
+                    <!-- =================================
+                         PROFILE CARD
+                    ================================== -->
+
+                    <article id="profile-main-card" class="profile-main-card">
+
+
+                        <!-- Profile Cover -->
+
+                        <div id="profile-cover" class="profile-cover">
+
+                            <div id="profile-image" class="profile-avatar">
+
+                                <i class="fa-solid fa-user">
+                                </i>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Profile Content -->
+
+                        <div class="profile-content">
+
+
+                            <!-- Category + Verification -->
+
+                            <div class="flex flex-wrap items-center gap-3">
+
+                                <span id="profile-category" class="artisan-category">
+                                </span>
+
+
+                                <span id="profile-verification" class="verified-badge profile-badge">
+
+                                    <i class="fa-solid fa-circle-check">
+                                    </i>
+
+                                    Verified
+
+                                </span>
+
+                            </div>
+
+
+                            <!-- Business Name -->
+
+                            <h1 id="profile-business-name" class="profile-title">
+                            </h1>
+
+
+                            <!-- Rating -->
+
+                            <div class="artisan-rating">
+
+                                <i class="fa-solid fa-star">
+                                </i>
+
+                                <strong id="profile-rating">
+                                </strong>
+
+                                <span id="profile-reviews">
+                                </span>
+
+                            </div>
+
+
+                            <!-- Location -->
+
+                            <p id="profile-location" class="artisan-location">
+
+                                <i class="fa-solid fa-location-dot">
+                                </i>
+
+                                <span></span>
+
+                            </p>
+
+
+                            <!-- Phone -->
+
+                            <p id="profile-phone" class="artisan-location">
+
+                                <i class="fa-solid fa-phone">
+                                </i>
+
+                                <span></span>
+
+                            </p>
+
+
+                            <!-- Divider -->
+
+                            <div class="profile-divider">
+                            </div>
+
+
+                            <!-- About -->
+
+                            <h2 class="profile-section-title">
+
+                                About this professional
+
+                            </h2>
+
+
+                            <p id="profile-description" class="profile-description">
+                            </p>
+
+
+                            <!-- Services -->
+
+                            <h2 class="profile-section-title mt-10">
+
+                                Services
+
+                            </h2>
+
+
+                            <div id="profile-services" class="service-tags">
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- =================================
+                         BOOKING CARD
+                    ================================== -->
+
+                    <aside id="booking-card" class="booking-card">
+
+
+                        <!-- Price -->
+
+                        <div>
+
+                            <span class="booking-label">
+
+                                Starting from
+
+                            </span>
+
+
+                            <strong id="profile-price" class="booking-price">
+                            </strong>
+
+                        </div>
+
+
+                        <!-- Booking Rating -->
+
+                        <div class="booking-rating">
+
+                            <i class="fa-solid fa-star">
+                            </i>
+
+                            <strong id="profile-booking-rating">
+                            </strong>
+
+                            <span id="profile-booking-reviews">
+                            </span>
+
+                        </div>
+
+
+                        <!-- Request Service -->
+
+                        <button id="request-service-btn" type="button" class="btn-primary booking-btn">
+
+                            Request Service
+
+                        </button>
+
+
+                        <!-- Contact -->
+
+                        <button id="contact-artisan-btn" type="button" class="booking-secondary-btn">
+
+                            <i class="fa-regular fa-message">
+                            </i>
+
+                            Contact Artisan
+
+                        </button>
+
+
+                        <!-- Security Note -->
+
+                        <div class="booking-note">
+
+                            <i class="fa-solid fa-shield-halved">
+                            </i>
+
+                            <span>
+
+                                Your request is protected
+                                by IB Connect.
+
+                            </span>
+
+                        </div>
+
+                    </aside>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+<footer id="site-footer" class="site-footer">
+
+        <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-12 py-16">
+
+                <!-- Brand -->
+
+                <div>
+
+                    <!-- Footer Logo >>> IB CONNECT -->
+                    <a id="footer-logo" href="../index.html" class="footer-logo">
+
+                        <i class="fa-solid fa-location-dot"></i>
+
+                        IB Connect
+
+                    </a>
+
+                    <p class="footer-description">
+
+                        Connecting you with trusted local
+                        professionals and businesses.
+
+                    </p>
+
+                    <div class="footer-socials">
+
+                        <!-- FACEBOOK -->
+                        <a id="facebook-link" href="#" aria-label="Facebook">
+
+                            <i class="fa-brands fa-facebook-f"></i>
+
+                        </a>
+
+                        <!-- INSTAGRAM -->
+                        <a id="instagram-link" href="#" aria-label="Instagram">
+
+                            <i class="fa-brands fa-instagram"></i>
+
+                        </a>
+
+                        <!-- TWITTER -->
+                        <a id="twitter-link" href="#" aria-label="X">
+
+                            <i class="fa-brands fa-x-twitter"></i>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Platform -->
+
+                <div>
+
+                    <h3 class="footer-heading">
+                        Platform
+                    </h3>
+
+                    <ul class="footer-links">
+
+                        <li>
+                            <a href="../pages/artisans.html">Find an Artisan</a>
+                        </li>
+
+                        <li>
+                            <a href="../index.html#categories">Categories</a>
+                        </li>
+
+                        <li>
+                            <a href="../pages/professional-register.html">Become a Partner</a>
+                        </li>
+
+                        <li>
+                            <a href="../pages/how-it-works.html">How It Works</a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <!-- Company -->
+
+                <div>
+
+                    <h3 class="footer-heading">
+                        Company
+                    </h3>
+
+                    <ul class="footer-links">
+
+                        <li>
+                            <a href="../index.html#why-choose-us">About IB Connect</a>
+                        </li>
+
+                        <li>
+                            <a href="../pages/contact.html">Contact</a>
+                        </li>
+
+                        <li>
+                            <a href="../pages/privacy-policy.html">Privacy Policy</a>
+                        </li>
+
+                        <li>
+                            <a href="../pages/support.html">Support</a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <!-- Contact -->
+
+                <div>
+
+                    <h3 class="footer-heading">
+                        Contact
+                    </h3>
+
+                    <ul class="footer-contact">
+
+                        <li>
+                            <i class="fa-solid fa-location-dot"></i>
+                            Ibadan, Oyo State
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-envelope"></i>
+                            hello@ibconnect.com
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-phone"></i>
+                            +234 813 535 0296
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+
+            <div class="footer-bottom">
+
+                <p>
+                    © <span id="current-year"></span> IB Connect.
+                    All rights reserved.
+                </p>
+
+                <p>
+                    Built for local businesses.
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- =========================================
+         BOOKING MODAL
+    ========================================== -->
+
+    <div id="booking-modal" class="booking-modal" aria-hidden="true">
+
+
+        <div class="booking-modal-content">
+
+
+            <!-- Close -->
+
+            <button id="close-booking-modal" type="button" class="modal-close" aria-label="Close booking form">
+
+                <i class="fa-solid fa-xmark">
+                </i>
+
+            </button>
+
+
+            <!-- Modal Heading -->
+
+            <span class="section-badge">
+
+                Request a Service
+
+            </span>
+
+
+            <h2 class="modal-title">
+
+                Book
+                <span id="profile-modal-business-name">
+                </span>
+
+            </h2>
+
+
+            <!-- Booking Form -->
+
+            <form id="booking-form" class="booking-form">
+
+
+                <input id="customer-name" name="customerName" type="text" placeholder="Your name" autocomplete="name"
+                    required>
+
+
+                <input id="customer-phone" name="customerPhone" type="tel" placeholder="Phone number" autocomplete="tel"
+                    required>
+
+
+                <input id="service-date" name="serviceDate" type="date" required>
+
+
+                <textarea id="service-description" name="serviceDescription" rows="4"
+                    placeholder="Tell the artisan what you need..." required>
+                </textarea>
+
+
+                <button type="submit" class="btn-primary">
+
+                    Send Request
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================
+         JAVASCRIPT
+    ========================================== -->
+
+    <script src="../assets/js/app.js"></script>
+
+    <script src="../assets/js/artisans-data.js"></script>
+
+    <script src="../assets/js/profile.js"></script>
+
+    <script type="module" src="../assets/js/site-ui.js"></script>
+</body>
+
+</html>

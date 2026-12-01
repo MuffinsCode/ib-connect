@@ -1,0 +1,200 @@
+/* Shared navigation uses the homepage's original navigation styles. */
+#shared-site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 50;
+    background: #fff
+}
+
+#shared-site-header .nav-link {
+    font-size: 1rem;
+    line-height: 1.5
+}
+
+#shared-site-header .nav-link::after {
+    bottom: -8px
+}
+
+#shared-site-header .mobile-menu {
+    display: none
+}
+
+#shared-site-header .mobile-menu.open {
+    display: flex !important
+}
+
+/* The shared header is fixed and 80px tall. Offset inner-page content
+   so every page hero and main section starts below the navigation. */
+#shared-site-header+main {
+    padding-top: 80px;
+}
+
+/* Keep the original desktop navigation visible from 1024px upward. */
+@media(max-width:1023px) {
+
+    header nav>ul,
+    header nav>div {
+        display: none !important
+    }
+
+    header nav>#menu-btn {
+        display: block !important
+    }
+
+    header .mobile-menu {
+        display: none !important
+    }
+
+    header .mobile-menu.open {
+        display: flex !important
+    }
+
+    #shared-site-header .mobile-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        z-index: 60;
+        flex-direction: column;
+        gap: 18px;
+        padding: 22px 24px;
+        background: #fff;
+        box-shadow: 0 12px 22px rgba(15, 23, 42, .12);
+        border-top: 1px solid #e2e8f0
+    }
+
+    #shared-site-header .mobile-menu>a {
+        display: block;
+        color: #1e293b;
+        font-size: 1rem;
+        font-weight: 500
+    }
+
+    #shared-site-header .mobile-menu-actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        padding-top: 8px
+    }
+
+    #shared-site-header .mobile-menu-actions a {
+        font-size: 14px
+    }
+
+}
+
+/* Keep the full desktop navigation readable and prevent wrapping at compact desktop widths. */
+@media (min-width: 1024px) and (max-width: 1161px) {
+    #shared-site-header>div {
+        padding-left: 8px !important;
+        padding-right: 8px !important;
+    }
+
+    #shared-site-header nav {
+        gap: 10px !important;
+    }
+
+    #shared-site-header nav>a {
+        flex-shrink: 0;
+        white-space: nowrap;
+    }
+
+    #shared-site-header .logo-text {
+        font-size: 1.1rem;
+        white-space: nowrap;
+    }
+
+    #shared-site-header nav>ul {
+        gap: 8px !important;
+        flex: 1 1 auto;
+        justify-content: center;
+        min-width: 0;
+        flex-wrap: nowrap;
+    }
+
+    #shared-site-header .nav-link {
+        font-size: 0.9rem !important;
+        line-height: 1.25;
+        white-space: nowrap;
+    }
+
+    #shared-site-header nav>div {
+        gap: 6px !important;
+        flex-shrink: 0;
+    }
+
+    #shared-site-header .btn-outline,
+    #shared-site-header .btn-primary {
+        padding: 7px 8px !important;
+        font-size: 0.75rem !important;
+        white-space: nowrap;
+        border-radius: 8px;
+    }
+}
+
+@media (min-width: 1105px) and (max-width: 1161px) {
+    #shared-site-header nav>ul {
+        gap: 10px !important;
+    }
+
+    #shared-site-header .nav-link {
+        font-size: 0.85rem !important;
+    }
+
+    #shared-site-header nav>div {
+        gap: 7px !important;
+    }
+
+    #shared-site-header .btn-outline,
+    #shared-site-header .btn-primary {
+        font-size: 0.76rem !important;
+        padding-left: 8px !important;
+        padding-right: 8px !important;
+    }
+}
+
+/* Keep the navigation neat and proportionate on medium desktop screens. */
+@media (min-width: 1162px) and (max-width: 1240px) {
+    #shared-site-header > div {
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+    }
+
+    #shared-site-header nav {
+        gap: 14px !important;
+    }
+
+    #shared-site-header nav > ul {
+        gap: 18px !important;
+        flex-wrap: nowrap;
+    }
+
+    #shared-site-header .nav-link {
+        font-size: 0.9rem !important;
+        white-space: nowrap;
+    }
+
+    #shared-site-header nav > div {
+        gap: 10px !important;
+    }
+
+    #shared-site-header .btn-outline,
+    #shared-site-header .btn-primary {
+        padding: 8px 11px !important;
+        font-size: 0.8rem !important;
+        white-space: nowrap;
+    }
+
+    #shared-site-header .logo-text {
+        font-size: 1.15rem;
+        white-space: nowrap;
+    }
+}
+
+@media(min-width:1024px) {
+    #shared-site-header .mobile-menu {
+        display: none !important
+    }
+}

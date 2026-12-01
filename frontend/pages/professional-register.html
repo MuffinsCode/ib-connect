@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description"
+    content="Apply to become an IB Connect professional. Applications should be reviewed before a listing is published.">
+  <title>Professional registration | IB Connect</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/tailwind.css">
+  <script type="module" src="../assets/js/site-ui.js"></script>
+  <script type="module" src="../assets/js/professional-register.js"></script>
+  <link rel="stylesheet" href="../assets/css/shared-nav.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <script defer src="../assets/js/shared-nav.js"></script>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container nav"><a class="brand" href="../index.html">IB <span>Connect</span></a>
+      <nav class="nav-links"><a href="../index.html">Home</a><a href="how-it-works.html">How it works</a><a
+          href="artisans.html">Find professionals</a><a href="contact.html">Contact</a><a
+          href="support.html">Support</a></nav>
+      <div style="display:flex;gap:9px;align-items:center"><a class="btn btn-outline" href="professional-login.html">Log
+          in</a><a class="btn btn-primary" href="professional-register.html">Add your profession</a></div>
+    </div>
+  </header>
+  <main class="professional-register-page">
+    <section class="page-hero register-hero">
+      <div class="container">
+        <div class="eyebrow">Join IB Connect</div>
+        <h1>Put your business in front of local customers.</h1>
+        <p class="lead">Create your professional account and build your business profile. Your listing will be reviewed before it becomes public.</p>
+      </div>
+    </section>
+
+    <section class="section register-section">
+      <div class="container register-layout">
+        <aside class="register-intro">
+          <span class="register-kicker"><i class="fa-solid fa-store"></i> Professional registration</span>
+          <h2>Everything customers need to discover your business.</h2>
+          <p>Share your business details, services and images so customers in Ibadan can understand what you offer.</p>
+          <ul class="register-benefits">
+            <li><i class="fa-solid fa-circle-check"></i> Create and manage your own business profile</li>
+            <li><i class="fa-solid fa-circle-check"></i> Showcase your work with business photos</li>
+            <li><i class="fa-solid fa-circle-check"></i> Get listed after the review process</li>
+          </ul>
+          <div class="register-review-note">
+            <i class="fa-solid fa-shield-halved"></i>
+            <div><strong>Review before publishing</strong><span>New profiles remain unpublished until they have been reviewed and approved by IB Connect.</span></div>
+          </div>
+        </aside>
+
+        <div class="register-form-card">
+          <div class="register-form-heading">
+            <span class="register-step">CREATE YOUR PROFILE</span>
+            <h2>Professional registration</h2>
+            <p>Complete each section. Fields marked <b>*</b> are required.</p>
+          </div>
+
+          <form id="professional-registration-form" class="register-form" novalidate>
+            <fieldset class="register-fieldset">
+              <legend><span>01</span> Account information</legend>
+              <div class="register-fields-grid">
+                <label class="register-field">Full name <b>*</b>
+                  <input name="fullName" type="text" autocomplete="name" placeholder="Your full name" required minlength="2">
+                </label>
+                <label class="register-field">Email address <b>*</b>
+                  <input name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+                </label>
+                <label class="register-field">Phone number <b>*</b>
+                  <input name="phone" type="tel" autocomplete="tel" placeholder="+234 800 000 0000" required>
+                </label>
+                <label class="register-field">WhatsApp number
+                  <input name="whatsapp" type="tel" placeholder="Same as phone if applicable">
+                </label>
+                <label class="register-field">Create password <b>*</b>
+                  <input id="register-password" name="password" type="password" autocomplete="new-password" placeholder="At least 8 characters" minlength="8" required>
+                  <small>Use at least 8 characters.</small>
+                </label>
+                <label class="register-field">Confirm password <b>*</b>
+                  <input id="register-password-confirm" name="confirmPassword" type="password" autocomplete="new-password" placeholder="Enter your password again" minlength="8" required>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="register-fieldset">
+              <legend><span>02</span> Business information</legend>
+              <div class="register-fields-grid">
+                <label class="register-field register-field-full">Business / professional name <b>*</b>
+                  <input name="businessName" type="text" placeholder="Name customers know your business by" required minlength="2">
+                </label>
+                <label class="register-field">Business category <b>*</b>
+                  <select name="category" required>
+                    <option value="">Select your category</option>
+                    <option value="Electrician">Electrical services</option>
+                    <option value="Plumbing">Plumbing</option>
+                    <option value="Carpenter">Carpentry</option>
+                    <option value="Painter">Painting</option>
+                    <option value="Cleaning">Cleaning services</option>
+                    <option value="Automobile">Automobile services</option>
+                    <option value="Makeup Artist">Makeup & beauty</option>
+                    <option value="Fashion Designer">Fashion & tailoring</option>
+                    <option value="Photography">Photography & media</option>
+                    <option value="Education">Education & tutoring</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </label>
+                <label class="register-field">Business location <b>*</b>
+                  <input name="location" type="text" placeholder="Area / neighbourhood, Ibadan" required>
+                </label>
+                <label class="register-field register-field-full">About your business <b>*</b>
+                  <textarea name="description" rows="4" minlength="30" maxlength="600" placeholder="Describe your business, experience and what makes your service useful to customers..." required></textarea>
+                  <small>Write between 30 and 600 characters.</small>
+                </label>
+                <label class="register-field register-field-full">Services you offer <b>*</b>
+                  <textarea name="services" rows="3" placeholder="e.g. House wiring, electrical repairs, installations" required></textarea>
+                  <small>Separate each service with a comma.</small>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="register-fieldset">
+              <legend><span>03</span> Business images</legend>
+              <p class="register-upload-intro">Add clear images that help customers recognise your business and see your work. Images are previewed here; secure uploads will be enabled when the backend is connected.</p>
+              <div class="register-upload-grid">
+                <div class="register-upload-card">
+                  <label class="register-field">Business logo / profile image <b>*</b>
+                    <span class="register-upload-hint">Square image recommended · JPG, PNG or WebP · Max 5MB</span>
+                    <input id="business-profile-image" name="profileImage" type="file" accept="image/jpeg,image/png,image/webp" required>
+                  </label>
+                  <div class="register-image-preview" id="profile-image-preview"><i class="fa-regular fa-image"></i><span>Image preview</span></div>
+                </div>
+                <div class="register-upload-card">
+                  <label class="register-field">Cover image <span class="register-optional">Optional</span>
+                    <span class="register-upload-hint">Wide image recommended · JPG, PNG or WebP · Max 5MB</span>
+                    <input id="business-cover-image" name="coverImage" type="file" accept="image/jpeg,image/png,image/webp">
+                  </label>
+                  <div class="register-image-preview register-cover-preview" id="cover-image-preview"><i class="fa-regular fa-images"></i><span>Cover preview</span></div>
+                </div>
+                <div class="register-upload-card register-field-full">
+                  <label class="register-field">Portfolio / work gallery <span class="register-optional">Optional</span>
+                    <span class="register-upload-hint">Upload up to 6 images · JPG, PNG or WebP · Max 5MB each</span>
+                    <input id="business-gallery-images" name="galleryImages" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+                  </label>
+                  <div class="register-gallery-preview" id="gallery-image-preview"><span>Your selected work images will appear here.</span></div>
+                </div>
+              </div>
+            </fieldset>
+
+            <label class="register-consent"><input name="termsAccepted" type="checkbox" required> <span>I confirm that the information provided is accurate and agree that my business profile may be reviewed by IB Connect before publication. <b>*</b></span></label>
+            <div class="register-submit-area">
+              <button class="btn btn-primary register-submit" type="submit">Submit for review <i class="fa-solid fa-arrow-right"></i></button>
+              <p id="registration-form-message" class="register-form-message" role="status" aria-live="polite"></p>
+              <p class="register-demo-note"><i class="fa-solid fa-circle-info"></i> Frontend setup only: this form does not create an account, upload images or save an application yet. Those features will be connected securely with Firebase.</p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer id="site-footer" class="site-footer">
+
+        <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-12 py-16">
+
+                <!-- Brand -->
+
+                <div>
+
+                    <!-- Footer Logo >>> IB CONNECT -->
+                    <a id="footer-logo" href="../index.html" class="footer-logo">
+
+                        <i class="fa-solid fa-location-dot"></i>
+
+                        IB Connect
+
+                    </a>
+
+                    <p class="footer-description">
+
+                        Connecting you with trusted local
+                        professionals and businesses.
+
+                    </p>
+
+                    <div class="footer-socials">
+
+                        <!-- FACEBOOK -->
+                        <a id="facebook-link" href="#" aria-label="Facebook">
+
+                            <i class="fa-brands fa-facebook-f"></i>
+
+                        </a>
+
+                        <!-- INSTAGRAM -->
+                        <a id="instagram-link" href="#" aria-label="Instagram">
+
+                            <i class="fa-brands fa-instagram"></i>
+
+                        </a>
+
+                        <!-- TWITTER -->
+                        <a id="twitter-link" href="#" aria-label="X">
+
+                            <i class="fa-brands fa-x-twitter"></i>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Platform -->
+
+                <div>
+
+                    <h3 class="footer-heading">
+                        Platform
+                    </h3>
+
+                    <ul class="footer-links">
+
+                        <li>
+                            <a href="../pages/artisans.html">Find an Artisan</a>
+                        </li>
+
+                        <li>
+                            <a href="../index.html#categories">Categories</a>
+                        </li>
+
+                        <li>
+                            <a href="../pages/professional-register.html">Become a Partner</a>
+                        </li>
+
+                        <li>
+                            <a href="../pages/how-it-works.html">How It Works</a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <!-- Company -->
+
+                <div>
+
+                    <h3 class="footer-heading">
+                        Company
+                    </h3>
+
+                    <ul class="footer-links">
+
+                        <li>
+                            <a href="../index.html#why-choose-us">About IB Connect</a>
+                        </li>
+
+                        <li>
+                            <a href="../pages/contact.html">Contact</a>
+                        </li>
+
+                        <li>
+                            <a href="../pages/privacy-policy.html">Privacy Policy</a>
+                        </li>
+
+                        <li>
+                            <a href="../pages/support.html">Support</a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <!-- Contact -->
+
+                <div>
+
+                    <h3 class="footer-heading">
+                        Contact
+                    </h3>
+
+                    <ul class="footer-contact">
+
+                        <li>
+                            <i class="fa-solid fa-location-dot"></i>
+                            Ibadan, Oyo State
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-envelope"></i>
+                            hello@ibconnect.com
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-phone"></i>
+                            +234 813 535 0296
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+
+            <div class="footer-bottom">
+
+                <p>
+                    © <span id="current-year"></span> IB Connect.
+                    All rights reserved.
+                </p>
+
+                <p>
+                    Built for local businesses.
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+</body>
+
+</html>

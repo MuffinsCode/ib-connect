@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description"
+    content="A preview of the founder tools for reviewing applications, monitoring listings and enforcing platform standards.">
+  
+    <title>Founder dashboard | IB Connect</title>
+  
+    <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/tailwind.css">
+  <script type="module" src="../assets/js/site-ui.js"></script>
+  <script defer src="../assets/js/artisans-data.js"></script>
+  <script defer src="../assets/js/founder-admin.js"></script>
+  <link rel="stylesheet" href="../assets/css/shared-nav.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <script defer src="../assets/js/shared-nav.js"></script>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container nav"><a class="brand" href="../index.html">IB <span>Connect</span></a>
+      <nav class="nav-links"><a href="../index.html">Home</a><a href="how-it-works.html">How it works</a><a
+          href="artisans.html">Find professionals</a><a href="contact.html">Contact</a><a
+          href="support.html">Support</a></nav>
+      <div style="display:flex;gap:9px;align-items:center"><a class="btn btn-outline" href="professional-login.html">Log
+          in</a><a class="btn btn-primary" href="professional-register.html">Add your profession</a></div>
+    </div>
+  </header>
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="eyebrow">Platform control centre</div>
+        <h1>Manage IB Connect professionals.</h1>
+        <p class="lead">A preview of the founder tools for reviewing applications, monitoring listings and enforcing
+          platform standards.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <div class="notice">Demo only. Real account suspension, deletion, approval and audit logging require Firebase
+          Authentication, server-side privileged functions and Firestore security rules. Never rely on frontend-only
+          role checks.</div>
+        <div class="grid-cards" style="margin-top:20px">
+          <div class="card">
+            <div class="muted">Total professionals</div>
+            <div class="stat" id="founder-total-count">—</div>
+          </div>
+          <div class="card">
+            <div class="muted">Verified professionals</div>
+            <div class="stat" id="founder-verified-count">—</div>
+          </div>
+          <div class="card">
+            <div class="muted">Pending verification</div>
+            <div class="stat" id="founder-pending-count">—</div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:20px">
+          <h2>Add a professional profile</h2>
+          <p class="muted" style="margin:8px 0 18px">Add a business to the directory. This starter saves profiles in
+            this browser only; Firebase syncing and secure founder access will be added in the backend phase.</p>
+
+          <form id="artisan-admin-form" class="form">
+            <label class="field">Business / professional name<input name="businessName" required maxlength="90"
+                placeholder="e.g. Adewale Electrical Services"></label>
+            <label class="field">Category<input name="category" required maxlength="60"
+                placeholder="e.g. Electrician"></label>
+            <label class="field">Location<input name="location" required maxlength="90"
+                placeholder="e.g. Bodija, Ibadan"></label>
+            <label class="field">WhatsApp number<input name="phone" required inputmode="tel"
+                placeholder="e.g. 2348012345678"></label>
+            <label class="field">Starting price (₦)<input name="price" type="number" min="0" step="1"
+                placeholder="e.g. 5000"></label>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <label class="field">Average rating (0–5)<input name="rating" type="number" min="0" max="5" step="0.1"
+                  value="0" placeholder="e.g. 4.8"></label>
+              <label class="field">Number of reviews<input name="reviews" type="number" min="0" step="1" value="0"
+                  placeholder="e.g. 12"></label>
+            </div>
+            <p class="muted" style="font-size:.85rem;margin-top:-8px">Only enter ratings and review counts supported by
+              genuine customer feedback. Leave both at 0 for a new business.</p>
+            <label class="field">
+
+              Short description
+              <textarea name="description" required maxlength="500"
+                placeholder="Describe the professional and their services">
+              </textarea>
+
+            </label>
+            <label class="field">Services (separate with commas)
+              <input name="services" required placeholder="Repairs, Installation, Maintenance">
+            </label>
+            <label style="display:flex;gap:9px;align-items:center">
+              <input type="checkbox" name="verified"> Mark as
+              verified (only after checks)
+            </label>
+            <button class="btn btn-primary" type="submit">Add professional to directory</button>
+            <p id="artisan-admin-feedback" role="status" class="muted"></p>
+          </form>
+
+        </div>
+
+        <div class="card" style="margin-top:20px">
+          <h2>All professional profiles</h2>
+          <p class="muted" style="margin:8px 0 18px">Manage every profile listed on IB Connect, including default profiles and those added through this dashboard. Changes are saved in this browser for now.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Business</th>
+                  <th>Category</th>
+                  <th>WhatsApp</th>
+                  <th>Rating & reviews</th>
+                  <th>Source</th>
+                  <th>Verification</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="founder-artisan-list">
+                <tr>
+                  <td colspan="7">Loading profiles…</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:20px">
+          <h2>Professional management</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Business</th>
+                  <th>Category</th>
+                  <th>Status</th>
+                  <th>Action preview</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-professional-row>
+                  <td>Sample business</td>
+                  <td>Home services</td>
+                  <td><span data-account-status
+                      class="text-xs font-semibold rounded-full px-3 py-1 bg-green-100 text-green-800">Active</span>
+                  </td>
+                  <td><button class="btn btn-light" data-status-action="Suspended">Suspend demo</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="site-footer" class="site-footer">
+
+        <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-12 py-16">
+
+                <!-- Brand -->
+
+                <div>
+
+                    <!-- Footer Logo >>> IB CONNECT -->
+                    <a id="footer-logo" href="../index.html" class="footer-logo">
+
+                        <i class="fa-solid fa-location-dot"></i>
+
+                        IB Connect
+
+                    </a>
+
+                    <p class="footer-description">
+
+                        Connecting you with trusted local
+                        professionals and businesses.
+
+                    </p>
+
+                    <div class="footer-socials">
+
+                        <!-- FACEBOOK -->
+                        <a id="facebook-link" href="#" aria-label="Facebook">
+
+                            <i class="fa-brands fa-facebook-f"></i>
+
+                        </a>
+
+                        <!-- INSTAGRAM -->
+                        <a id="instagram-link" href="#" aria-label="Instagram">
+
+                            <i class="fa-brands fa-instagram"></i>
+
+                        </a>
+
+                        <!-- TWITTER -->
+                        <a id="twitter-link" href="#" aria-label="X">
+
+                            <i class="fa-brands fa-x-twitter"></i>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Platform -->
+
+                <div>
+
+                    <h3 class="footer-heading">
+                        Platform
+                    </h3>
+
+                    <ul class="footer-links">
+
+                        <li>
+                            <a href="../pages/artisans.html">Find an Artisan</a>
+                        </li>
+
+                        <li>
+                            <a href="../index.html#categories">Categories</a>
+                        </li>
+
+                        <li>
+                            <a href="../pages/professional-register.html">Become a Partner</a>
+                        </li>
+
+                        <li>
+                            <a href="../pages/how-it-works.html">How It Works</a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <!-- Company -->
+
+                <div>
+
+                    <h3 class="footer-heading">
+                        Company
+                    </h3>
+
+                    <ul class="footer-links">
+
+                        <li>
+                            <a href="../index.html#why-choose-us">About IB Connect</a>
+                        </li>
+
+                        <li>
+                            <a href="../pages/contact.html">Contact</a>
+                        </li>
+
+                        <li>
+                            <a href="../pages/privacy-policy.html">Privacy Policy</a>
+                        </li>
+
+                        <li>
+                            <a href="../pages/support.html">Support</a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <!-- Contact -->
+
+                <div>
+
+                    <h3 class="footer-heading">
+                        Contact
+                    </h3>
+
+                    <ul class="footer-contact">
+
+                        <li>
+                            <i class="fa-solid fa-location-dot"></i>
+                            Ibadan, Oyo State
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-envelope"></i>
+                            hello@ibconnect.com
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-phone"></i>
+                            +234 813 535 0296
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+
+            <div class="footer-bottom">
+
+                <p>
+                    © <span id="current-year"></span> IB Connect.
+                    All rights reserved.
+                </p>
+
+                <p>
+                    Built for local businesses.
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>
