@@ -1,3 +1,6 @@
+/* Prevent fallback header flash before shared navigation initializes. */
+body:not(.nav-ready) > header.site-header { visibility: hidden; }
+
 /* Shared navigation uses the homepage's original navigation styles. */
 #shared-site-header {
     position: fixed;

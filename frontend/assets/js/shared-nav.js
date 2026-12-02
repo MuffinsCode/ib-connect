@@ -1,7 +1,10 @@
 // Shared navigation for inner pages. Homepage markup remains the design source.
 (() => {
   const page = location.pathname.split('/').pop() || 'index.html';
-  if (page === 'index.html' || location.pathname.endsWith('/')) return;
+  if (page === 'index.html' || location.pathname.endsWith('/')) {
+    document.body.classList.add('nav-ready');
+    return;
+  }
 
   const header = document.querySelector('header');
   if (!header) return;
@@ -48,6 +51,7 @@
         <a href="artisans.html" class="btn-primary">Find a professional</a>
       </div>
     </div>`;
+  document.body.classList.add('nav-ready');
 })();
 
 // Delegated events keep the menu working even if another page script runs later.
