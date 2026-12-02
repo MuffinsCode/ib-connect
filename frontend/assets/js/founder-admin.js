@@ -28,12 +28,12 @@ document.addEventListener("DOMContentLoaded", () => {
   function render(){
     const items=all();
     list.innerHTML="";
-    if(!items.length){list.innerHTML='<tr><td colspan="7">No professional profiles found.</td></tr>';return;}
+    if(!items.length){list.innerHTML='<tr><td colspan="8">No professional profiles found.</td></tr>';return;}
     items.forEach(item=>{
       const hasReviews=Number(item.reviews)>0;
-      const rating=hasReviews?Number(item.rating).toFixed(1)+" / 5 ("+Number(item.reviews)+" reviews)":"No reviews yet";
+      const rating=hasReviews?Number(item.rating).toFixed(1)+" / 5 · "+Number(item.reviews)+" reviews":"No reviews yet";
       const row=document.createElement("tr");
-      row.innerHTML=`<td>${safe(item.businessName)}</td><td>${safe(item.category)}</td><td>${safe(item.phone)}</td><td>${safe(rating)}</td><td>${safe(item.source)}</td><td><span class="status-badge">${item.verified?"Verified":"Pending verification"}</span></td><td><button class="btn btn-light" type="button" data-edit="${safe(item.id)}" data-source="${safe(item.source)}">Edit</button> <button class="btn btn-light" type="button" data-remove="${safe(item.id)}" data-source="${safe(item.source)}">Remove</button></td>`;
+      row.innerHTML=`<td><strong>${safe(item.businessName)}</strong></td><td>${safe(item.category)}</td><td>${safe(item.location||"—")}</td><td>${safe(rating)}</td><td>${Number(item.views||0).toLocaleString("en-NG")}</td><td><span class="record-badge">${safe(item.source||"Added")}</span></td><td><span class="status-badge">${item.verified?"Verified":"Pending verification"}</span></td><td><div class="founder-row-actions"><button class="founder-action-btn founder-edit-btn" type="button" data-edit="${safe(item.id)}" data-source="${safe(item.source)}">Edit</button><button class="founder-action-btn founder-remove-btn" type="button" data-remove="${safe(item.id)}" data-source="${safe(item.source)}">Remove</button></div></td>`;
       list.appendChild(row);
     });
     const stat=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
@@ -46,7 +46,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const profile=all().find(item=>String(item.id)===String(id)&&item.source===source);
     if(!profile)return;
     editingId=String(profile.id);editingSource=source;
-    for(const field of ["businessName","category","location","phone","price","rating","reviews","description"])if(form.elements[field])form.elements[field].value=profile[field]??(field==="rating"||field==="reviews"?0:"");
+    for(const field of ["businessName","category","location","phone","price","rating","reviews","views","description"])if(form.elements[field])form.elements[field].value=profile[field]??(["rating","reviews","views"].includes(field)?0:"");
     form.elements.services.value=Array.isArray(profile.services)?profile.services.join(", "):(profile.services||"");
     form.elements.verified.checked=Boolean(profile.verified);
     setMode(true);
@@ -60,10 +60,10 @@ document.addEventListener("DOMContentLoaded", () => {
     let phone=String(data.get("phone")||"").replace(/\D/g,"");
     if(phone.startsWith("0"))phone="234"+phone.slice(1);
     if(!phone.startsWith("234")||phone.length<13||phone.length>14){if(feedback)feedback.textContent="Enter a valid Nigerian WhatsApp number, e.g. 2348012345678.";return;}
-    const rating=Number(data.get("rating")||0),reviews=Number(data.get("reviews")||0);
-    if(!Number.isFinite(rating)||rating<0||rating>5||!Number.isInteger(reviews)||reviews<0){if(feedback)feedback.textContent="Enter a rating between 0 and 5 and a whole-number review count.";return;}
+    const rating=Number(data.get("rating")||0),reviews=Number(data.get("reviews")||0),views=Number(data.get("views")||0);
+    if(!Number.isFinite(rating)||rating<0||rating>5||!Number.isInteger(reviews)||reviews<0||!Number.isInteger(views)||views<0){if(feedback)feedback.textContent="Enter a rating between 0 and 5, and whole-number counts for reviews and views.";return;}
     if((reviews===0&&rating!==0)||(reviews>0&&rating===0)){if(feedback)feedback.textContent="A rating and review count must go together. Use 0 for both when there are no genuine reviews yet.";return;}
-    const profileData={businessName:String(data.get("businessName")||"").trim(),category:String(data.get("category")||"").trim(),location:String(data.get("location")||"").trim(),phone,price:Number(data.get("price")||0),rating,reviews,verified:data.get("verified")==="on",description:String(data.get("description")||"").trim(),services:String(data.get("services")||"").split(",").map(v=>v.trim()).filter(Boolean)};
+    const profileData={businessName:String(data.get("businessName")||"").trim(),category:String(data.get("category")||"").trim(),location:String(data.get("location")||"").trim(),phone,price:Number(data.get("price")||0),rating,reviews,views,verified:data.get("verified")==="on",description:String(data.get("description")||"").trim(),services:String(data.get("services")||"").split(",").map(v=>v.trim()).filter(Boolean)};
     if(editingId!==null){
       const key=editingSource==="Default"?keys.overrides:keys.added;
       const items=read(key),index=items.findIndex(item=>String(item.id)===editingId);

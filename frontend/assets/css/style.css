@@ -2241,3 +2241,462 @@ button {
   .directory-artisan-content { padding: 13px; }
   .directory-footer-grid { grid-template-columns: 1fr; }
 }
+
+/* Founder dashboard: responsive layout and contained data tables. */
+.founder-dashboard-page {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+.founder-dashboard-page main,
+.founder-dashboard-page main .container,
+.founder-dashboard-page .card,
+.founder-dashboard-page .form,
+.founder-dashboard-page .grid,
+.founder-dashboard-page .grid-cards {
+  min-width: 0;
+  max-width: 100%;
+}
+.founder-dashboard-page .grid-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 16px;
+}
+.founder-dashboard-page .form input:not([type="checkbox"]),
+.founder-dashboard-page .form select,
+.founder-dashboard-page .form textarea {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+.founder-dashboard-page .table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.founder-dashboard-page .table-wrap table {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+}
+.founder-dashboard-page .table-wrap th,
+.founder-dashboard-page .table-wrap td {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  vertical-align: top;
+}
+.founder-dashboard-page .btn {
+  max-width: 100%;
+  white-space: normal;
+}
+@media (max-width: 640px) {
+  .founder-dashboard-page .page-hero h1 { font-size: clamp(1.8rem, 8vw, 2.5rem); }
+  .founder-dashboard-page .section { padding-top: 28px; padding-bottom: 36px; }
+  .founder-dashboard-page .card { padding: 18px; }
+  .founder-dashboard-page .grid-cards { grid-template-columns: 1fr; }
+  .founder-dashboard-page .form .grid { grid-template-columns: 1fr; }
+  .founder-dashboard-page .table-wrap table { min-width: 640px; }
+  .founder-dashboard-page footer .footer-grid { grid-template-columns: 1fr; }
+}
+
+/* ===================================================
+   FOUNDER DASHBOARD — FORM AND RESPONSIVE LAYOUT
+=================================================== */
+.founder-dashboard-page .container {
+  width: min(100% - 40px, 1180px);
+  margin-inline: auto;
+}
+.founder-dashboard-page .section > .container {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.founder-dashboard-page .card {
+  min-width: 0;
+  padding: clamp(20px, 3vw, 32px);
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  box-shadow: 0 8px 28px rgba(15, 23, 42, .055);
+}
+.founder-dashboard-page .card h2 {
+  margin: 0;
+  color: #1e293b;
+  font-size: clamp(1.15rem, 2vw, 1.4rem);
+  line-height: 1.35;
+  font-weight: 750;
+}
+.founder-dashboard-page .form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 24px;
+}
+.founder-dashboard-page .form > .field {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 9px;
+  min-width: 0;
+  color: #334155;
+  font-size: .92rem;
+  font-weight: 650;
+}
+.founder-dashboard-page .form > .field input,
+.founder-dashboard-page .form > .field select,
+.founder-dashboard-page .form > .field textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 12px 14px;
+  color: #1e293b;
+  background: #fff;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  outline: none;
+  font: 400 .95rem/1.5 Inter, sans-serif;
+  box-shadow: 0 1px 2px rgba(15,23,42,.035);
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+.founder-dashboard-page .form > .field textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+.founder-dashboard-page .form > .field input::placeholder,
+.founder-dashboard-page .form > .field textarea::placeholder {
+  color: #94a3b8;
+}
+.founder-dashboard-page .form > .field input:focus,
+.founder-dashboard-page .form > .field select:focus,
+.founder-dashboard-page .form > .field textarea:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37,99,235,.12);
+}
+.founder-dashboard-page .form > .grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  min-width: 0;
+}
+.founder-dashboard-page .form > .grid .field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+  color: #334155;
+  font-size: .92rem;
+  font-weight: 650;
+}
+.founder-dashboard-page .form > label:has(input[type="checkbox"]) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #475569;
+  font-size: .9rem;
+  font-weight: 500;
+}
+.founder-dashboard-page .form input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  accent-color: #2563eb;
+}
+.founder-dashboard-page .form > button,
+.founder-dashboard-page .form > #artisan-admin-feedback {
+  justify-self: start;
+}
+.founder-dashboard-page .form > button {
+  min-height: 46px;
+  padding: 11px 20px;
+}
+.founder-dashboard-page .form > #artisan-admin-feedback {
+  margin: 0;
+  align-self: center;
+}
+.founder-dashboard-page .table-wrap {
+  margin-top: 18px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+.founder-dashboard-page .table-wrap table {
+  min-width: 760px;
+}
+.founder-dashboard-page .table-wrap th,
+.founder-dashboard-page .table-wrap td {
+  padding: 13px 15px;
+  border-bottom: 1px solid #e2e8f0;
+  text-align: left;
+}
+.founder-dashboard-page .table-wrap th {
+  background: #f8fafc;
+  color: #475569;
+  font-size: .78rem;
+  font-weight: 700;
+}
+.founder-dashboard-page .table-wrap td {
+  color: #334155;
+  font-size: .86rem;
+}
+@media (max-width: 900px) {
+  .founder-dashboard-page .container { width: min(100% - 32px, 1180px); }
+  .founder-dashboard-page .grid-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .founder-dashboard-page .container { width: min(100% - 28px, 1180px); }
+  .founder-dashboard-page .section > .container { gap: 16px; }
+  .founder-dashboard-page .card { padding: 18px 16px; border-radius: 14px; }
+  .founder-dashboard-page .form { grid-template-columns: 1fr; gap: 17px; margin-top: 20px; }
+  .founder-dashboard-page .form > .grid { grid-template-columns: 1fr; }
+  .founder-dashboard-page .form > button { width: 100%; }
+  .founder-dashboard-page .grid-cards { grid-template-columns: 1fr; }
+}
+
+/* ===================================================
+   FOUNDER DASHBOARD — VISUAL POLISH
+=================================================== */
+
+/* Give the fixed shared navbar more breathing room before the hero. */
+.founder-dashboard-page main {
+  padding-top: 108px;
+}
+.founder-dashboard-page .page-hero {
+  margin-bottom: 8px;
+}
+
+/* Color-coded overview cards. */
+.founder-dashboard-page .grid-cards > .card {
+  position: relative;
+  overflow: hidden;
+  padding: 24px 26px;
+  border: 1px solid transparent;
+  border-radius: 18px;
+  box-shadow: 0 10px 26px rgba(30, 64, 175, .07);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.founder-dashboard-page .grid-cards > .card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 32px rgba(30, 64, 175, .11);
+}
+.founder-dashboard-page .grid-cards > .card:nth-child(1) {
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+  border-color: #bfdbfe;
+}
+.founder-dashboard-page .grid-cards > .card:nth-child(2) {
+  background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+  border-color: #a7f3d0;
+}
+.founder-dashboard-page .grid-cards > .card:nth-child(3) {
+  background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+  border-color: #fed7aa;
+}
+.founder-dashboard-page .grid-cards > .card .muted {
+  color: #475569;
+  font-weight: 650;
+  font-size: .9rem;
+}
+.founder-dashboard-page .grid-cards > .card .stat {
+  margin-top: 12px;
+  color: #1d4ed8;
+  font-size: clamp(2rem, 4vw, 2.7rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -.04em;
+}
+.founder-dashboard-page .grid-cards > .card:nth-child(2) .stat { color: #047857; }
+.founder-dashboard-page .grid-cards > .card:nth-child(3) .stat { color: #c2410c; }
+
+/* Distinct action buttons in the profiles table. */
+.founder-dashboard-page .founder-row-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.founder-dashboard-page .founder-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 8px 14px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  font-size: .82rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: background .18s ease, color .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+.founder-dashboard-page .founder-action-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 12px rgba(15, 23, 42, .12);
+}
+.founder-dashboard-page .founder-edit-btn {
+  color: #1d4ed8;
+  background: #eff6ff;
+  border-color: #bfdbfe;
+}
+.founder-dashboard-page .founder-edit-btn:hover {
+  color: #fff;
+  background: #2563eb;
+  border-color: #2563eb;
+}
+.founder-dashboard-page .founder-remove-btn {
+  color: #b91c1c;
+  background: #fef2f2;
+  border-color: #fecaca;
+}
+.founder-dashboard-page .founder-remove-btn:hover {
+  color: #fff;
+  background: #dc2626;
+  border-color: #dc2626;
+}
+
+/* Founder dashboard uses the exact shared site footer styles; no footer overrides here. */
+
+@media (max-width: 640px) {
+  .founder-dashboard-page main { padding-top: 96px; }
+  .founder-dashboard-page .grid-cards > .card { padding: 20px; }
+  .founder-dashboard-page .founder-row-actions { gap: 6px; }
+  .founder-dashboard-page .founder-action-btn { min-height: 34px; padding: 7px 11px; }
+}
+
+/* Override the shared fixed-header offset specifically on this dashboard. */
+#shared-site-header + .founder-dashboard-page main,
+#shared-site-header + main:has(.founder-dashboard-page) {
+  padding-top: 108px;
+}
+@media (max-width: 640px) {
+  #shared-site-header + .founder-dashboard-page main {
+    padding-top: 96px;
+  }
+}
+
+body.founder-dashboard-page #shared-site-header + main {
+  padding-top: 108px;
+}
+@media (max-width: 640px) {
+  body.founder-dashboard-page #shared-site-header + main {
+    padding-top: 96px;
+  }
+}
+
+/* Clear separation between Professional Management and the shared footer. */
+.founder-dashboard-page .professional-management-card {
+  margin-bottom: 52px;
+}
+@media (max-width: 640px) {
+  .founder-dashboard-page .professional-management-card {
+    margin-bottom: 36px;
+  }
+}
+
+/* ===================================================
+   FOUNDER DASHBOARD — FORM METRICS & TYPOGRAPHY REFINEMENT
+=================================================== */
+.founder-dashboard-page {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing: -0.01em;
+}
+.founder-dashboard-page h1,
+.founder-dashboard-page h2,
+.founder-dashboard-page h3 {
+  letter-spacing: -0.035em;
+}
+.founder-dashboard-page .page-hero .lead {
+  max-width: 620px;
+  line-height: 1.65;
+}
+.founder-dashboard-page .notice {
+  padding: 14px 18px;
+  border: 1px solid #bfdbfe;
+  border-radius: 12px;
+  background: #eff6ff;
+  color: #1e40af;
+  line-height: 1.6;
+  font-size: .9rem;
+}
+.founder-dashboard-page .form-metrics-grid {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  padding: 18px;
+  background: linear-gradient(145deg, #f8fafc, #f1f5f9);
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+}
+.founder-dashboard-page .form-metrics-grid .field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+  color: #334155;
+  font-size: .88rem;
+  font-weight: 700;
+}
+.founder-dashboard-page .form-metrics-grid .field small {
+  color: #94a3b8;
+  font-size: .76rem;
+  font-weight: 600;
+}
+.founder-dashboard-page .form-metrics-grid input {
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 13px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background: #fff;
+  color: #0f172a;
+  font: 600 .96rem/1.4 Inter, ui-sans-serif, system-ui, sans-serif;
+  outline: none;
+  transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.founder-dashboard-page .form-metrics-grid input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37,99,235,.13);
+}
+.founder-dashboard-page .form-metrics-grid input::placeholder {
+  color: #94a3b8;
+  font-weight: 400;
+}
+.founder-dashboard-page .form-hint {
+  grid-column: 1 / -1;
+  margin: -8px 0 0;
+  color: #64748b;
+  font-size: .82rem;
+  line-height: 1.55;
+}
+.founder-dashboard-page .record-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: .74rem;
+  font-weight: 700;
+}
+.founder-dashboard-page .table-wrap td strong {
+  color: #0f172a;
+  font-weight: 700;
+}
+.founder-dashboard-page .status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: #fef3c7;
+  color: #92400e;
+  font-size: .74rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+@media (max-width: 700px) {
+  .founder-dashboard-page .form-metrics-grid {
+    grid-template-columns: 1fr;
+    gap: 13px;
+    padding: 15px;
+  }
+  .founder-dashboard-page .form-hint { margin-top: -7px; }
+}

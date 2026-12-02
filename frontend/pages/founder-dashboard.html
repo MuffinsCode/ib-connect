@@ -6,21 +6,19 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description"
     content="A preview of the founder tools for reviewing applications, monitoring listings and enforcing platform standards.">
-  
-    <title>Founder dashboard | IB Connect</title>
-  
-    <link rel="stylesheet" href="../assets/css/style.css">
-  <link rel="stylesheet" href="../assets/css/site.css">
+
+  <title>Founder dashboard | IB Connect</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
   <link rel="stylesheet" href="../assets/css/tailwind.css">
-  <script type="module" src="../assets/js/site-ui.js"></script>
-  <script defer src="../assets/js/artisans-data.js"></script>
-  <script defer src="../assets/js/founder-admin.js"></script>
+  <script type="module" src="../assets/js/site.js"></script>
+  <script type="module" src="../assets/js/artisans-data.js"></script>
+  <script type="module" src="../assets/js/founder-admin.js"></script>
   <link rel="stylesheet" href="../assets/css/shared-nav.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-  <script defer src="../assets/js/shared-nav.js"></script>
+  <script type="module" src="../assets/js/shared-nav.js"></script>
 </head>
 
-<body>
+<body class="founder-dashboard-page">
   <header class="site-header">
     <div class="container nav"><a class="brand" href="../index.html">IB <span>Connect</span></a>
       <nav class="nav-links"><a href="../index.html">Home</a><a href="how-it-works.html">How it works</a><a
@@ -34,16 +32,13 @@
     <section class="page-hero">
       <div class="container">
         <div class="eyebrow">Platform control centre</div>
-        <h1>Manage IB Connect professionals.</h1>
-        <p class="lead">A preview of the founder tools for reviewing applications, monitoring listings and enforcing
-          platform standards.</p>
+        <h1>Founder dashboard</h1>
+        <p class="lead">Manage professional listings, review profile details and monitor directory activity.</p>
       </div>
     </section>
     <section class="section">
       <div class="container">
-        <div class="notice">Demo only. Real account suspension, deletion, approval and audit logging require Firebase
-          Authentication, server-side privileged functions and Firestore security rules. Never rely on frontend-only
-          role checks.</div>
+        <div class="notice"><strong>Demo environment:</strong> Changes are saved in this browser only. Secure accounts, approvals and live analytics will be connected during the backend phase.</div>
         <div class="grid-cards" style="margin-top:20px">
           <div class="card">
             <div class="muted">Total professionals</div>
@@ -75,14 +70,12 @@
                 placeholder="e.g. 2348012345678"></label>
             <label class="field">Starting price (₦)<input name="price" type="number" min="0" step="1"
                 placeholder="e.g. 5000"></label>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <label class="field">Average rating (0–5)<input name="rating" type="number" min="0" max="5" step="0.1"
-                  value="0" placeholder="e.g. 4.8"></label>
-              <label class="field">Number of reviews<input name="reviews" type="number" min="0" step="1" value="0"
-                  placeholder="e.g. 12"></label>
+            <div class="form-metrics-grid">
+              <label class="field"><span>Average rating <small>(0–5)</small></span><input name="rating" type="number" min="0" max="5" step="0.1" value="0" placeholder="e.g. 4.8"></label>
+              <label class="field"><span>Number of reviews</span><input name="reviews" type="number" min="0" step="1" value="0" placeholder="e.g. 12"></label>
+              <label class="field"><span>Profile views <small>(demo)</small></span><input name="views" type="number" min="0" step="1" value="0" placeholder="e.g. 150"></label>
             </div>
-            <p class="muted" style="font-size:.85rem;margin-top:-8px">Only enter ratings and review counts supported by
-              genuine customer feedback. Leave both at 0 for a new business.</p>
+            <p class="form-hint">Use genuine review figures. Profile views are a demo value for now; live views will be tracked automatically after backend integration.</p>
             <label class="field">
 
               Short description
@@ -105,31 +98,33 @@
         </div>
 
         <div class="card" style="margin-top:20px">
-          <h2>All professional profiles</h2>
-          <p class="muted" style="margin:8px 0 18px">Manage every profile listed on IB Connect, including default profiles and those added through this dashboard. Changes are saved in this browser for now.</p>
+          <h2>Profiles added from this dashboard</h2>
+          <p class="muted" style="margin:8px 0 18px">Use Edit to correct business details or update verification status
+            after completing your checks.</p>
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
                   <th>Business</th>
                   <th>Category</th>
-                  <th>WhatsApp</th>
+                  <th>Location</th>
                   <th>Rating & reviews</th>
-                  <th>Source</th>
+                  <th>Views</th>
+                  <th>Record</th>
                   <th>Verification</th>
                   <th>Actions</th>
                 </tr>
               </thead>
               <tbody id="founder-artisan-list">
                 <tr>
-                  <td colspan="7">Loading profiles…</td>
+                  <td colspan="8">Loading profiles…</td>
                 </tr>
               </tbody>
             </table>
           </div>
         </div>
 
-        <div class="card" style="margin-top:20px">
+        <div class="card professional-management-card" style="margin-top:20px">
           <h2>Professional management</h2>
           <div class="table-wrap">
             <table>
@@ -161,169 +156,50 @@
   </main>
 
   <footer id="site-footer" class="site-footer">
-
-        <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-12 py-16">
-
-                <!-- Brand -->
-
-                <div>
-
-                    <!-- Footer Logo >>> IB CONNECT -->
-                    <a id="footer-logo" href="../index.html" class="footer-logo">
-
-                        <i class="fa-solid fa-location-dot"></i>
-
-                        IB Connect
-
-                    </a>
-
-                    <p class="footer-description">
-
-                        Connecting you with trusted local
-                        professionals and businesses.
-
-                    </p>
-
-                    <div class="footer-socials">
-
-                        <!-- FACEBOOK -->
-                        <a id="facebook-link" href="#" aria-label="Facebook">
-
-                            <i class="fa-brands fa-facebook-f"></i>
-
-                        </a>
-
-                        <!-- INSTAGRAM -->
-                        <a id="instagram-link" href="#" aria-label="Instagram">
-
-                            <i class="fa-brands fa-instagram"></i>
-
-                        </a>
-
-                        <!-- TWITTER -->
-                        <a id="twitter-link" href="#" aria-label="X">
-
-                            <i class="fa-brands fa-x-twitter"></i>
-
-                        </a>
-
-                    </div>
-
-                </div>
-
-
-                <!-- Platform -->
-
-                <div>
-
-                    <h3 class="footer-heading">
-                        Platform
-                    </h3>
-
-                    <ul class="footer-links">
-
-                        <li>
-                            <a href="../pages/artisans.html">Find an Artisan</a>
-                        </li>
-
-                        <li>
-                            <a href="../index.html#categories">Categories</a>
-                        </li>
-
-                        <li>
-                            <a href="../pages/professional-register.html">Become a Partner</a>
-                        </li>
-
-                        <li>
-                            <a href="../pages/how-it-works.html">How It Works</a>
-                        </li>
-
-                    </ul>
-
-                </div>
-
-
-                <!-- Company -->
-
-                <div>
-
-                    <h3 class="footer-heading">
-                        Company
-                    </h3>
-
-                    <ul class="footer-links">
-
-                        <li>
-                            <a href="../index.html#why-choose-us">About IB Connect</a>
-                        </li>
-
-                        <li>
-                            <a href="../pages/contact.html">Contact</a>
-                        </li>
-
-                        <li>
-                            <a href="../pages/privacy-policy.html">Privacy Policy</a>
-                        </li>
-
-                        <li>
-                            <a href="../pages/support.html">Support</a>
-                        </li>
-
-                    </ul>
-
-                </div>
-
-
-                <!-- Contact -->
-
-                <div>
-
-                    <h3 class="footer-heading">
-                        Contact
-                    </h3>
-
-                    <ul class="footer-contact">
-
-                        <li>
-                            <i class="fa-solid fa-location-dot"></i>
-                            Ibadan, Oyo State
-                        </li>
-
-                        <li>
-                            <i class="fa-solid fa-envelope"></i>
-                            hello@ibconnect.com
-                        </li>
-
-                        <li>
-                            <i class="fa-solid fa-phone"></i>
-                            +234 813 535 0296
-                        </li>
-
-                    </ul>
-
-                </div>
-
-            </div>
-
-
-            <div class="footer-bottom">
-
-                <p>
-                    © <span id="current-year"></span> IB Connect.
-                    All rights reserved.
-                </p>
-
-                <p>
-                    Built for local businesses.
-                </p>
-
-            </div>
-
+    <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-12 py-16">
+        <div>
+          <a id="footer-logo" href="../index.html" class="footer-logo"><i class="fa-solid fa-location-dot"></i> IB Connect</a>
+          <p class="footer-description">Connecting you with trusted local professionals and businesses.</p>
+          <div class="footer-socials">
+            <a id="facebook-link" href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a id="instagram-link" href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a id="twitter-link" href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+          </div>
         </div>
-
-    </footer>
+        <div>
+          <h3 class="footer-heading">Platform</h3>
+          <ul class="footer-links">
+            <li><a href="../pages/artisans.html">Find an Artisan</a></li>
+            <li><a href="../index.html#categories">Categories</a></li>
+            <li><a href="../pages/professional-register.html">Become a Partner</a></li>
+            <li><a href="../pages/how-it-works.html">How It Works</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Company</h3>
+          <ul class="footer-links">
+            <li><a href="../index.html#why-choose-us">About IB Connect</a></li>
+            <li><a href="../pages/contact.html">Contact</a></li>
+            <li><a href="../pages/privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="../pages/support.html">Support</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Contact</h3>
+          <ul class="footer-contact">
+            <li><i class="fa-solid fa-location-dot"></i> Ibadan, Oyo State</li>
+            <li><i class="fa-solid fa-envelope"></i> hello@ibconnect.com</li>
+            <li><i class="fa-solid fa-phone"></i> +234 813 535 0296</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© <span id="current-year"></span> IB Connect. All rights reserved.</p>
+        <p>Built for local businesses.</p>
+      </div>
+    </div>
+  </footer>
 
 </body>
 
