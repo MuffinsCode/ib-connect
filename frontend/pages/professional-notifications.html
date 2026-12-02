@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description"
+    content="A preview of the tools professionals will use to manage their listing and monitor customer interest.">
+  <title>Notifications | IB Connect</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/tailwind.css">
+  <script type="module" src="../assets/js/site-ui.js"></script>
+  <script type="module" src="../assets/js/professional-dashboard.js"></script>
+  <script type="module" src="../assets/js/dashboard-notifications.js"></script>
+  <link rel="stylesheet" href="../assets/css/shared-nav.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <script type="module" src="../assets/js/shared-nav.js"></script>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container nav"><a class="brand" href="../index.html">IB <span>Connect</span></a>
+      <nav class="nav-links"><a href="../index.html">Home</a><a href="how-it-works.html">How it works</a><a
+          href="artisans.html">Find professionals</a><a href="contact.html">Contact</a><a
+          href="support.html">Support</a></nav>
+      <div style="display:flex;gap:9px;align-items:center"><a class="btn btn-outline" href="professional-login.html">Log
+          in</a><a class="btn btn-primary" href="professional-register.html">Add your profession</a></div>
+    </div>
+  </header>
+  <main class="professional-dashboard-page">
+    <section class="page-hero dashboard-hero">
+      <div class="container dashboard-welcome">
+        <div><div class="eyebrow">Professional workspace</div><h1>Notifications.</h1>
+          <p class="lead">Manage your business workspace and keep everything organised.</p></div>
+        <a class="btn btn-outline dashboard-view-link" href="artisans.html"><i class="fa-regular fa-eye"></i> View directory</a>
+      </div>
+    </section>
+
+    <section class="section dashboard-section">
+      <div class="container">
+        <div class="dashboard-demo-alert"><i class="fa-solid fa-circle-info"></i><span><strong>Dashboard preview</strong> — Changes to text details are saved in this browser only. Account access, secure image uploads, approval actions and live analytics will be connected with Firebase.</span></div>
+
+        <div class="dashboard-status-banner">
+          <div class="dashboard-status-icon"><i class="fa-solid fa-hourglass-half"></i></div>
+          <div><strong>Your listing is awaiting review</strong><p>Your business profile will only appear publicly after the IB Connect team approves it.</p></div>
+          <span class="dashboard-status-pill">Pending review</span>
+        </div>
+
+        <div class="dashboard-stats-grid">
+          <article class="dashboard-stat-card"><span class="dashboard-stat-icon"><i class="fa-regular fa-eye"></i></span><div><small>Profile views</small><strong>—</strong><p>Analytics coming soon</p></div></article>
+          <article class="dashboard-stat-card"><span class="dashboard-stat-icon teal"><i class="fa-regular fa-message"></i></span><div><small>Customer enquiries</small><strong>—</strong><p>Enquiry tracking coming soon</p></div></article>
+          <article class="dashboard-stat-card"><span class="dashboard-stat-icon amber"><i class="fa-solid fa-star"></i></span><div><small>Customer rating</small><strong>New</strong><p>Reviews appear after approval</p></div></article>
+        </div>
+
+        <div class="dashboard-content-grid">
+          <aside class="dashboard-sidebar">
+            <div class="dashboard-side-profile"><div class="dashboard-avatar" id="dashboard-avatar"><i class="fa-solid fa-store"></i></div><strong id="dashboard-side-business-name">Your business</strong><span id="dashboard-side-category">Business category</span><span class="dashboard-side-status">Pending approval</span></div>
+            <nav class="dashboard-side-nav" aria-label="Dashboard sections"><a class="" href="professional-dashboard.html"><i class="fa-solid fa-house"></i> Overview</a><a class="active" href="professional-notifications.html"><i class="fa-regular fa-bell"></i> Notifications <span class="dashboard-nav-count" id="dashboard-unread-count">2</span></a><a class="" href="professional-requests.html"><i class="fa-regular fa-calendar-check"></i> Service requests <span class="dashboard-nav-count muted">1</span></a><a class="" href="professional-profile.html"><i class="fa-regular fa-building"></i> Business profile</a><a class="" href="professional-images.html"><i class="fa-regular fa-images"></i> Business images</a><a class="" href="professional-activity.html"><i class="fa-solid fa-chart-line"></i> Activity & analytics</a><a class="" href="professional-notification-settings.html"><i class="fa-solid fa-sliders"></i> Notification settings</a></nav>
+            <a class="dashboard-logout-link" href="professional-login.html"><i class="fa-solid fa-arrow-right-from-bracket"></i> Sign in / switch account</a>
+          </aside>
+
+          <div class="dashboard-main">
+<section class="dashboard-panel dashboard-notifications-panel" id="dashboard-notifications">
+              <div class="dashboard-panel-heading">
+                <div><span class="dashboard-panel-kicker">STAY UP TO DATE</span><h2>Notifications</h2><p>Important updates about your business and customer requests.</p></div>
+                <button class="dashboard-text-button" id="mark-all-notifications-read" type="button">Mark all as read</button>
+              </div>
+              <div class="dashboard-notification-summary">
+                <div><span class="dashboard-notification-summary-icon"><i class="fa-regular fa-bell"></i></span><div><strong id="notification-unread-total">2</strong><small>Unread notifications</small></div></div>
+                <span class="dashboard-demo-label"><i class="fa-solid fa-flask"></i> Preview data</span>
+              </div>
+              <div class="dashboard-notification-list" id="dashboard-notification-list" aria-live="polite"></div>
+              <p class="dashboard-demo-footnote"><i class="fa-solid fa-circle-info"></i> These are sample notifications for the frontend preview. Live push alerts will be connected during backend integration.</p>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer id="site-footer" class="site-footer">
+
+        <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-12 py-16">
+
+                <!-- Brand -->
+
+                <div>
+
+                    <!-- Footer Logo >>> IB CONNECT -->
+                    <a id="footer-logo" href="../index.html" class="footer-logo">
+
+                        <i class="fa-solid fa-location-dot"></i>
+
+                        IB Connect
+
+                    </a>
+
+                    <p class="footer-description">
+
+                        Connecting you with trusted local
+                        professionals and businesses.
+
+                    </p>
+
+                    <div class="footer-socials">
+
+                        <!-- FACEBOOK -->
+                        <a id="facebook-link" href="#" aria-label="Facebook">
+
+                            <i class="fa-brands fa-facebook-f"></i>
+
+                        </a>
+
+                        <!-- INSTAGRAM -->
+                        <a id="instagram-link" href="#" aria-label="Instagram">
+
+                            <i class="fa-brands fa-instagram"></i>
+
+                        </a>
+
+                        <!-- TWITTER -->
+                        <a id="twitter-link" href="#" aria-label="X">
+
+                            <i class="fa-brands fa-x-twitter"></i>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Platform -->
+
+                <div>
+
+                    <h3 class="footer-heading">
+                        Platform
+                    </h3>
+
+                    <ul class="footer-links">
+
+                        <li>
+                            <a href="../pages/artisans.html">Find an Artisan</a>
+                        </li>
+
+                        <li>
+                            <a href="../index.html#categories">Categories</a>
+                        </li>
+
+                        <li>
+                            <a href="../pages/professional-register.html">Become a Partner</a>
+                        </li>
+
+                        <li>
+                            <a href="../pages/how-it-works.html">How It Works</a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <!-- Company -->
+
+                <div>
+
+                    <h3 class="footer-heading">
+                        Company
+                    </h3>
+
+                    <ul class="footer-links">
+
+                        <li>
+                            <a href="../index.html#why-choose-us">About IB Connect</a>
+                        </li>
+
+                        <li>
+                            <a href="../pages/contact.html">Contact</a>
+                        </li>
+
+                        <li>
+                            <a href="../pages/privacy-policy.html">Privacy Policy</a>
+                        </li>
+
+                        <li>
+                            <a href="../pages/support.html">Support</a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <!-- Contact -->
+
+                <div>
+
+                    <h3 class="footer-heading">
+                        Contact
+                    </h3>
+
+                    <ul class="footer-contact">
+
+                        <li>
+                            <i class="fa-solid fa-location-dot"></i>
+                            Ibadan, Oyo State
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-envelope"></i>
+                            hello@ibconnect.com
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-phone"></i>
+                            +234 813 535 0296
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+
+            <div class="footer-bottom">
+
+                <p>
+                    © <span id="current-year"></span> IB Connect.
+                    All rights reserved.
+                </p>
+
+                <p>
+                    Built for local businesses.
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+</body>
+
+</html>

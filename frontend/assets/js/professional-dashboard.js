@@ -1,7 +1,6 @@
 /* IB Connect professional dashboard: local demo profile editing and image previews. */
 (() => {
   const form = document.getElementById('professional-profile-form');
-  if (!form) return;
   const storageKey = 'ibconnect_professional_profile';
   const message = document.getElementById('dashboard-profile-message');
   const imageMessage = document.getElementById('dashboard-image-message');
@@ -16,6 +15,7 @@
   const profile = readProfile();
   const safeText = value => String(value || '').trim();
 
+  if (form) {
   ['businessName', 'category', 'location', 'phone', 'whatsapp', 'description', 'services'].forEach(name => {
     if (form.elements[name] && profile[name]) form.elements[name].value = profile[name];
   });
@@ -59,6 +59,7 @@
       message.className = 'is-error';
     }
   });
+  }
 
   function validateFile(file) {
     if (!allowed.includes(file.type)) return 'Choose a JPG, PNG or WebP image.';
@@ -68,6 +69,7 @@
   function previewFile(inputId, previewId, label) {
     const input = document.getElementById(inputId);
     const target = document.getElementById(previewId);
+    if (!input || !target || !imageMessage) return;
     input.addEventListener('change', () => {
       imageMessage.textContent = '';
       imageMessage.className = 'dashboard-feedback';
@@ -88,10 +90,12 @@
       target.replaceChildren(img);
       if (inputId === 'dashboard-profile-upload') {
         const avatar = document.getElementById('dashboard-avatar');
-        const avatarImage = document.createElement('img');
-        avatarImage.src = url;
-        avatarImage.alt = 'Business profile image';
-        avatar.replaceChildren(avatarImage);
+        if (avatar) {
+          const avatarImage = document.createElement('img');
+          avatarImage.src = url;
+          avatarImage.alt = 'Business profile image';
+          avatar.replaceChildren(avatarImage);
+        }
       }
       imageMessage.textContent = label + ' preview updated. It has not been uploaded or saved.';
     });
@@ -100,9 +104,10 @@
   previewFile('dashboard-cover-upload', 'dashboard-cover-preview', 'Cover image');
 
   const galleryInput = document.getElementById('dashboard-gallery-upload');
-  galleryInput.addEventListener('change', () => {
+  if (galleryInput && imageMessage) galleryInput.addEventListener('change', () => {
     const files = Array.from(galleryInput.files || []);
     const target = document.getElementById('dashboard-gallery-preview');
+    if (!target) return;
     target.replaceChildren();
     imageMessage.textContent = '';
     if (files.length > 6) {
