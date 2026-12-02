@@ -2581,6 +2581,170 @@ body.founder-dashboard-page #shared-site-header + main {
   }
 }
 
+
+
+/* ===================================================
+   FOUNDER DASHBOARD — RESPONSIVE DATA TABLES
+   Keep table content intact; scroll the table, not its cells.
+=================================================== */
+.founder-dashboard-page .table-wrap {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: #94a3b8 #f1f5f9;
+  border: 1px solid #dbe3ee;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.founder-dashboard-page .table-wrap::-webkit-scrollbar {
+  height: 10px;
+}
+
+.founder-dashboard-page .table-wrap::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 999px;
+}
+
+.founder-dashboard-page .table-wrap::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border: 2px solid #f1f5f9;
+  border-radius: 999px;
+}
+
+.founder-dashboard-page .table-wrap table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: auto;
+}
+
+.founder-dashboard-page .table-wrap .founder-profiles-table {
+  min-width: 1180px;
+}
+
+.founder-dashboard-page .table-wrap th,
+.founder-dashboard-page .table-wrap td {
+  white-space: nowrap;
+  word-break: normal;
+  overflow-wrap: normal;
+  vertical-align: middle;
+}
+
+.founder-dashboard-page .founder-profiles-table th {
+  padding: 17px 18px;
+  color: #475569;
+  background: #f8fafc;
+  font-size: .82rem;
+  letter-spacing: .01em;
+}
+
+.founder-dashboard-page .founder-profiles-table td {
+  padding: 18px;
+  font-size: .9rem;
+  line-height: 1.45;
+}
+
+.founder-dashboard-page .founder-profiles-table tbody tr:hover {
+  background: #f8fbff;
+}
+
+.founder-dashboard-page .founder-profiles-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.founder-dashboard-page .founder-profiles-table th:first-child,
+.founder-dashboard-page .founder-profiles-table td:first-child {
+  min-width: 190px;
+}
+
+.founder-dashboard-page .founder-profiles-table th:nth-child(2),
+.founder-dashboard-page .founder-profiles-table td:nth-child(2) {
+  min-width: 145px;
+}
+
+.founder-dashboard-page .founder-profiles-table th:nth-child(3),
+.founder-dashboard-page .founder-profiles-table td:nth-child(3) {
+  min-width: 155px;
+}
+
+.founder-dashboard-page .founder-profiles-table th:nth-child(4),
+.founder-dashboard-page .founder-profiles-table td:nth-child(4) {
+  min-width: 165px;
+}
+
+.founder-dashboard-page .founder-profiles-table th:nth-child(5),
+.founder-dashboard-page .founder-profiles-table td:nth-child(5) {
+  min-width: 90px;
+}
+
+.founder-dashboard-page .founder-profiles-table th:nth-child(6),
+.founder-dashboard-page .founder-profiles-table td:nth-child(6) {
+  min-width: 110px;
+}
+
+.founder-dashboard-page .founder-profiles-table th:nth-child(7),
+.founder-dashboard-page .founder-profiles-table td:nth-child(7) {
+  min-width: 175px;
+}
+
+.founder-dashboard-page .founder-profiles-table th:last-child,
+.founder-dashboard-page .founder-profiles-table td:last-child {
+  min-width: 170px;
+}
+
+.founder-dashboard-page .founder-row-actions {
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  gap: 9px;
+}
+
+.founder-dashboard-page .founder-action-btn {
+  flex: 0 0 auto;
+  min-width: 66px;
+  min-height: 38px;
+  padding: 9px 14px;
+  white-space: nowrap;
+}
+
+.founder-dashboard-page .table-scroll-hint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 2px 0;
+  color: #64748b;
+  font-size: .78rem;
+  font-weight: 600;
+}
+
+.founder-dashboard-page .table-scroll-hint i {
+  color: #2563eb;
+}
+
+@media (max-width: 640px) {
+  .founder-dashboard-page .table-wrap {
+    margin-inline: 0;
+    border-radius: 12px;
+  }
+
+  .founder-dashboard-page .table-wrap .founder-profiles-table {
+    min-width: 1180px;
+  }
+
+  .founder-dashboard-page .founder-profiles-table th {
+    padding: 16px 17px;
+  }
+
+  .founder-dashboard-page .founder-profiles-table td {
+    padding: 17px;
+  }
+}
+
 /* Clear separation between Professional Management and the shared footer. */
 .founder-dashboard-page .professional-management-card {
   margin-bottom: 52px;
