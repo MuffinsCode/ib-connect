@@ -1,303 +1,151 @@
+import { doc, getDoc } from "firebase/firestore";
+import { getFunctions, httpsCallable } from "firebase/functions";
+import { app, db } from "./firebase.js";
+
 "use strict";
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
+  const params = new URLSearchParams(window.location.search);
+  const artisanId = params.get("id");
+  const byId = (id) => document.getElementById(id);
 
-    /* =========================================
-       GET ARTISAN ID FROM URL
-    ========================================== */
+  const businessName = byId("profile-business-name");
+  const category = byId("profile-category");
+  const verification = byId("profile-verification");
+  const rating = byId("profile-rating");
+  const reviews = byId("profile-reviews");
+  const location = byId("profile-location");
+  const phone = byId("profile-phone");
+  const description = byId("profile-description");
+  const services = byId("profile-services");
+  const price = byId("profile-price");
+  const bookingRating = byId("profile-booking-rating");
+  const bookingReviews = byId("profile-booking-reviews");
+  const modalBusinessName = byId("profile-modal-business-name");
+  const modal = byId("booking-modal");
+  const bookingForm = byId("booking-form");
 
-    const params = new URLSearchParams(
-        window.location.search
-    );
+  const showUnavailable = (message) => {
+    if (businessName) businessName.textContent = "Professional Not Available";
+    if (description) description.textContent = message;
+    if (verification) verification.style.display = "none";
+    if (byId("booking-card")) byId("booking-card").style.display = "none";
+  };
 
-    const artisanId = params.get("id");
+  if (!artisanId) {
+    showUnavailable("This professional profile could not be found.");
+    return;
+  }
 
-
-    /* =========================================
-       FIND ARTISAN
-    ========================================== */
-
-    const artisan = (window.getIBArtisans ? window.getIBArtisans() : []).find(
-        (item) => item.id === artisanId
-    );
-
-
-    /* =========================================
-       PROFILE ELEMENTS
-    ========================================== */
-
-    const businessName =
-        document.getElementById(
-            "profile-business-name"
-        );
-
-    const category =
-        document.getElementById(
-            "profile-category"
-        );
-
-    const verification =
-        document.getElementById(
-            "profile-verification"
-        );
-
-    const rating =
-        document.getElementById(
-            "profile-rating"
-        );
-
-    const reviews =
-        document.getElementById(
-            "profile-reviews"
-        );
-
-    const location =
-        document.getElementById(
-            "profile-location"
-        );
-
-    const phone =
-        document.getElementById(
-            "profile-phone"
-        );
-
-    const description =
-        document.getElementById(
-            "profile-description"
-        );
-
-    const services =
-        document.getElementById(
-            "profile-services"
-        );
-
-    const price =
-        document.getElementById(
-            "profile-price"
-        );
-
-    const bookingRating =
-        document.getElementById(
-            "profile-booking-rating"
-        );
-
-    const bookingReviews =
-        document.getElementById(
-            "profile-booking-reviews"
-        );
-
-    const modalBusinessName =
-        document.getElementById(
-            "profile-modal-business-name"
-        );
-
-
-    /* =========================================
-       CHECK ARTISAN
-    ========================================== */
-
-    if (!artisan) {
-
-        businessName.textContent =
-            "Artisan Not Found";
-
-        description.textContent =
-            "The artisan profile you are looking for does not exist.";
-
-        return;
-
+  let artisan;
+  try {
+    const snapshot = await getDoc(doc(db, "professionals", artisanId));
+    if (!snapshot.exists()) {
+      showUnavailable("This professional profile does not exist or is no longer available.");
+      return;
     }
-
-
-    /* =========================================
-       POPULATE PROFILE
-    ========================================== */
-
-    businessName.textContent =
-        artisan.businessName;
-
-    category.textContent =
-        artisan.category;
-
-    const hasReviews = Number(artisan.reviews) > 0;
-    rating.textContent = hasReviews ? Number(artisan.rating).toFixed(1) : "New";
-    reviews.textContent = hasReviews
-        ? `(${artisan.reviews} reviews)`
-        : "No reviews yet";
-    bookingRating.textContent = hasReviews ? Number(artisan.rating).toFixed(1) : "New";
-    bookingReviews.textContent = hasReviews
-        ? `(${artisan.reviews} reviews)`
-        : "No reviews yet";
-
-    if (!hasReviews) {
-        rating.parentElement.querySelector(".fa-star")?.classList.add("hidden");
-        bookingRating.parentElement.querySelector(".fa-star")?.classList.add("hidden");
+    const data = snapshot.data();
+    if (data.verificationStatus !== "approved" || data.accountStatus !== "active") {
+      showUnavailable("This professional profile is not currently available in the directory.");
+      return;
     }
+    artisan = {
+      id: snapshot.id,
+      businessName: data.businessName || "Professional business",
+      category: data.category || "Other",
+      location: data.location || "Ibadan, Oyo State",
+      phone: data.phone || "",
+      whatsapp: data.whatsapp || data.phone || "",
+      description: data.description || "",
+      services: Array.isArray(data.services) ? data.services : [],
+      rating: Number(data.averageRating) || 0,
+      reviews: Number(data.totalReviews) || 0,
+      price: Number(data.startingPrice) || 0
+    };
+  } catch (error) {
+    console.error("Could not load professional profile:", error);
+    showUnavailable("We could not load this profile right now. Please refresh the page.");
+    return;
+  }
 
-    location.querySelector("span").textContent =
-        artisan.location;
+  // Record one profile view per tab session. The server validates visibility
+  // and uses an idempotent event record before incrementing the counter.
+  try {
+    const visitKey = `ibconnect-profile-view:${artisan.id}`;
+    let visitId = sessionStorage.getItem(visitKey);
+    if (!visitId) {
+      visitId = crypto.randomUUID().replace(/-/g, "");
+      sessionStorage.setItem(visitKey, visitId);
+    }
+    const functions = getFunctions(app, "africa-south1");
+    const recordView = httpsCallable(functions, "recordProfessionalProfileView");
+    // Do not delay profile rendering while the analytics request completes.
+    recordView({ professionalId: artisan.id, visitId }).catch((error) => {
+      console.warn("Profile view tracking is temporarily unavailable:", error);
+    });
+  } catch (error) {
+    // Profile rendering must continue even if analytics is temporarily unavailable.
+    console.warn("Profile view tracking is temporarily unavailable:", error);
+  }
 
-    phone.querySelector("span").textContent =
-        artisan.phone;
+  businessName.textContent = artisan.businessName;
+  category.textContent = artisan.category;
+  const hasReviews = artisan.reviews > 0;
+  rating.textContent = hasReviews ? artisan.rating.toFixed(1) : "New";
+  reviews.textContent = hasReviews ? `(${artisan.reviews} reviews)` : "No reviews yet";
+  bookingRating.textContent = hasReviews ? artisan.rating.toFixed(1) : "New";
+  bookingReviews.textContent = hasReviews ? `(${artisan.reviews} reviews)` : "No reviews yet";
 
-    description.textContent =
-        artisan.description;
+  if (!hasReviews) {
+    rating.parentElement.querySelector(".fa-star")?.classList.add("hidden");
+    bookingRating.parentElement.querySelector(".fa-star")?.classList.add("hidden");
+  }
 
-    price.textContent =
-        `₦${artisan.price.toLocaleString()}`;
+  location.querySelector("span").textContent = artisan.location;
+  phone.querySelector("span").textContent = artisan.phone || "Contact details unavailable";
+  description.textContent = artisan.description;
+  price.textContent = artisan.price > 0 ? `₦${artisan.price.toLocaleString("en-NG")}` : "Contact for pricing";
+  modalBusinessName.textContent = artisan.businessName;
+  verification.style.display = "inline-flex";
 
-    modalBusinessName.textContent =
-        artisan.businessName;
+  services.replaceChildren();
+  artisan.services.forEach((service) => {
+    const tag = document.createElement("span");
+    tag.textContent = service;
+    services.appendChild(tag);
+  });
 
+  const requestBtn = byId("request-service-btn");
+  const contactBtn = byId("contact-artisan-btn");
+  const closeBtn = byId("close-booking-modal");
 
-    /* =========================================
-       VERIFICATION
-    ========================================== */
+  function openModal() {
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+  }
+  function closeModal() {
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+  }
 
-    if (artisan.verified) {
-
-        verification.style.display =
-            "inline-flex";
-
+  requestBtn?.addEventListener("click", openModal);
+  contactBtn?.addEventListener("click", () => {
+    const phoneNumber = String(artisan.phone || "").replace(/[^\d+]/g, "");
+    if (phoneNumber) window.location.href = `tel:${phoneNumber}`;
+    else if (artisan.whatsapp) {
+      const digits = String(artisan.whatsapp).replace(/\D/g, "");
+      window.open(`https://wa.me/${digits}`, "_blank", "noopener,noreferrer");
     } else {
-
-        verification.style.display =
-            "none";
-
+      alert("Contact details are not available for this professional yet.");
     }
+  });
+  closeBtn?.addEventListener("click", closeModal);
+  modal?.addEventListener("click", (event) => {
+    if (event.target === modal) closeModal();
+  });
 
-
-    /* =========================================
-       SERVICES
-    ========================================== */
-
-    services.innerHTML = "";
-
-    artisan.services.forEach(
-        (service) => {
-
-            const serviceTag =
-                document.createElement("span");
-
-            serviceTag.textContent =
-                service;
-
-            services.appendChild(
-                serviceTag
-            );
-
-        }
-    );
-
-
-    /* =========================================
-       BOOKING MODAL
-    ========================================== */
-
-    const requestBtn =
-        document.getElementById(
-            "request-service-btn"
-        );
-
-    const contactBtn =
-        document.getElementById(
-            "contact-artisan-btn"
-        );
-
-    const modal =
-        document.getElementById(
-            "booking-modal"
-        );
-
-    const closeBtn =
-        document.getElementById(
-            "close-booking-modal"
-        );
-
-    const bookingForm =
-        document.getElementById(
-            "booking-form"
-        );
-
-
-    function openModal() {
-
-        modal.classList.add("open");
-
-        modal.setAttribute(
-            "aria-hidden",
-            "false"
-        );
-
-    }
-
-
-    function closeModal() {
-
-        modal.classList.remove("open");
-
-        modal.setAttribute(
-            "aria-hidden",
-            "true"
-        );
-
-    }
-
-
-    requestBtn.addEventListener(
-        "click",
-        openModal
-    );
-
-
-    contactBtn.addEventListener(
-        "click",
-        () => {
-
-            window.location.href =
-                `tel:${artisan.phone}`;
-
-        }
-    );
-
-
-    closeBtn.addEventListener(
-        "click",
-        closeModal
-    );
-
-
-    modal.addEventListener(
-        "click",
-        (event) => {
-
-            if (
-                event.target === modal
-            ) {
-
-                closeModal();
-
-            }
-
-        }
-    );
-
-
-    bookingForm.addEventListener(
-        "submit",
-        (event) => {
-
-            event.preventDefault();
-
-            alert(
-                `Your request for ${artisan.businessName} has been received!`
-            );
-
-            bookingForm.reset();
-
-            closeModal();
-
-        }
-    );
-
+  bookingForm?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    alert("The service request submission system is not connected yet. Please contact the professional directly for now.");
+  });
 });

@@ -1,6 +1,9 @@
+import { collection, getDocs, query, where } from "firebase/firestore";
+import { db } from "./firebase.js";
+
 "use strict";
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
   const artisanGrid = document.getElementById("artisan-grid");
   const searchInput = document.getElementById("artisan-search-input");
   const locationFilter = document.getElementById("artisan-location-filter");
@@ -9,7 +12,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const artisanCount = document.getElementById("artisan-count");
   const emptyState = document.getElementById("artisan-empty-state");
 
-  if (!artisanGrid || typeof window.getIBArtisans !== "function") return;
+  if (!artisanGrid) return;
+
+  let directoryArtisans = [];
 
   function escapeHTML(value) {
     return String(value ?? "").replace(/[&<>"']/g, (char) => ({
@@ -25,7 +30,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function whatsappLink(artisan) {
-    const number = whatsappNumber(artisan.phone);
+    const number = whatsappNumber(artisan.whatsapp || artisan.phone);
     const message = `Hello ${artisan.businessName}, I found your profile on IB Connect. I am interested in your ${artisan.category} services. Please let me know how I can make an enquiry.`;
     return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
   }
@@ -39,7 +44,7 @@ document.addEventListener("DOMContentLoaded", () => {
     card.innerHTML = `
       <div class="artisan-image directory-artisan-image">
         <div class="artisan-placeholder"><i class="fa-solid fa-user"></i></div>
-        ${artisan.verified ? `<span class="verified-badge"><i class="fa-solid fa-circle-check"></i> Verified</span>` : ""}
+        <span class="verified-badge"><i class="fa-solid fa-circle-check"></i> Verified</span>
       </div>
       <div class="artisan-content directory-artisan-content">
         <span class="artisan-category">${escapeHTML(artisan.category)}</span>
@@ -63,7 +68,12 @@ document.addEventListener("DOMContentLoaded", () => {
   function renderArtisans(list) {
     artisanGrid.replaceChildren(...list.map(createArtisanCard));
     artisanCount.textContent = `${list.length} professional${list.length === 1 ? "" : "s"}`;
-    if (emptyState) emptyState.classList.toggle("hidden", list.length !== 0);
+    if (emptyState) {
+      emptyState.classList.toggle("hidden", list.length !== 0);
+      if (!list.length) emptyState.textContent = directoryArtisans.length
+        ? "No professionals match your search. Try another service or category."
+        : "There are currently no approved professionals available. Please check back soon.";
+    }
   }
 
   function filterArtisans() {
@@ -73,7 +83,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const aliases = { plumber: "plumbing", photographer: "photography" };
     const selectedCategory = aliases[category] || category;
 
-    const filtered = window.getIBArtisans().filter((artisan) => {
+    const filtered = directoryArtisans.filter((artisan) => {
       const artisanCategory = String(artisan.category || "").toLowerCase();
       const categoryWords = artisanCategory === "plumbing" ? "plumber plumbing" :
         artisanCategory === "photography" ? "photographer photography" : artisanCategory;
@@ -85,7 +95,41 @@ document.addEventListener("DOMContentLoaded", () => {
     renderArtisans(filtered);
   }
 
-  // Restore search filters passed from the homepage.
+  async function loadApprovedProfessionals() {
+    artisanGrid.innerHTML = '<p class="text-slate-500">Loading approved professionals…</p>';
+    try {
+      const approvedQuery = query(
+        collection(db, "professionals"),
+        where("verificationStatus", "==", "approved"),
+        where("accountStatus", "==", "active")
+      );
+      const snapshot = await getDocs(approvedQuery);
+      directoryArtisans = snapshot.docs.map((item) => {
+        const data = item.data();
+        return {
+          id: item.id,
+          businessName: data.businessName || "Professional business",
+          category: data.category || "Other",
+          location: data.location || "Ibadan, Oyo State",
+          phone: data.phone || "",
+          whatsapp: data.whatsapp || data.phone || "",
+          description: data.description || "",
+          services: Array.isArray(data.services) ? data.services : [],
+          rating: Number(data.averageRating) || 0,
+          reviews: Number(data.totalReviews) || 0,
+          verified: true
+        };
+      });
+      directoryArtisans.sort((a, b) => a.businessName.localeCompare(b.businessName));
+      filterArtisans();
+    } catch (error) {
+      console.error("Could not load approved professionals:", error);
+      artisanGrid.innerHTML = '<p class="text-red-600" role="alert">We could not load professionals right now. Please refresh the page.</p>';
+      artisanCount.textContent = "";
+      if (emptyState) emptyState.classList.add("hidden");
+    }
+  }
+
   const params = new URLSearchParams(window.location.search);
   if (searchInput) searchInput.value = params.get("search") || "";
   if (locationFilter) locationFilter.value = params.get("location") || "";
@@ -102,5 +146,5 @@ document.addEventListener("DOMContentLoaded", () => {
     if (event.key === "Enter") { event.preventDefault(); filterArtisans(); }
   }));
 
-  filterArtisans();
+  await loadApprovedProfessionals();
 });

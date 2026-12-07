@@ -15,6 +15,55 @@
 
   header.id = 'shared-site-header';
   header.className = 'fixed top-0 left-0 w-full bg-white shadow-sm z-50';
+
+  // Professional workspace pages use a minimal, signed-in navigation.
+  const professionalPages = [
+    'professional-dashboard.html',
+    'professional-notifications.html',
+    'professional-requests.html',
+    'professional-profile.html',
+    'professional-images.html',
+    'professional-activity.html',
+    'professional-notification-settings.html'
+  ];
+
+  if (professionalPages.includes(page)) {
+    header.innerHTML = `
+      <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <nav class="h-20 flex items-center justify-between">
+          <a href="${home}" class="flex items-center gap-2" aria-label="IB Connect home">
+            <i class="fa-solid fa-location-dot text-primary text-2xl"></i>
+            <span class="logo-text">IB Connect</span>
+          </a>
+          <div class="flex items-center gap-3 sm:gap-5">
+            <a href="${home}" class="btn-outline">Home</a>
+            <button id="professional-sign-out" class="btn-outline" type="button">Log out</button>
+          </div>
+        </nav>
+      </div>`;
+    document.body.classList.add('nav-ready');
+    return;
+  }
+
+  // Founder dashboard uses a minimal, admin-only navigation.
+  if (page === 'founder-dashboard.html') {
+    header.innerHTML = `
+      <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <nav class="h-20 flex items-center justify-between">
+          <a href="${home}" class="flex items-center gap-2" aria-label="IB Connect home">
+            <i class="fa-solid fa-location-dot text-primary text-2xl"></i>
+            <span class="logo-text">IB Connect</span>
+          </a>
+          <div class="flex items-center gap-5">
+            <a href="${home}" class="btn-outline">Home</a>
+            <button id="founder-sign-out" class="btn-outline" type="button">Log out</button>
+          </div>
+        </nav>
+      </div>`;
+    document.body.classList.add('nav-ready');
+    return;
+  }
+  header.className = 'fixed top-0 left-0 w-full bg-white shadow-sm z-50';
   header.innerHTML = `
     <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <nav class="h-20 flex items-center justify-between">
@@ -54,8 +103,28 @@
   document.body.classList.add('nav-ready');
 })();
 
-// Delegated events keep the menu working even if another page script runs later.
-document.addEventListener('click', (event) => {
+// Delegated events keep shared navigation actions working after the header is rendered.
+document.addEventListener('click', async (event) => {
+  const signOutButton = event.target.closest('#professional-sign-out');
+  if (signOutButton) {
+    signOutButton.disabled = true;
+    signOutButton.textContent = 'Signing out…';
+    try {
+      const [{ signOut }, { auth }] = await Promise.all([
+        import('firebase/auth'),
+        import('./firebase.js')
+      ]);
+      await signOut(auth);
+      window.location.replace('professional-login.html');
+    } catch (error) {
+      console.error('Professional sign-out failed:', error);
+      signOutButton.disabled = false;
+      signOutButton.textContent = 'Log out';
+      window.alert('We could not sign you out. Please check your connection and try again.');
+    }
+    return;
+  }
+
   const menuButton = event.target.closest('#menu-btn');
   if (menuButton) {
     const menu = document.getElementById('mobile-menu');

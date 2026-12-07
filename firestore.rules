@@ -1,0 +1,132 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isFounder() {
+      return signedIn() && request.auth.token.role == 'founder_admin';
+    }
+
+    // Public directory: only approved and active professional profiles are visible.
+    match /professionals/{professionalId} {
+      allow get, list: if resource.data.verificationStatus == 'approved'
+                       && resource.data.accountStatus == 'active';
+      allow read, write: if isFounder();
+    }
+
+    // A professional may create their own pending account record once.
+    // Role and account status are fixed by rules, not supplied freely by clients.
+    match /users/{userId} {
+      allow get: if signedIn() && request.auth.uid == userId;
+      allow create: if signedIn()
+                    && request.auth.uid == userId
+                    && request.resource.data.keys().hasAll([
+                      'uid', 'fullName', 'email', 'phone', 'role',
+                      'accountStatus', 'createdAt'
+                    ])
+                    && request.resource.data.keys().hasOnly([
+                      'uid', 'fullName', 'email', 'phone', 'role',
+                      'accountStatus', 'createdAt'
+                    ])
+                    && request.resource.data.uid == request.auth.uid
+                    && request.resource.data.email == request.auth.token.email
+                    && request.resource.data.fullName is string
+                    && request.resource.data.fullName.size() >= 2
+                    && request.resource.data.fullName.size() <= 100
+                    && request.resource.data.phone is string
+                    && request.resource.data.phone.matches('^\\+?[0-9]{10,15}$')
+                    && request.resource.data.role == 'professional'
+                    && request.resource.data.accountStatus == 'pending'
+                    && request.resource.data.createdAt == request.time;
+      allow read, write: if isFounder();
+    }
+
+    // Applications are private to their owner and founder administrators.
+    // Only a new pending application can be submitted from the client.
+    match /professionalApplications/{userId} {
+      allow get: if signedIn() && request.auth.uid == userId;
+      allow create: if signedIn()
+                    && request.auth.uid == userId
+                    && request.resource.data.keys().hasAll([
+                      'uid', 'fullName', 'email', 'phone', 'whatsapp',
+                      'businessName', 'category', 'location', 'description',
+                      'services', 'status', 'termsAccepted', 'submittedAt'
+                    ])
+                    && request.resource.data.keys().hasOnly([
+                      'uid', 'fullName', 'email', 'phone', 'whatsapp',
+                      'businessName', 'category', 'location', 'description',
+                      'services', 'status', 'termsAccepted', 'submittedAt'
+                    ])
+                    && request.resource.data.uid == request.auth.uid
+                    && request.resource.data.email == request.auth.token.email
+                    && request.resource.data.fullName is string
+                    && request.resource.data.fullName.size() >= 2
+                    && request.resource.data.fullName.size() <= 100
+                    && request.resource.data.phone is string
+                    && request.resource.data.phone.matches('^\\+?[0-9]{10,15}$')
+                    && request.resource.data.whatsapp is string
+                    && (request.resource.data.whatsapp == ''
+                        || request.resource.data.whatsapp.matches('^\\+?[0-9]{10,15}$'))
+                    && request.resource.data.businessName is string
+                    && request.resource.data.businessName.size() >= 2
+                    && request.resource.data.businessName.size() <= 120
+                    && request.resource.data.category in [
+                      'Electrician', 'Plumbing', 'Carpenter', 'Painter',
+                      'Cleaning', 'Automobile', 'Makeup Artist',
+                      'Fashion Designer', 'Photography', 'Education', 'Other'
+                    ]
+                    && request.resource.data.location is string
+                    && request.resource.data.location.size() >= 2
+                    && request.resource.data.location.size() <= 120
+                    && request.resource.data.description is string
+                    && request.resource.data.description.size() >= 30
+                    && request.resource.data.description.size() <= 600
+                    && request.resource.data.services is list
+                    && request.resource.data.services.size() >= 1
+                    && request.resource.data.services.size() <= 20
+                    && request.resource.data.status == 'pending'
+                    && request.resource.data.termsAccepted == true
+                    && request.resource.data.submittedAt == request.time;
+      allow read, write: if isFounder();
+    }
+
+    // Only active categories are public. Founder manages the category catalogue.
+    match /categories/{categoryId} {
+      allow get, list: if resource.data.active == true;
+      allow read, write: if isFounder();
+    }
+
+    // Only approved reviews are public.
+    match /reviews/{reviewId} {
+      allow get, list: if resource.data.status == 'approved';
+      allow read, write: if isFounder();
+    }
+
+    // Service requests must go through a validated backend endpoint.
+    match /serviceRequests/{requestId} {
+      allow read, write: if isFounder();
+    }
+
+    // Notifications are not client-writable until recipient ownership is implemented.
+    match /notifications/{notificationId} {
+      allow read, write: if isFounder();
+    }
+
+    // Audit records must be written by trusted server code (Admin SDK bypasses rules).
+    match /activityLogs/{logId} {
+      allow read: if isFounder();
+      allow write: if false;
+    }
+
+    match /platformSettings/{settingId} {
+      allow read, write: if isFounder();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

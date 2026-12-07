@@ -1,5 +1,8 @@
 node_modules/
+backend/firebase/functions/node_modules/
 dist/
+firestore-debug.log
+app-check-diagnostic.tmp
 .env
 .env.*
 !.env.example

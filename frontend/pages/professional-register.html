@@ -124,12 +124,12 @@
 
             <fieldset class="register-fieldset">
               <legend><span>03</span> Business images</legend>
-              <p class="register-upload-intro">Add clear images that help customers recognise your business and see your work. Images are previewed here; secure uploads will be enabled when the backend is connected.</p>
+              <p class="register-upload-intro">You can preview your business logo, cover and portfolio images here. Secure image uploads will be enabled after Firebase Storage is configured; selected images are not included in this application yet.</p>
               <div class="register-upload-grid">
                 <div class="register-upload-card">
-                  <label class="register-field">Business logo / profile image <b>*</b>
-                    <span class="register-upload-hint">Square image recommended · JPG, PNG or WebP · Max 5MB</span>
-                    <input id="business-profile-image" name="profileImage" type="file" accept="image/jpeg,image/png,image/webp" required>
+                  <label class="register-field">Business logo / profile image <span class="register-optional">Optional for now</span>
+                    <span class="register-upload-hint">Square image recommended · JPG, PNG or WebP · Max 5MB · Uploads coming soon</span>
+                    <input id="business-profile-image" name="profileImage" type="file" accept="image/jpeg,image/png,image/webp">
                   </label>
                   <div class="register-image-preview" id="profile-image-preview"><i class="fa-regular fa-image"></i><span>Image preview</span></div>
                 </div>
@@ -154,7 +154,7 @@
             <div class="register-submit-area">
               <button class="btn btn-primary register-submit" type="submit">Submit for review <i class="fa-solid fa-arrow-right"></i></button>
               <p id="registration-form-message" class="register-form-message" role="status" aria-live="polite"></p>
-              <p class="register-demo-note"><i class="fa-solid fa-circle-info"></i> Frontend setup only: this form does not create an account, upload images or save an application yet. Those features will be connected securely with Firebase.</p>
+              <p class="register-demo-note"><i class="fa-solid fa-circle-info"></i> Your account and application will be saved securely. Applications remain private and pending until reviewed by IB Connect. Image uploads will be enabled separately after secure storage is configured.</p>
             </div>
           </form>
         </div>

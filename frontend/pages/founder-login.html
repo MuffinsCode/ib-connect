@@ -39,12 +39,17 @@
         <div class="card">
           <div class="notice">Founder access must be provisioned securely by the backend. Do not create a public founder
             sign-up form.</div>
-          <form class="form" data-demo-form style="margin-top:18px"><label class="field">Admin email<input type="email"
-                required placeholder="Authorized admin email"></label><label class="field">Password<input
-                type="password" required placeholder="Password"></label><button class="btn btn-primary">Admin sign
-              in</button>
-            <p data-form-message class="muted" aria-live="polite"></p>
+          <form id="founder-login-form" class="form" method="post" action="./founder-login.html" style="margin-top:18px">
+            <label class="field">Admin email
+              <input name="email" type="email" autocomplete="username" required placeholder="Authorized admin email">
+            </label>
+            <label class="field">Password
+              <input name="password" type="password" autocomplete="current-password" required placeholder="Password">
+            </label>
+            <button class="btn btn-primary" type="submit">Admin sign in</button>
+            <p id="founder-login-message" class="muted" role="status" aria-live="polite"></p>
           </form>
+          <script type="module" src="../assets/js/founder-login.js"></script>
         </div>
       </div>
     </section>

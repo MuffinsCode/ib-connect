@@ -10,10 +10,13 @@
   <title>Founder dashboard | IB Connect</title>
   <link rel="stylesheet" href="../assets/css/style.css">
   <link rel="stylesheet" href="../assets/css/tailwind.css">
+  <script type="module" src="../assets/js/firebase.js"></script>
+  <script type="module" src="../assets/js/founder-guard.js"></script>
   <script type="module" src="../assets/js/site.js"></script>
-  <script type="module" src="../assets/js/artisans-data.js"></script>
   <script type="module" src="../assets/js/founder-admin.js"></script>
+  <script type="module" src="../assets/js/founder-applications.js"></script>
   <link rel="stylesheet" href="../assets/css/shared-nav.css">
+  <link rel="stylesheet" href="../assets/css/founder-applications.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
   <script type="module" src="../assets/js/shared-nav.js"></script>
 </head>
@@ -24,8 +27,7 @@
       <nav class="nav-links"><a href="../index.html">Home</a><a href="how-it-works.html">How it works</a><a
           href="artisans.html">Find professionals</a><a href="contact.html">Contact</a><a
           href="support.html">Support</a></nav>
-      <div style="display:flex;gap:9px;align-items:center"><a class="btn btn-outline" href="professional-login.html">Log
-          in</a><a class="btn btn-primary" href="professional-register.html">Add your profession</a></div>
+      <div style="display:flex;gap:9px;align-items:center"><button id="founder-sign-out" class="btn btn-outline" type="button">Sign out</button></div>
     </div>
   </header>
   <main>
@@ -38,7 +40,26 @@
     </section>
     <section class="section">
       <div class="container">
-        <div class="notice"><strong>Demo environment:</strong> Changes are saved in this browser only. Secure accounts, approvals and live analytics will be connected during the backend phase.</div>
+        <div class="notice"><strong>Founder workspace:</strong> Review professional applications here. Approval creates an active, approved professional profile in Firestore.</div>
+
+        <section id="founder-applications" class="card founder-application-section" aria-labelledby="founder-applications-title">
+          <div class="founder-application-heading">
+            <div>
+              <h2 id="founder-applications-title">Professional applications</h2>
+              <p class="muted">Review submitted business details before approving or rejecting an application.</p>
+            </div>
+            <button id="refresh-founder-applications" class="btn btn-outline" type="button"><i class="fa-solid fa-rotate"></i> Refresh</button>
+          </div>
+          <div class="founder-application-stats">
+            <div class="founder-application-stat"><span>Pending review</span><strong id="application-pending-count">—</strong></div>
+            <div class="founder-application-stat"><span>Approved</span><strong id="application-approved-count">—</strong></div>
+            <div class="founder-application-stat"><span>Rejected</span><strong id="application-rejected-count">—</strong></div>
+          </div>
+          <div id="founder-application-list" class="founder-application-list" aria-live="polite">
+            <p class="muted">Checking Founder access and loading applications…</p>
+          </div>
+          <p id="founder-application-feedback" role="status" aria-live="polite"></p>
+        </section>
         <div class="grid-cards" style="margin-top:20px">
           <div class="card">
             <div class="muted">Total professionals</div>
@@ -49,58 +70,14 @@
             <div class="stat" id="founder-verified-count">—</div>
           </div>
           <div class="card">
-            <div class="muted">Pending verification</div>
+            <div class="muted">Pending applications</div>
             <div class="stat" id="founder-pending-count">—</div>
           </div>
         </div>
 
         <div class="card" style="margin-top:20px">
-          <h2>Add a professional profile</h2>
-          <p class="muted" style="margin:8px 0 18px">Add a business to the directory. This starter saves profiles in
-            this browser only; Firebase syncing and secure founder access will be added in the backend phase.</p>
-
-          <form id="artisan-admin-form" class="form">
-            <label class="field">Business / professional name<input name="businessName" required maxlength="90"
-                placeholder="e.g. Adewale Electrical Services"></label>
-            <label class="field">Category<input name="category" required maxlength="60"
-                placeholder="e.g. Electrician"></label>
-            <label class="field">Location<input name="location" required maxlength="90"
-                placeholder="e.g. Bodija, Ibadan"></label>
-            <label class="field">WhatsApp number<input name="phone" required inputmode="tel"
-                placeholder="e.g. 2348012345678"></label>
-            <label class="field">Starting price (₦)<input name="price" type="number" min="0" step="1"
-                placeholder="e.g. 5000"></label>
-            <div class="form-metrics-grid">
-              <label class="field"><span>Average rating <small>(0–5)</small></span><input name="rating" type="number" min="0" max="5" step="0.1" value="0" placeholder="e.g. 4.8"></label>
-              <label class="field"><span>Number of reviews</span><input name="reviews" type="number" min="0" step="1" value="0" placeholder="e.g. 12"></label>
-              <label class="field"><span>Profile views <small>(demo)</small></span><input name="views" type="number" min="0" step="1" value="0" placeholder="e.g. 150"></label>
-            </div>
-            <p class="form-hint">Use genuine review figures. Profile views are a demo value for now; live views will be tracked automatically after backend integration.</p>
-            <label class="field">
-
-              Short description
-              <textarea name="description" required maxlength="500"
-                placeholder="Describe the professional and their services">
-              </textarea>
-
-            </label>
-            <label class="field">Services (separate with commas)
-              <input name="services" required placeholder="Repairs, Installation, Maintenance">
-            </label>
-            <label style="display:flex;gap:9px;align-items:center">
-              <input type="checkbox" name="verified"> Mark as
-              verified (only after checks)
-            </label>
-            <button class="btn btn-primary" type="submit">Add professional to directory</button>
-            <p id="artisan-admin-feedback" role="status" class="muted"></p>
-          </form>
-
-        </div>
-
-        <div class="card" style="margin-top:20px">
-          <h2>Profiles added from this dashboard</h2>
-          <p class="muted" style="margin:8px 0 18px">Use Edit to correct business details or update verification status
-            after completing your checks.</p>
+          <h2>Live professional directory</h2>
+          <p class="muted" style="margin:8px 0 18px">Approved and active professionals loaded directly from Firestore. Review applications above to publish new profiles.</p>
           <div class="table-wrap">
             <table class="founder-profiles-table">
               <thead>
@@ -112,7 +89,7 @@
                   <th>Views</th>
                   <th>Record</th>
                   <th>Verification</th>
-                  <th>Actions</th>
+                  <th>Created</th>
                 </tr>
               </thead>
               <tbody id="founder-artisan-list">
@@ -123,32 +100,6 @@
             </table>
           </div>
           <p class="table-scroll-hint"><i class="fa-solid fa-arrows-left-right" aria-hidden="true"></i> Swipe horizontally to view all business details and actions.</p>
-        </div>
-
-        <div class="card professional-management-card" style="margin-top:20px">
-          <h2>Professional management</h2>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Business</th>
-                  <th>Category</th>
-                  <th>Status</th>
-                  <th>Action preview</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr data-professional-row>
-                  <td>Sample business</td>
-                  <td>Home services</td>
-                  <td><span data-account-status
-                      class="text-xs font-semibold rounded-full px-3 py-1 bg-green-100 text-green-800">Active</span>
-                  </td>
-                  <td><button class="btn btn-light" data-status-action="Suspended">Suspend demo</button></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
         </div>
 
       </div>
