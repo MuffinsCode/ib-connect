@@ -16,6 +16,9 @@
     <link rel="stylesheet" href="../assets/css/shared-nav.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <script type="module" src="../assets/js/shared-nav.js"></script>
+  <script>document.documentElement.classList.add('auth-pending');</script>
+  <style>html.auth-pending body{visibility:hidden}</style>
+  <script type="module" src="../assets/js/professional-guard.js"></script>
 </head>
 
 <body>
@@ -33,6 +36,7 @@
         <section class="page-hero dashboard-hero">
             <div class="container dashboard-welcome">
                 <div>
+                    <p class="dashboard-greeting">Hi, <span id="professional-greeting-name">there</span> <span aria-hidden="true">👋</span></p>
                     <div class="eyebrow">Professional workspace</div>
                     <h1>Manage your business.</h1>
                     <p class="lead">Keep your listing up to date, showcase your work and track customer interest.</p>

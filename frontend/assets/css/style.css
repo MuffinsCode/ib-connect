@@ -2960,3 +2960,22 @@ body.founder-dashboard-page #shared-site-header + main {
   .dashboard-overview-card > .fa-chevron-right { grid-column: 3; grid-row: 1; }
   .dashboard-panel-heading { gap: 10px; flex-wrap: wrap; }
 }
+
+
+/* Founder dashboard welcome greeting */
+.founder-greeting {
+    margin: 0 0 10px;
+    color: #334155;
+    font-size: 1.08rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+.founder-greeting #founder-greeting-name {
+    color: #1d4ed8;
+    font-weight: 850;
+}
+@media (max-width: 650px) {
+    .founder-greeting {
+        font-size: 1rem;
+    }
+}

@@ -10,6 +10,8 @@
   <link rel="stylesheet" href="../assets/css/site.css">
   <link rel="stylesheet" href="../assets/css/tailwind.css">
   <script type="module" src="../assets/js/site-ui.js"></script>
+  <script type="module" src="../assets/js/professional-login.js"></script>
+  <script type="module" src="../assets/js/password-toggle.js"></script>
   <link rel="stylesheet" href="../assets/css/shared-nav.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
   <script type="module" src="../assets/js/shared-nav.js"></script>
@@ -36,10 +38,11 @@
     <section class="section">
       <div class="container">
         <div class="card">
-          <form class="form" data-demo-form><label class="field">Email address<input type="email" required
-                placeholder="you@example.com"></label><label class="field">Password<input type="password" required
-                placeholder="Your password"></label><button class="btn btn-primary">Sign in</button>
-            <p class="muted" data-form-message aria-live="polite"></p>
+          <form id="professional-login-form" class="form">
+            <label class="field">Email address<input name="email" type="email" autocomplete="username" required placeholder="you@example.com"></label>
+            <label class="field">Password<input name="password" type="password" autocomplete="current-password" required placeholder="Your password"></label>
+            <button class="btn btn-primary" type="submit">Sign in</button>
+            <p id="professional-login-message" class="login-message" role="status" aria-live="polite"></p>
           </form>
           <p class="muted">New to IB Connect? <a href="professional-register.html" style="color:#2563eb">Apply as a
               professional</a></p>

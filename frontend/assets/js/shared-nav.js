@@ -12,22 +12,20 @@
   const home = '../index.html';
   const categories = '../index.html#categories';
   const active = (file) => page === file ? ' active' : '';
-
   header.id = 'shared-site-header';
   header.className = 'fixed top-0 left-0 w-full bg-white shadow-sm z-50';
 
-  // Professional workspace pages use a minimal, signed-in navigation.
   const professionalPages = [
-    'professional-dashboard.html',
-    'professional-notifications.html',
-    'professional-requests.html',
-    'professional-profile.html',
-    'professional-images.html',
-    'professional-activity.html',
+    'professional-dashboard.html', 'professional-notifications.html',
+    'professional-requests.html', 'professional-profile.html',
+    'professional-images.html', 'professional-activity.html',
     'professional-notification-settings.html'
   ];
 
-  if (professionalPages.includes(page)) {
+  if (professionalPages.includes(page) || page === 'founder-dashboard.html') {
+    const isFounder = page === 'founder-dashboard.html';
+    const signOutId = isFounder ? 'founder-sign-out' : 'professional-sign-out';
+    const mobileSignOutId = isFounder ? 'founder-sign-out-mobile' : 'professional-sign-out-mobile';
     header.innerHTML = `
       <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <nav class="h-20 flex items-center justify-between">
@@ -35,35 +33,24 @@
             <i class="fa-solid fa-location-dot text-primary text-2xl"></i>
             <span class="logo-text">IB Connect</span>
           </a>
-          <div class="flex items-center gap-3 sm:gap-5">
+          <div class="hidden sm:flex items-center gap-5">
             <a href="${home}" class="btn-outline">Home</a>
-            <button id="professional-sign-out" class="btn-outline" type="button">Log out</button>
+            <button id="${signOutId}" class="btn-outline" type="button">Log out</button>
           </div>
+          <button id="menu-btn" class="lg:hidden text-2xl text-slate-800" type="button"
+            aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+            <i id="menu-icon" class="fa-solid fa-bars"></i>
+          </button>
         </nav>
+      </div>
+      <div id="mobile-menu" class="mobile-menu" aria-hidden="true">
+        <a href="${home}">Home</a>
+        <button id="${mobileSignOutId}" class="btn-outline mobile-sign-out" type="button">Log out</button>
       </div>`;
     document.body.classList.add('nav-ready');
     return;
   }
 
-  // Founder dashboard uses a minimal, admin-only navigation.
-  if (page === 'founder-dashboard.html') {
-    header.innerHTML = `
-      <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <nav class="h-20 flex items-center justify-between">
-          <a href="${home}" class="flex items-center gap-2" aria-label="IB Connect home">
-            <i class="fa-solid fa-location-dot text-primary text-2xl"></i>
-            <span class="logo-text">IB Connect</span>
-          </a>
-          <div class="flex items-center gap-5">
-            <a href="${home}" class="btn-outline">Home</a>
-            <button id="founder-sign-out" class="btn-outline" type="button">Log out</button>
-          </div>
-        </nav>
-      </div>`;
-    document.body.classList.add('nav-ready');
-    return;
-  }
-  header.className = 'fixed top-0 left-0 w-full bg-white shadow-sm z-50';
   header.innerHTML = `
     <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <nav class="h-20 flex items-center justify-between">
@@ -83,12 +70,13 @@
           <a href="professional-login.html" class="btn-outline">Login</a>
           <a href="professional-register.html" class="btn-primary">Become a Partner</a>
         </div>
-        <button id="menu-btn" class="lg:hidden text-2xl text-slate-800" type="button" aria-label="Open navigation menu" aria-expanded="false">
+        <button id="menu-btn" class="lg:hidden text-2xl text-slate-800" type="button"
+          aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
           <i id="menu-icon" class="fa-solid fa-bars"></i>
         </button>
       </nav>
     </div>
-    <div id="mobile-menu" class="mobile-menu">
+    <div id="mobile-menu" class="mobile-menu" aria-hidden="true">
       <a href="${home}">Home</a>
       <a href="${categories}">Categories</a>
       <a href="artisans.html">Find professionals</a>
@@ -103,28 +91,7 @@
   document.body.classList.add('nav-ready');
 })();
 
-// Delegated events keep shared navigation actions working after the header is rendered.
 document.addEventListener('click', async (event) => {
-  const signOutButton = event.target.closest('#professional-sign-out');
-  if (signOutButton) {
-    signOutButton.disabled = true;
-    signOutButton.textContent = 'Signing out…';
-    try {
-      const [{ signOut }, { auth }] = await Promise.all([
-        import('firebase/auth'),
-        import('./firebase.js')
-      ]);
-      await signOut(auth);
-      window.location.replace('professional-login.html');
-    } catch (error) {
-      console.error('Professional sign-out failed:', error);
-      signOutButton.disabled = false;
-      signOutButton.textContent = 'Log out';
-      window.alert('We could not sign you out. Please check your connection and try again.');
-    }
-    return;
-  }
-
   const menuButton = event.target.closest('#menu-btn');
   if (menuButton) {
     const menu = document.getElementById('mobile-menu');
@@ -132,6 +99,7 @@ document.addEventListener('click', async (event) => {
     if (!menu) return;
     const isOpen = menu.classList.toggle('open');
     menuButton.setAttribute('aria-expanded', String(isOpen));
+    menu.setAttribute('aria-hidden', String(!isOpen));
     icon?.classList.toggle('fa-bars', !isOpen);
     icon?.classList.toggle('fa-xmark', isOpen);
     return;
@@ -142,8 +110,30 @@ document.addEventListener('click', async (event) => {
     const button = document.getElementById('menu-btn');
     const icon = document.getElementById('menu-icon');
     menu?.classList.remove('open');
+    menu?.setAttribute('aria-hidden', 'true');
     button?.setAttribute('aria-expanded', 'false');
     icon?.classList.add('fa-bars');
     icon?.classList.remove('fa-xmark');
-    }
+    return;
+  }
+
+  const signOutButton = event.target.closest(
+    '#professional-sign-out, #professional-sign-out-mobile'
+  );
+  if (!signOutButton) return;
+  signOutButton.disabled = true;
+  signOutButton.textContent = 'Signing out…';
+  try {
+    const [{ signOut }, { auth }] = await Promise.all([
+      import('firebase/auth'),
+      import('./firebase.js')
+    ]);
+    await signOut(auth);
+    window.location.replace('professional-login.html');
+  } catch (error) {
+    console.error('Professional sign-out failed:', error);
+    signOutButton.disabled = false;
+    signOutButton.textContent = 'Log out';
+    window.alert('We could not sign you out. Please check your connection and try again.');
+  }
 });

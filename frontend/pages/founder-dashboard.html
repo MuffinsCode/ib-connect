@@ -19,6 +19,8 @@
   <link rel="stylesheet" href="../assets/css/founder-applications.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
   <script type="module" src="../assets/js/shared-nav.js"></script>
+  <script>document.documentElement.classList.add('auth-pending');</script>
+  <style>html.auth-pending body{visibility:hidden}</style>
 </head>
 
 <body class="founder-dashboard-page">
@@ -33,6 +35,7 @@
   <main>
     <section class="page-hero">
       <div class="container">
+        <p class="founder-greeting">Hi, <span id="founder-greeting-name">Hakeem Popoola</span> <span aria-hidden="true">👋</span></p>
         <div class="eyebrow">Platform control centre</div>
         <h1>Founder dashboard</h1>
         <p class="lead">Manage professional listings, review profile details and monitor directory activity.</p>
