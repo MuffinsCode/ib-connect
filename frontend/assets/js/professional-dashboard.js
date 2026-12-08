@@ -1,5 +1,62 @@
-/* IB Connect professional dashboard: local demo profile editing and image previews. */
+/* IB Connect professional dashboard: live account identity and approval status. */
+import { onAuthStateChanged } from "firebase/auth";
+import { doc, getDoc } from "firebase/firestore";
+import { auth, db } from "./firebase.js";
+
 (() => {
+  const setText = (id, value) => {
+    const element = document.getElementById(id);
+    if (element) element.textContent = value;
+  };
+
+  function renderApproval(status, businessName, category) {
+    const normalized = String(status || "").toLowerCase();
+    const approved = normalized === "approved" || normalized === "active";
+    const rejected = normalized === "rejected";
+    const label = approved ? "Approved" : rejected ? "Rejected" : "Pending approval";
+
+    setText("dashboard-side-business-name", businessName || "Your business");
+    setText("dashboard-side-category", category || "Business category");
+    setText("dashboard-side-approval-status", label);
+    setText("professional-approval-pill", label);
+    setText("professional-approval-title", approved
+      ? "Your professional listing is approved!"
+      : rejected ? "Your application was not approved" : "Your listing is awaiting review");
+    setText("professional-approval-description", approved
+      ? "Your business is approved and eligible to appear in the IB Connect directory."
+      : rejected ? "Please contact IB Connect support if you would like more information."
+      : "Your business profile will appear publicly after the IB Connect team approves it.");
+    const icon = document.getElementById("professional-approval-icon");
+    if (icon) icon.innerHTML = approved
+      ? '<i class="fa-solid fa-circle-check"></i>'
+      : rejected ? '<i class="fa-solid fa-circle-xmark"></i>'
+      : '<i class="fa-solid fa-hourglass-half"></i>';
+  }
+
+  async function loadProfessionalDashboard(user) {
+    if (!user) return;
+    try {
+      const [userSnap, professionalSnap, applicationSnap] = await Promise.all([
+        getDoc(doc(db, "users", user.uid)),
+        getDoc(doc(db, "professionals", user.uid)),
+        getDoc(doc(db, "professionalApplications", user.uid))
+      ]);
+      const account = userSnap.exists() ? userSnap.data() : {};
+      const professional = professionalSnap.exists() ? professionalSnap.data() : {};
+      const application = applicationSnap.exists() ? applicationSnap.data() : {};
+      const businessName = professional.businessName || application.businessName || "Your business";
+      const category = professional.category || application.category || "Business category";
+      const status = professional.verificationStatus || application.status || account.accountStatus || "pending";
+      renderApproval(status, businessName, category);
+    } catch (error) {
+      console.error("Could not load professional dashboard details:", error);
+      setText("professional-approval-title", "We couldn't load your approval status");
+      setText("professional-approval-description", "Please refresh the page. Your account access is still protected.");
+      setText("professional-approval-pill", "Status unavailable");
+    }
+  }
+
+  onAuthStateChanged(auth, loadProfessionalDashboard);
   const form = document.getElementById('professional-profile-form');
   const storageKey = 'ibconnect_professional_profile';
   const message = document.getElementById('dashboard-profile-message');

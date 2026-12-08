@@ -48,17 +48,14 @@
 
         <section class="section dashboard-section">
             <div class="container">
-                <div class="dashboard-demo-alert"><i class="fa-solid fa-circle-info"></i><span><strong>Dashboard
-                            preview</strong> — Changes to text details are saved in this browser only. Account access,
-                        secure image uploads, approval actions and live analytics will be connected with
-                        Firebase.</span></div>
+                <div class="dashboard-demo-alert"><i class="fa-solid fa-circle-info"></i><span><strong>Workspace update</strong> — Your account and approval status are connected to Firebase. Business image uploads and live analytics are not available yet.</span></div>
 
-                <div class="dashboard-status-banner">
-                    <div class="dashboard-status-icon"><i class="fa-solid fa-hourglass-half"></i></div>
-                    <div><strong>Your listing is awaiting review</strong>
-                        <p>Your business profile will only appear publicly after the IB Connect team approves it.</p>
+                <div class="dashboard-status-banner" id="professional-approval-banner">
+                    <div class="dashboard-status-icon" id="professional-approval-icon"><i class="fa-solid fa-circle-check"></i></div>
+                    <div><strong id="professional-approval-title">Checking your approval status…</strong>
+                        <p id="professional-approval-description">Your latest account status is being retrieved.</p>
                     </div>
-                    <span class="dashboard-status-pill">Pending review</span>
+                    <span class="dashboard-status-pill" id="professional-approval-pill">Checking…</span>
                 </div>
 
                 <div class="dashboard-stats-grid">
@@ -88,7 +85,7 @@
                             <div class="dashboard-avatar" id="dashboard-avatar"><i class="fa-solid fa-store"></i></div>
                             <strong id="dashboard-side-business-name">Your business</strong><span
                                 id="dashboard-side-category">Business category</span><span
-                                class="dashboard-side-status">Pending approval</span>
+                                class="dashboard-side-status" id="dashboard-side-approval-status">Checking status…</span>
                         </div>
                         <nav class="dashboard-side-nav" aria-label="Dashboard sections"><a class="active"
                                 href="professional-dashboard.html"><i class="fa-solid fa-house"></i> Overview</a><a
