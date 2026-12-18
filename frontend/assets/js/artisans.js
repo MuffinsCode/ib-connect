@@ -1,4 +1,4 @@
-import { collection, getDocs, query, where } from "firebase/firestore";
+import { collection, getDocsFromServer, query, where } from "firebase/firestore";
 import { db } from "./firebase.js";
 
 "use strict";
@@ -162,7 +162,9 @@ document.addEventListener("DOMContentLoaded", async () => {
         where("verificationStatus", "==", "approved"),
         where("accountStatus", "==", "active")
       );
-      const snapshot = await getDocs(approvedQuery);
+      // Always fetch the latest public profile data so newly uploaded images appear
+      // on directory cards instead of an older cached profile snapshot.
+      const snapshot = await getDocsFromServer(approvedQuery);
       directoryArtisans = snapshot.docs.map((item) => {
         const data = item.data();
         return {
