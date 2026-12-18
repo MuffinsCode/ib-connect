@@ -407,3 +407,32 @@ html[data-theme="dark"] .artisan-card .artisan-link {
 html[data-theme="dark"] .artisan-card .artisan-link:hover {
   color: #1d4ed8 !important;
 }
+
+
+/* Keep the founder's live professional directory readable in dark mode. */
+html[data-theme="dark"] .founder-dashboard-page .founder-profiles-table {
+  background: #ffffff !important;
+  color: #172033 !important;
+  border-collapse: separate;
+}
+html[data-theme="dark"] .founder-dashboard-page .founder-profiles-table thead,
+html[data-theme="dark"] .founder-dashboard-page .founder-profiles-table th,
+html[data-theme="dark"] .founder-dashboard-page .founder-profiles-table tbody,
+html[data-theme="dark"] .founder-dashboard-page .founder-profiles-table td {
+  background: #ffffff !important;
+  color: #172033 !important;
+}
+html[data-theme="dark"] .founder-dashboard-page .founder-profiles-table td a {
+  color: #2563eb !important;
+}
+html[data-theme="dark"] .founder-dashboard-page .founder-profiles-table td button {
+  color: inherit;
+}
+html[data-theme="dark"] .founder-dashboard-page .table-wrap {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+html[data-theme="dark"] .founder-dashboard-page .table-scroll-hint {
+  color: #a7b4c8 !important;
+}
