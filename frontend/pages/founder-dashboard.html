@@ -77,11 +77,15 @@
             <div class="muted">Pending applications</div>
             <div class="stat" id="founder-pending-count">—</div>
           </div>
+          <div class="card">
+            <div class="muted">Homepage features</div>
+            <div class="stat" id="homepage-featured-count">0 / 3</div>
+          </div>
         </div>
 
         <div class="card" style="margin-top:20px">
           <h2>Live professional directory</h2>
-          <p class="muted" style="margin:8px 0 18px">Approved and active professionals loaded directly from Firestore. Review applications above to publish new profiles.</p>
+          <p class="muted" style="margin:8px 0 18px">Approved and active professionals loaded directly from Firestore. Use the Homepage column to feature up to 3 profiles on the public homepage.</p>
           <div class="table-wrap">
             <table class="founder-profiles-table">
               <thead>
@@ -93,12 +97,13 @@
                   <th>Views</th>
                   <th>Record</th>
                   <th>Verification</th>
+                  <th>Homepage</th>
                   <th>Created</th>
                 </tr>
               </thead>
               <tbody id="founder-artisan-list">
                 <tr>
-                  <td colspan="8">Loading profiles…</td>
+                  <td colspan="9">Loading profiles…</td>
                 </tr>
               </tbody>
             </table>
