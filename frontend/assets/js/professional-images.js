@@ -1,5 +1,5 @@
 import { onAuthStateChanged } from "firebase/auth";
-import { doc, getDoc, updateDoc, serverTimestamp } from "firebase/firestore";
+import { doc, onSnapshot, updateDoc, serverTimestamp } from "firebase/firestore";
 import { auth, db } from "./firebase.js";
 
 const CLOUD_NAME = "kqwy7v2f";
@@ -21,6 +21,7 @@ const profileAvatar = document.getElementById("dashboard-avatar");
 let currentUser = null;
 let images = { profileImage: null, coverImage: null, galleryImages: [] };
 let busy = false;
+let stopImagesListener = null;
 
 function feedback(text, type = "") {
   if (!message) return;
@@ -34,24 +35,24 @@ function validate(file) {
   return "";
 }
 
-function imageElement(record, alt, className = "") {
+function imageElement(record, alt) {
   const img = document.createElement("img");
   img.src = record.url;
   img.alt = alt;
-  if (className) img.className = className;
   img.loading = "lazy";
   img.referrerPolicy = "no-referrer";
   return img;
 }
 
-function removeButton(label, action, index = "") {
+function removeButton(label, action, publicId) {
   const button = document.createElement("button");
   button.type = "button";
   button.className = "dashboard-image-remove";
   button.dataset.removeImage = action;
-  if (index !== "") button.dataset.index = String(index);
-  button.textContent = "Remove";
-  button.setAttribute("aria-label", "Remove " + label);
+  button.dataset.publicId = publicId;
+  button.textContent = "Delete permanently";
+  button.setAttribute("aria-label", "Permanently delete " + label);
+  button.disabled = busy;
   return button;
 }
 
@@ -60,10 +61,8 @@ function renderImages() {
     profilePreview.replaceChildren();
     if (images.profileImage?.url) {
       profilePreview.append(imageElement(images.profileImage, "Business profile image"));
-      profilePreview.append(removeButton("profile image", "profile"));
-    } else {
-      profilePreview.innerHTML = '<i class="fa-regular fa-image"></i>';
-    }
+      profilePreview.append(removeButton("profile image", "profileImage", images.profileImage.publicId));
+    } else profilePreview.innerHTML = '<i class="fa-regular fa-image"></i>';
   }
   if (profileAvatar) {
     profileAvatar.replaceChildren();
@@ -74,10 +73,8 @@ function renderImages() {
     coverPreview.replaceChildren();
     if (images.coverImage?.url) {
       coverPreview.append(imageElement(images.coverImage, "Business cover image"));
-      coverPreview.append(removeButton("cover image", "cover"));
-    } else {
-      coverPreview.innerHTML = '<i class="fa-regular fa-images"></i>';
-    }
+      coverPreview.append(removeButton("cover image", "coverImage", images.coverImage.publicId));
+    } else coverPreview.innerHTML = '<i class="fa-regular fa-images"></i>';
   }
   if (galleryPreview) {
     galleryPreview.replaceChildren();
@@ -88,7 +85,7 @@ function renderImages() {
         const wrapper = document.createElement("div");
         wrapper.className = "dashboard-gallery-item";
         wrapper.append(imageElement(item, "Business gallery image " + (index + 1)));
-        wrapper.append(removeButton("gallery image " + (index + 1), "gallery", index));
+        wrapper.append(removeButton("gallery image " + (index + 1), "galleryImages", item.publicId));
         galleryPreview.append(wrapper);
       });
     }
@@ -130,7 +127,11 @@ async function withBusy(task) {
     await task();
   } catch (error) {
     console.error("Business image operation failed:", error);
-    feedback(error.message || "We couldn't save that image. Please try again.", "is-error");
+    const code = error?.code || "";
+    const reason = code.includes("permission-denied")
+      ? "IB Connect could not save this image to your account. Confirm your professional account is approved and active, then try again."
+      : error.message || "We couldn't save that image. Please try again.";
+    feedback(reason, "is-error");
   } finally {
     busy = false;
     renderImages();
@@ -150,7 +151,7 @@ async function handleSingleUpload(input, field, label) {
     feedback("Uploading " + label.toLowerCase() + "…");
     const uploaded = await uploadToCloudinary(file);
     await saveImageFields({ [field]: uploaded });
-    feedback(label + " uploaded and saved. It will now appear on your public artisan profile.", "is-success");
+    feedback(label + " uploaded and synced to your IB Connect account.", "is-success");
     input.value = "";
   });
 }
@@ -178,46 +179,76 @@ galleryInput?.addEventListener("change", async () => {
       uploaded.push(await uploadToCloudinary(files[index]));
     }
     await saveImageFields({ galleryImages: [...images.galleryImages, ...uploaded] });
-    feedback(`${uploaded.length} gallery image(s) uploaded and saved.`, "is-success");
+    feedback(`${uploaded.length} gallery image(s) uploaded and synced to your account.`, "is-success");
   });
 });
 
+async function deleteImageOnServer(publicId, slot) {
+  if (!currentUser) throw new Error("Your session has expired. Please sign in again.");
+  const idToken = await currentUser.getIdToken();
+  const response = await fetch("/api/delete-professional-image", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${idToken}`
+    },
+    body: JSON.stringify({ publicId, slot })
+  });
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok || !result.deleted) {
+    throw new Error(result.error || "The image could not be deleted. Please try again.");
+  }
+}
 document.addEventListener("click", async (event) => {
   const button = event.target.closest("[data-remove-image]");
   if (!button || busy) return;
-  const action = button.dataset.removeImage;
-  const confirmed = window.confirm("Remove this image from your IB Connect profile?");
-  if (!confirmed) return;
+  const slot = button.dataset.removeImage;
+  const publicId = button.dataset.publicId;
+  if (!publicId || !["profileImage", "coverImage", "galleryImages"].includes(slot)) return;
+
+  if (!window.confirm("Permanently delete this image from Cloudinary and remove it from your IB Connect profile? This cannot be undone.")) return;
+
   await withBusy(async () => {
-    if (action === "profile") {
-      await saveImageFields({ profileImage: null });
-    } else if (action === "cover") {
-      await saveImageFields({ coverImage: null });
-    } else if (action === "gallery") {
-      const index = Number(button.dataset.index);
-      const next = images.galleryImages.filter((_, itemIndex) => itemIndex !== index);
-      await saveImageFields({ galleryImages: next });
-    }
-    feedback("Image removed from your profile. The hosted file remains in Cloudinary.", "is-success");
+    feedback("Permanently deleting image…");
+    await deleteImageOnServer(publicId, slot);
+    if (slot === "galleryImages") {
+      images.galleryImages = images.galleryImages.filter(image => image.publicId !== publicId);
+    } else images[slot] = null;
+    renderImages();
+    feedback("Image permanently deleted from Cloudinary and removed from your profile.", "is-success");
   });
 });
 
-onAuthStateChanged(auth, async (user) => {
+onAuthStateChanged(auth, (user) => {
   currentUser = user;
+  stopImagesListener?.();
+  stopImagesListener = null;
+  images = { profileImage: null, coverImage: null, galleryImages: [] };
+  renderImages();
   if (!user) return;
-  try {
-    const snapshot = await getDoc(doc(db, "professionals", user.uid));
-    if (snapshot.exists()) {
+
+  feedback("Syncing your saved business images…");
+  stopImagesListener = onSnapshot(
+    doc(db, "professionals", user.uid),
+    (snapshot) => {
+      if (!snapshot.exists()) {
+        feedback("Your professional profile could not be found.", "is-error");
+        return;
+      }
       const data = snapshot.data();
       images = {
         profileImage: data.profileImage || null,
         coverImage: data.coverImage || null,
         galleryImages: Array.isArray(data.galleryImages) ? data.galleryImages.slice(0, MAX_GALLERY) : []
       };
+      renderImages();
+      if (!busy) feedback("Your saved images are synced with this account.", "is-success");
+    },
+    (error) => {
+      console.error("Could not sync saved business images:", error);
+      feedback(error.code === "permission-denied"
+        ? "Your account cannot read its professional profile. Check that you are signed into the approved professional account."
+        : "We couldn't sync your saved images. Check your connection and refresh.", "is-error");
     }
-    renderImages();
-  } catch (error) {
-    console.error("Could not load saved business images:", error);
-    feedback("We couldn't load your saved images. Refresh the page to try again.", "is-error");
-  }
+  );
 });

@@ -1,4 +1,4 @@
-import { doc, getDoc } from "firebase/firestore";
+import { doc, getDocFromServer } from "firebase/firestore";
 import { getFunctions, httpsCallable } from "firebase/functions";
 import { app, db } from "./firebase.js";
 
@@ -39,7 +39,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   let artisan;
   try {
-    const snapshot = await getDoc(doc(db, "professionals", artisanId));
+    const snapshot = await getDocFromServer(doc(db, "professionals", artisanId));
     if (!snapshot.exists()) {
       showUnavailable("This professional profile does not exist or is no longer available.");
       return;
