@@ -54,3 +54,58 @@
   border-radius: 12px; background: #e2e8f0;
 }
 .dashboard-image-note { line-height: 1.6; }
+
+
+/* Founder live directory row actions */
+.founder-directory-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 205px;
+}
+.founder-directory-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #fff;
+  color: #1e40af;
+  font-size: .78rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.founder-directory-btn:disabled { opacity: .55; cursor: wait; }
+.founder-directory-btn.founder-deactivate-btn {
+  border-color: #fecaca;
+  color: #b91c1c;
+  background: #fff;
+}
+.founder-directory-btn.founder-activate-btn {
+  border-color: #a7f3d0;
+  color: #047857;
+  background: #fff;
+}
+.founder-inactive-badge {
+  background: #374151 !important;
+  color: #f9fafb !important;
+}
+.founder-profile-inactive td { opacity: .78; }
+html[data-theme="dark"] .founder-directory-btn {
+  background: #1f2937;
+  border-color: #4b5563;
+  color: #bfdbfe;
+}
+html[data-theme="dark"] .founder-directory-btn.founder-deactivate-btn {
+  background: #3f1d24;
+  border-color: #7f1d1d;
+  color: #fecaca;
+}
+html[data-theme="dark"] .founder-directory-btn.founder-activate-btn {
+  background: #12352d;
+  border-color: #166534;
+  color: #a7f3d0;
+}
