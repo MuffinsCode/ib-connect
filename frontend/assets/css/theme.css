@@ -396,3 +396,14 @@ html[data-theme="dark"] .booking-modal-content {
   align-items: center !important;
   gap: 12px !important;
 }
+
+
+/* Preserve the original blue accents on artisan cards in dark mode. */
+html[data-theme="dark"] .artisan-card .artisan-category,
+html[data-theme="dark"] .artisan-card .artisan-link {
+  color: #2563eb !important;
+}
+
+html[data-theme="dark"] .artisan-card .artisan-link:hover {
+  color: #1d4ed8 !important;
+}
