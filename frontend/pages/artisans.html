@@ -57,8 +57,9 @@
         <div id="artisan-search" class="directory-search mt-10">
           <input id="artisan-search-input" type="search" placeholder="Search artisans, businesses or services..."
             aria-label="Search artisans">
-          <input id="artisan-location-filter" type="search" placeholder="Filter by location..."
-            aria-label="Filter by location">
+          <input id="artisan-location-filter" type="search" list="artisan-location-suggestions"
+            placeholder="e.g. Bodija, Oluyole, Ibadan..." aria-label="Filter by location">
+          <datalist id="artisan-location-suggestions"></datalist>
           <select id="artisan-category-filter" aria-label="Filter by category">
             <option value="all">All Categories</option>
             <option value="electrician">Electrician</option>
@@ -70,6 +71,7 @@
           </select>
           <button id="artisan-search-btn" class="btn-primary" type="button"><i class="fa-solid fa-magnifying-glass"></i>
             Search</button>
+          <button id="artisan-clear-btn" class="directory-clear-btn" type="button">Clear filters</button>
         </div>
       </div>
     </section>

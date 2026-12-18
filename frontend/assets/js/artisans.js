@@ -9,17 +9,37 @@ document.addEventListener("DOMContentLoaded", async () => {
   const locationFilter = document.getElementById("artisan-location-filter");
   const categoryFilter = document.getElementById("artisan-category-filter");
   const searchButton = document.getElementById("artisan-search-btn");
+  const clearButton = document.getElementById("artisan-clear-btn");
   const artisanCount = document.getElementById("artisan-count");
   const emptyState = document.getElementById("artisan-empty-state");
+  const locationSuggestions = document.getElementById("artisan-location-suggestions");
 
   if (!artisanGrid) return;
 
   let directoryArtisans = [];
 
+  const categoryAliases = {
+    electrician: ["electrician", "electrical", "electrical services"],
+    plumbing: ["plumbing", "plumber", "plumbers"],
+    mechanic: ["mechanic", "mechanics", "auto mechanic", "automotive"],
+    photography: ["photography", "photographer", "photographers"],
+    "fashion designer": ["fashion designer", "fashion design", "tailor", "tailoring"],
+    "makeup artist": ["makeup artist", "makeup", "make-up", "mua"]
+  };
+
   function escapeHTML(value) {
     return String(value ?? "").replace(/[&<>"']/g, (char) => ({
       "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
     }[char]));
+  }
+
+  function normalize(value) {
+    return String(value ?? "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, " ")
+      .trim();
   }
 
   function whatsappNumber(phone) {
@@ -39,11 +59,20 @@ document.addEventListener("DOMContentLoaded", async () => {
     const card = document.createElement("article");
     card.className = "artisan-card directory-artisan-card";
     card.dataset.artisanId = artisan.id;
-    card.dataset.category = String(artisan.category).toLowerCase();
+    card.dataset.category = normalize(artisan.category);
+
+    const imageMarkup = artisan.profileImage?.url
+      ? `<img class="directory-profile-image" src="${escapeHTML(artisan.profileImage.url)}" alt="${escapeHTML(artisan.businessName)} profile" loading="lazy">`
+      : '<div class="artisan-placeholder"><i class="fa-solid fa-user"></i></div>';
+
+    const contactNumber = whatsappNumber(artisan.whatsapp || artisan.phone);
+    const whatsappMarkup = contactNumber
+      ? `<a href="${whatsappLink(artisan)}" class="whatsapp-enquiry" target="_blank" rel="noopener noreferrer" aria-label="Enquire with ${escapeHTML(artisan.businessName)} on WhatsApp"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>`
+      : "";
 
     card.innerHTML = `
       <div class="artisan-image directory-artisan-image">
-        <div class="artisan-placeholder"><i class="fa-solid fa-user"></i></div>
+        ${imageMarkup}
         <span class="verified-badge"><i class="fa-solid fa-circle-check"></i> Verified</span>
       </div>
       <div class="artisan-content directory-artisan-content">
@@ -54,12 +83,10 @@ document.addEventListener("DOMContentLoaded", async () => {
             ? `<i class="fa-solid fa-star"></i><strong>${escapeHTML(Number(artisan.rating).toFixed(1))}</strong><span>(${escapeHTML(artisan.reviews)} reviews)</span>`
             : `<span>No reviews yet</span>`}
         </div>
-        <p class="artisan-location"><i class="fa-solid fa-location-dot"></i>${escapeHTML(artisan.location)}</p>
+        <p class="artisan-location"><i class="fa-solid fa-location-dot"></i> ${escapeHTML(artisan.location)}</p>
         <div class="directory-card-actions">
           <a href="artisan-profile.html?id=${encodeURIComponent(artisan.id)}" class="artisan-link">View Profile</a>
-          <a href="${whatsappLink(artisan)}" class="whatsapp-enquiry" target="_blank" rel="noopener noreferrer" aria-label="Enquire with ${escapeHTML(artisan.businessName)} on WhatsApp">
-            <i class="fa-brands fa-whatsapp"></i> WhatsApp
-          </a>
+          ${whatsappMarkup}
         </div>
       </div>`;
     return card;
@@ -67,32 +94,64 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   function renderArtisans(list) {
     artisanGrid.replaceChildren(...list.map(createArtisanCard));
-    artisanCount.textContent = `${list.length} professional${list.length === 1 ? "" : "s"}`;
+    if (artisanCount) {
+      artisanCount.textContent = `${list.length} professional${list.length === 1 ? "" : "s"} found`;
+    }
     if (emptyState) {
       emptyState.classList.toggle("hidden", list.length !== 0);
-      if (!list.length) emptyState.textContent = directoryArtisans.length
-        ? "No professionals match your search. Try another service or category."
-        : "There are currently no approved professionals available. Please check back soon.";
+      if (!list.length) {
+        emptyState.textContent = directoryArtisans.length
+          ? "No professionals match these filters. Try a different service or location, or clear your filters."
+          : "There are currently no approved professionals available. Please check back soon.";
+      }
     }
   }
 
   function filterArtisans() {
-    const term = (searchInput?.value || "").toLowerCase().trim();
-    const locationTerm = (locationFilter?.value || "").toLowerCase().trim();
-    const category = (categoryFilter?.value || "all").toLowerCase();
-    const aliases = { plumber: "plumbing", photographer: "photography" };
-    const selectedCategory = aliases[category] || category;
+    const stopWords = new Set(["in", "near", "at", "the", "and", "for", "a", "an", "of"]);
+    const terms = normalize(searchInput?.value).split(" ").filter((term) => term && !stopWords.has(term));
+    const locationTerm = normalize(locationFilter?.value);
+    const selectedCategory = normalize(categoryFilter?.value || "all");
 
     const filtered = directoryArtisans.filter((artisan) => {
-      const artisanCategory = String(artisan.category || "").toLowerCase();
-      const categoryWords = artisanCategory === "plumbing" ? "plumber plumbing" :
-        artisanCategory === "photography" ? "photographer photography" : artisanCategory;
-      const searchable = [artisan.businessName, artisan.category, categoryWords, artisan.location, ...(artisan.services || [])].join(" ").toLowerCase();
-      const location = String(artisan.location || "").toLowerCase();
-      const categoryMatch = selectedCategory === "all" || artisanCategory === selectedCategory;
-      return searchable.includes(term) && location.includes(locationTerm) && categoryMatch;
+      const category = normalize(artisan.category);
+      const aliases = categoryAliases[selectedCategory] || [selectedCategory];
+      const categoryMatch = selectedCategory === "all" || aliases.some((alias) =>
+        category === normalize(alias) || category.includes(normalize(alias))
+      );
+      const artisanAliases = categoryAliases[category] || Object.values(categoryAliases)
+        .flat()
+        .filter((alias) => category.includes(normalize(alias)) || normalize(alias).includes(category));
+
+      const searchableText = normalize([
+        artisan.businessName,
+        artisan.category,
+        artisan.location,
+        artisan.description,
+        ...artisanAliases,
+        ...(artisan.services || [])
+      ].join(" "));
+      const searchMatch = terms.every((term) => searchableText.includes(term));
+      const locationMatch = !locationTerm || normalize(artisan.location).includes(locationTerm);
+
+      return categoryMatch && searchMatch && locationMatch;
     });
+
     renderArtisans(filtered);
+  }
+
+  function populateLocationSuggestions() {
+    if (!locationSuggestions) return;
+    const locations = new Set();
+    directoryArtisans.forEach(({ location }) => {
+      const value = String(location || "").trim();
+      if (value) locations.add(value);
+    });
+    locationSuggestions.replaceChildren(...[...locations].sort().map((location) => {
+      const option = document.createElement("option");
+      option.value = location;
+      return option;
+    }));
   }
 
   async function loadApprovedProfessionals() {
@@ -115,17 +174,19 @@ document.addEventListener("DOMContentLoaded", async () => {
           whatsapp: data.whatsapp || data.phone || "",
           description: data.description || "",
           services: Array.isArray(data.services) ? data.services : [],
+          profileImage: data.profileImage || null,
           rating: Number(data.averageRating) || 0,
           reviews: Number(data.totalReviews) || 0,
           verified: true
         };
       });
       directoryArtisans.sort((a, b) => a.businessName.localeCompare(b.businessName));
+      populateLocationSuggestions();
       filterArtisans();
     } catch (error) {
       console.error("Could not load approved professionals:", error);
       artisanGrid.innerHTML = '<p class="text-red-600" role="alert">We could not load professionals right now. Please refresh the page.</p>';
-      artisanCount.textContent = "";
+      if (artisanCount) artisanCount.textContent = "";
       if (emptyState) emptyState.classList.add("hidden");
     }
   }
@@ -139,11 +200,21 @@ document.addEventListener("DOMContentLoaded", async () => {
     filterArtisans();
     document.getElementById("artisan-results")?.scrollIntoView({ behavior: "smooth", block: "start" });
   });
+  clearButton?.addEventListener("click", () => {
+    if (searchInput) searchInput.value = "";
+    if (locationFilter) locationFilter.value = "";
+    if (categoryFilter) categoryFilter.value = "all";
+    window.history.replaceState({}, "", window.location.pathname);
+    filterArtisans();
+  });
   searchInput?.addEventListener("input", filterArtisans);
   locationFilter?.addEventListener("input", filterArtisans);
   categoryFilter?.addEventListener("change", filterArtisans);
   [searchInput, locationFilter].forEach((input) => input?.addEventListener("keydown", (event) => {
-    if (event.key === "Enter") { event.preventDefault(); filterArtisans(); }
+    if (event.key === "Enter") {
+      event.preventDefault();
+      filterArtisans();
+    }
   }));
 
   await loadApprovedProfessionals();
