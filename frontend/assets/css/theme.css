@@ -436,3 +436,21 @@ html[data-theme="dark"] .founder-dashboard-page .table-wrap {
 html[data-theme="dark"] .founder-dashboard-page .table-scroll-hint {
   color: #a7b4c8 !important;
 }
+
+
+/* Keep the founder directory dark while improving table text contrast. */
+html[data-theme="dark"] .founder-dashboard-page .founder-profiles-table,
+html[data-theme="dark"] .founder-dashboard-page .founder-profiles-table thead,
+html[data-theme="dark"] .founder-dashboard-page .founder-profiles-table th,
+html[data-theme="dark"] .founder-dashboard-page .founder-profiles-table tbody,
+html[data-theme="dark"] .founder-dashboard-page .founder-profiles-table td,
+html[data-theme="dark"] .founder-dashboard-page .table-wrap {
+  background: #111827 !important;
+  color: #f3f4f6 !important;
+}
+html[data-theme="dark"] .founder-dashboard-page .founder-profiles-table td a {
+  color: #60a5fa !important;
+}
+html[data-theme="dark"] .founder-dashboard-page .table-wrap {
+  border-color: #374151 !important;
+}
