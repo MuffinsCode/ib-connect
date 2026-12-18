@@ -345,3 +345,54 @@ html[data-theme="dark"] .booking-modal-content {
     gap: 10px !important;
   }
 }
+
+
+/* Unified navigation layout across public and dashboard pages. */
+@media (min-width: 1024px) {
+  #shared-site-header #desktop-nav-links,
+  #shared-site-header #desktop-nav-actions {
+    display: flex !important;
+  }
+  #shared-site-header #theme-toggle-desktop {
+    display: inline-flex !important;
+  }
+  #shared-site-header #theme-toggle-mobile,
+  #shared-site-header #menu-btn {
+    display: none !important;
+  }
+}
+@media (max-width: 1023px) {
+  #shared-site-header #desktop-nav-links,
+  #shared-site-header #desktop-nav-actions,
+  #shared-site-header #theme-toggle-desktop {
+    display: none !important;
+  }
+  #shared-site-header #theme-toggle-mobile,
+  #shared-site-header #menu-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  #shared-site-header #theme-toggle-mobile {
+    margin-left: auto !important;
+  }
+}
+#shared-site-header nav {
+  width: 100%;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
+#shared-site-header #desktop-nav-links {
+  flex: 1 1 auto !important;
+  justify-content: center !important;
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+  gap: clamp(12px, 1.35vw, 22px) !important;
+  margin-inline: clamp(8px, 1vw, 16px) !important;
+}
+#shared-site-header #desktop-nav-actions {
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  gap: 12px !important;
+}
