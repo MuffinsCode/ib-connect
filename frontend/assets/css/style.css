@@ -3017,3 +3017,24 @@ body.founder-dashboard-page #shared-site-header + main {
   .directory-profile-image { position: absolute; inset: 0; }
   .directory-artisan-image { position: relative; }
 }
+
+
+/* Compact artisan photos on small screens. */
+@media (max-width: 700px) {
+  .directory-artisan-card {
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .directory-artisan-image {
+    height: 112px;
+    min-height: 112px;
+    margin: 10px 0 10px 10px;
+    align-self: center;
+    border-radius: 12px;
+  }
+
+  .directory-profile-image {
+    border-radius: inherit;
+  }
+}
