@@ -240,3 +240,23 @@ html[data-theme="dark"] .booking-modal-content {
   background-color: #ffffff !important;
   border-color: #e2e8f0 !important;
 }
+
+
+/* Shared navigation layout: consistent spacing and one theme toggle per viewport. */
+#shared-site-header nav { display:flex; align-items:center; justify-content:space-between; gap:clamp(12px,1.5vw,24px); }
+#shared-site-header nav > a:first-child { flex:0 0 auto; white-space:nowrap; }
+#shared-site-header nav > ul { display:flex; align-items:center; justify-content:center; gap:clamp(16px,1.55vw,27px) !important; flex:1 1 auto; min-width:0; margin-inline:clamp(8px,1vw,18px); }
+#shared-site-header nav > ul li, #shared-site-header nav > ul a { white-space:nowrap; }
+#shared-site-header #theme-toggle-desktop { flex:0 0 42px; }
+#shared-site-header #theme-toggle-mobile, #shared-site-header #menu-btn { display:none !important; }
+@media (max-width:1279px) {
+  #shared-site-header nav > ul, #shared-site-header nav > div.hidden.lg\:flex { display:none !important; }
+  #shared-site-header #theme-toggle-mobile, #shared-site-header #menu-btn { display:inline-flex !important; align-items:center; justify-content:center; }
+  #shared-site-header #theme-toggle-mobile { margin-left:auto; }
+  #shared-site-header #menu-btn { flex:0 0 42px; width:42px; height:42px; }
+  #shared-site-header nav { gap:12px; }
+}
+@media (min-width:1280px) {
+  #shared-site-header #theme-toggle-mobile, #shared-site-header #menu-btn { display:none !important; }
+  #shared-site-header nav > ul, #shared-site-header nav > div.hidden.lg\:flex { display:flex !important; }
+}
