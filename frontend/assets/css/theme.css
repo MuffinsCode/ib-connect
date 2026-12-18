@@ -138,3 +138,71 @@ html[data-theme="dark"] .theme-toggle {
 @media (min-width: 640px) and (max-width: 1023px) {
   #shared-site-header #theme-toggle-desktop { display: none !important; }
 }
+
+/* Navigation toggle visibility: only one toggle is visible at each breakpoint. */
+@media (min-width: 1024px) {
+  #shared-site-header #theme-toggle-mobile,
+  #shared-site-header .theme-toggle.lg\\:hidden {
+    display: none !important;
+  }
+}
+@media (max-width: 1023px) {
+  #shared-site-header #theme-toggle-desktop {
+    display: none !important;
+  }
+}
+
+/* Keep typography dark inside cards whose light backgrounds are unchanged. */
+html[data-theme="dark"] .category-card,
+html[data-theme="dark"] .artisan-card,
+html[data-theme="dark"] .artisan-card .artisan-content,
+html[data-theme="dark"] .process-card,
+html[data-theme="dark"] .feature-item,
+html[data-theme="dark"] .why-card,
+html[data-theme="dark"] .hero-card,
+html[data-theme="dark"] .search-card,
+html[data-theme="dark"] .stat-card,
+html[data-theme="dark"] .service-card,
+html[data-theme="dark"] .how-card {
+  color: #172033 !important;
+}
+html[data-theme="dark"] .category-card h1,
+html[data-theme="dark"] .category-card h2,
+html[data-theme="dark"] .category-card h3,
+html[data-theme="dark"] .category-card p,
+html[data-theme="dark"] .artisan-card h1,
+html[data-theme="dark"] .artisan-card h2,
+html[data-theme="dark"] .artisan-card h3,
+html[data-theme="dark"] .artisan-card p,
+html[data-theme="dark"] .artisan-content *,
+html[data-theme="dark"] .process-card h1,
+html[data-theme="dark"] .process-card h2,
+html[data-theme="dark"] .process-card h3,
+html[data-theme="dark"] .process-card p,
+html[data-theme="dark"] .feature-item h1,
+html[data-theme="dark"] .feature-item h2,
+html[data-theme="dark"] .feature-item h3,
+html[data-theme="dark"] .feature-item p,
+html[data-theme="dark"] .why-card h1,
+html[data-theme="dark"] .why-card h2,
+html[data-theme="dark"] .why-card h3,
+html[data-theme="dark"] .why-card p,
+html[data-theme="dark"] .hero-card h1,
+html[data-theme="dark"] .hero-card h2,
+html[data-theme="dark"] .hero-card h3,
+html[data-theme="dark"] .hero-card p,
+html[data-theme="dark"] .search-card label,
+html[data-theme="dark"] .stat-card h1,
+html[data-theme="dark"] .stat-card h2,
+html[data-theme="dark"] .stat-card h3,
+html[data-theme="dark"] .stat-card p,
+html[data-theme="dark"] .service-card h1,
+html[data-theme="dark"] .service-card h2,
+html[data-theme="dark"] .service-card h3,
+html[data-theme="dark"] .service-card p,
+html[data-theme="dark"] .how-card h1,
+html[data-theme="dark"] .how-card h2,
+html[data-theme="dark"] .how-card h3,
+html[data-theme="dark"] .how-card p {
+  color: #172033 !important;
+}
