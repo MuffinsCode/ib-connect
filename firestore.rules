@@ -11,14 +11,46 @@ service cloud.firestore {
     }
 
     // Public directory: only approved and active professional profiles are visible.
+    // An approved professional may update only their own public business details.
+    // Public directory: only approved and active professional profiles are visible.
+    // Professionals may edit only their own public business details after approval.
+    // Founder access remains unchanged through the separate isFounder() grant below.
+    // Public directory: only approved and active professional profiles are visible.
+    // Professionals may edit only their own public business details after approval.
+    // Founder access remains unchanged through the separate isFounder() grant below.
     match /professionals/{professionalId} {
       allow get, list: if resource.data.verificationStatus == 'approved'
                        && resource.data.accountStatus == 'active';
+
+      allow update: if signedIn()
+                    && request.auth.uid == professionalId
+                    && resource.data.verificationStatus == 'approved'
+                    && resource.data.accountStatus == 'active'
+                    && request.resource.data.uid == resource.data.uid
+                    && request.resource.data.verificationStatus == resource.data.verificationStatus
+                    && request.resource.data.accountStatus == resource.data.accountStatus
+                    && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+                      'businessName', 'category', 'location', 'phone',
+                      'whatsapp', 'description', 'services', 'updatedAt'
+                    ])
+                    && request.resource.data.businessName is string
+                    && request.resource.data.businessName.size() >= 2
+                    && request.resource.data.businessName.size() <= 120
+                    && request.resource.data.category is string
+                    && request.resource.data.location is string
+                    && request.resource.data.phone is string
+                    && request.resource.data.whatsapp is string
+                    && request.resource.data.description is string
+                    && request.resource.data.description.size() >= 1
+                    && request.resource.data.description.size() <= 600
+                    && request.resource.data.services is list
+                    && request.resource.data.services.size() >= 1
+                    && request.resource.data.services.size() <= 20
+                    && request.resource.data.updatedAt == request.time;
+
       allow read, write: if isFounder();
     }
 
-    // A professional may create their own pending account record once.
-    // Role and account status are fixed by rules, not supplied freely by clients.
     match /users/{userId} {
       allow get: if signedIn() && request.auth.uid == userId;
       allow create: if signedIn()
