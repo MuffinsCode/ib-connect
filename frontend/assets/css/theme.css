@@ -260,3 +260,88 @@ html[data-theme="dark"] .booking-modal-content {
   #shared-site-header #theme-toggle-mobile, #shared-site-header #menu-btn { display:none !important; }
   #shared-site-header nav > ul, #shared-site-header nav > div.hidden.lg\:flex { display:flex !important; }
 }
+
+/* Definitive shared header layout (homepage and all generated inner-page headers). */
+#shared-site-header nav {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 20px !important;
+}
+#shared-site-header nav > a:first-child {
+  flex: 0 0 auto !important;
+  white-space: nowrap;
+}
+#shared-site-header #desktop-nav-links {
+  display: none !important;
+  flex: 1 1 auto;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: clamp(12px, 1.35vw, 22px) !important;
+  margin: 0 clamp(8px, 1vw, 16px);
+}
+#shared-site-header #desktop-nav-links li,
+#shared-site-header #desktop-nav-links a {
+  white-space: nowrap;
+}
+#shared-site-header #desktop-nav-actions {
+  display: none !important;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 12px !important;
+}
+#shared-site-header #theme-toggle-desktop {
+  display: inline-flex !important;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  align-items: center;
+  justify-content: center;
+}
+#shared-site-header #theme-toggle-mobile,
+#shared-site-header #menu-btn {
+  display: none !important;
+}
+@media (min-width: 1280px) {
+  #shared-site-header #desktop-nav-links,
+  #shared-site-header #desktop-nav-actions {
+    display: flex !important;
+  }
+  #shared-site-header #theme-toggle-desktop {
+    display: inline-flex !important;
+  }
+  #shared-site-header #theme-toggle-mobile,
+  #shared-site-header #menu-btn {
+    display: none !important;
+  }
+}
+@media (max-width: 1279px) {
+  #shared-site-header #desktop-nav-links,
+  #shared-site-header #desktop-nav-actions,
+  #shared-site-header #theme-toggle-desktop {
+    display: none !important;
+  }
+  #shared-site-header #theme-toggle-mobile,
+  #shared-site-header #menu-btn {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+  }
+  #shared-site-header #theme-toggle-mobile {
+    margin-left: auto;
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+  }
+  #shared-site-header #menu-btn {
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    margin-left: 4px;
+  }
+  #shared-site-header nav {
+    gap: 10px !important;
+  }
+}

@@ -60,7 +60,7 @@
           <i class="fa-solid fa-location-dot text-primary text-2xl"></i>
           <span class="logo-text">IB Connect</span>
         </a>
-        <ul class="hidden lg:flex items-center gap-10">
+        <ul id="desktop-nav-links" class="hidden lg:flex items-center gap-10">
           <li><a href="${home}" class="nav-link">Home</a></li>
           <li><a href="${categories}" class="nav-link">Categories</a></li>
           <li><a href="artisans.html" class="nav-link${active('artisans.html')}">Find professionals</a></li>
@@ -68,7 +68,7 @@
           <li><a href="contact.html" class="nav-link${active('contact.html')}">Contact</a></li>
           <li><a href="support.html" class="nav-link${active('support.html')}">Support</a></li>
         </ul>
-        <div class="hidden lg:flex items-center gap-4">
+        <div id="desktop-nav-actions" class="hidden lg:flex items-center gap-4">
           <button class="theme-toggle" id="theme-toggle-desktop" type="button" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode"><i class="fa-solid fa-moon" aria-hidden="true"></i></button>
           <a href="professional-login.html" class="btn-outline">Login</a>
           <a href="professional-register.html" class="btn-primary">Become a Partner</a>
