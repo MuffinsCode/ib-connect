@@ -206,3 +206,37 @@ html[data-theme="dark"] .how-card h3,
 html[data-theme="dark"] .how-card p {
   color: #172033 !important;
 }
+
+
+/* Consistent dark text for content inside cards that intentionally stay light.
+   Applied site-wide, including artisan profiles, booking panels and dashboards. */
+html[data-theme="dark"] :is(
+  .hero-card,
+  .search-card,
+  .category-card,
+  .artisan-card,
+  .process-card,
+  .why-card,
+  .testimonial-card,
+  .directory-search,
+  .profile-main-card,
+  .booking-card,
+  .booking-modal-content,
+  .dashboard-notification-item,
+  .dashboard-request-card,
+  .dashboard-overview-card,
+  .register-upload-card,
+  .dashboard-stat-card,
+  .founder-application-stat,
+  .founder-application-card
+) :is(h1, h2, h3, h4, h5, h6, p, span, strong, b, small, label, li, legend, dt, dd, .muted, .lead, .profile-title, .profile-description, .profile-section-title, .booking-label, .booking-price, .booking-note, .register-field, .dashboard-panel-heading p, .dashboard-image-item strong, .dashboard-image-item small) {
+  color: #172033 !important;
+}
+
+/* Artisan profile uses its own white profile and booking cards. */
+html[data-theme="dark"] .profile-main-card,
+html[data-theme="dark"] .booking-card,
+html[data-theme="dark"] .booking-modal-content {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+}
