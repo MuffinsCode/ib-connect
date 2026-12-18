@@ -34,9 +34,11 @@
             <span class="logo-text">IB Connect</span>
           </a>
           <div class="hidden sm:flex items-center gap-5">
+            <button class="theme-toggle" id="theme-toggle-desktop" type="button" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode"><i class="fa-solid fa-moon" aria-hidden="true"></i></button>
             <a href="${home}" class="btn-outline">Home</a>
             <button id="${signOutId}" class="btn-outline" type="button">Log out</button>
           </div>
+          <button class="theme-toggle lg:hidden" id="theme-toggle-mobile" type="button" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode"><i class="fa-solid fa-moon" aria-hidden="true"></i></button>
           <button id="menu-btn" class="lg:hidden text-2xl text-slate-800" type="button"
             aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
             <i id="menu-icon" class="fa-solid fa-bars"></i>
@@ -67,9 +69,11 @@
           <li><a href="support.html" class="nav-link${active('support.html')}">Support</a></li>
         </ul>
         <div class="hidden lg:flex items-center gap-4">
+          <button class="theme-toggle" id="theme-toggle-desktop" type="button" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode"><i class="fa-solid fa-moon" aria-hidden="true"></i></button>
           <a href="professional-login.html" class="btn-outline">Login</a>
           <a href="professional-register.html" class="btn-primary">Become a Partner</a>
         </div>
+        <button class="theme-toggle lg:hidden" id="theme-toggle-mobile" type="button" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode"><i class="fa-solid fa-moon" aria-hidden="true"></i></button>
         <button id="menu-btn" class="lg:hidden text-2xl text-slate-800" type="button"
           aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
           <i id="menu-icon" class="fa-solid fa-bars"></i>
@@ -137,3 +141,50 @@ document.addEventListener('click', async (event) => {
     window.alert('We could not sign you out. Please check your connection and try again.');
   }
 });
+
+
+// Global light/dark theme toggle.
+(() => {
+  const storageKey = 'ib-connect-theme';
+
+  const currentTheme = () =>
+    document.documentElement.dataset.theme ||
+    (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+
+  const updateThemeButtons = () => {
+    const theme = currentTheme();
+    document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
+      const nextTheme = theme === 'dark' ? 'light' : 'dark';
+      button.setAttribute('aria-label', `Switch to ${nextTheme} mode`);
+      button.setAttribute('title', `Switch to ${nextTheme} mode`);
+      const icon = button.querySelector('i');
+      icon?.classList.toggle('fa-sun', theme === 'dark');
+      icon?.classList.toggle('fa-moon', theme !== 'dark');
+    });
+  };
+
+  updateThemeButtons();
+
+  document.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-theme-toggle]');
+    if (!button) return;
+
+    const nextTheme = currentTheme() === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = nextTheme;
+    try {
+      localStorage.setItem(storageKey, nextTheme);
+    } catch (error) {
+      console.warn('Theme preference could not be saved:', error);
+    }
+    updateThemeButtons();
+  });
+
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', (event) => {
+    let savedTheme = null;
+    try { savedTheme = localStorage.getItem(storageKey); } catch {}
+    if (!savedTheme) {
+      document.documentElement.dataset.theme = event.matches ? 'dark' : 'light';
+      updateThemeButtons();
+    }
+  });
+})();
