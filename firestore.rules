@@ -22,6 +22,64 @@ service cloud.firestore {
       allow get, list: if resource.data.verificationStatus == 'approved'
                        && resource.data.accountStatus == 'active';
 
+      function validBusinessImage(image) {
+        return image == null
+          || (image is map
+              && image.keys().hasOnly(['url', 'publicId'])
+              && image.keys().hasAll(['url', 'publicId'])
+              && image.url is string
+              && image.url.size() <= 1000
+              && image.url.matches('^https://res\\.cloudinary\\.com/kqwy7v2f/image/upload/.+')
+              && image.publicId is string
+              && image.publicId.size() >= 1
+              && image.publicId.size() <= 255);
+      }
+
+      function validGalleryImages(images) {
+        return images is list
+          && images.size() <= 6
+          && (images.size() < 1 || validBusinessImage(images[0]))
+          && (images.size() < 2 || validBusinessImage(images[1]))
+          && (images.size() < 3 || validBusinessImage(images[2]))
+          && (images.size() < 4 || validBusinessImage(images[3]))
+          && (images.size() < 5 || validBusinessImage(images[4]))
+          && (images.size() < 6 || validBusinessImage(images[5]));
+      }
+
+      function validImageUpdate() {
+        return request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+                 'profileImage', 'coverImage', 'galleryImages', 'updatedAt'
+               ])
+          && request.resource.data.keys().hasAll([
+               'profileImage', 'coverImage', 'galleryImages', 'updatedAt'
+             ])
+          && validBusinessImage(request.resource.data.profileImage)
+          && validBusinessImage(request.resource.data.coverImage)
+          && validGalleryImages(request.resource.data.galleryImages)
+          && request.resource.data.updatedAt == request.time;
+      }
+
+      function validProfileUpdate() {
+        return request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+                 'businessName', 'category', 'location', 'phone',
+                 'whatsapp', 'description', 'services', 'updatedAt'
+               ])
+          && request.resource.data.businessName is string
+          && request.resource.data.businessName.size() >= 2
+          && request.resource.data.businessName.size() <= 120
+          && request.resource.data.category is string
+          && request.resource.data.location is string
+          && request.resource.data.phone is string
+          && request.resource.data.whatsapp is string
+          && request.resource.data.description is string
+          && request.resource.data.description.size() >= 1
+          && request.resource.data.description.size() <= 600
+          && request.resource.data.services is list
+          && request.resource.data.services.size() >= 1
+          && request.resource.data.services.size() <= 20
+          && request.resource.data.updatedAt == request.time;
+      }
+
       allow update: if signedIn()
                     && request.auth.uid == professionalId
                     && resource.data.verificationStatus == 'approved'
@@ -29,24 +87,7 @@ service cloud.firestore {
                     && request.resource.data.uid == resource.data.uid
                     && request.resource.data.verificationStatus == resource.data.verificationStatus
                     && request.resource.data.accountStatus == resource.data.accountStatus
-                    && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
-                      'businessName', 'category', 'location', 'phone',
-                      'whatsapp', 'description', 'services', 'updatedAt'
-                    ])
-                    && request.resource.data.businessName is string
-                    && request.resource.data.businessName.size() >= 2
-                    && request.resource.data.businessName.size() <= 120
-                    && request.resource.data.category is string
-                    && request.resource.data.location is string
-                    && request.resource.data.phone is string
-                    && request.resource.data.whatsapp is string
-                    && request.resource.data.description is string
-                    && request.resource.data.description.size() >= 1
-                    && request.resource.data.description.size() <= 600
-                    && request.resource.data.services is list
-                    && request.resource.data.services.size() >= 1
-                    && request.resource.data.services.size() <= 20
-                    && request.resource.data.updatedAt == request.time;
+                    && (validProfileUpdate() || validImageUpdate());
 
       allow read, write: if isFounder();
     }

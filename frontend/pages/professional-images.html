@@ -5,13 +5,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description"
-    content="A preview of the tools professionals will use to manage their listing and monitor customer interest.">
+    content="Upload and manage the images displayed on your IB Connect business profile.">
   <title>Business images | IB Connect</title>
   <link rel="stylesheet" href="../assets/css/style.css">
   <link rel="stylesheet" href="../assets/css/site.css">
   <link rel="stylesheet" href="../assets/css/tailwind.css">
   <script type="module" src="../assets/js/site-ui.js"></script>
   <script type="module" src="../assets/js/professional-dashboard.js"></script>
+  <script type="module" src="../assets/js/professional-images.js"></script>
   <script type="module" src="../assets/js/dashboard-notifications.js"></script>
   <link rel="stylesheet" href="../assets/css/shared-nav.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
@@ -42,9 +43,7 @@
 
     <section class="section dashboard-section">
       <div class="container">
-        <div class="dashboard-demo-alert"><i class="fa-solid fa-circle-info"></i><span><strong>Dashboard preview</strong> — Your account, approval status and business profile are connected to Firebase. Image uploads and live analytics are not available yet.</span></div>
-
-        <div class="dashboard-status-banner">
+         <div class="dashboard-status-banner">
           <div class="dashboard-status-icon"><i class="fa-solid fa-hourglass-half"></i></div>
           <div><strong>Your listing is awaiting review</strong><p>Your business profile will only appear publicly after the IB Connect team approves it.</p></div>
           <span class="dashboard-status-pill">Pending review</span>
@@ -74,7 +73,7 @@
               <label class="dashboard-gallery-picker" for="dashboard-gallery-upload"><i class="fa-solid fa-cloud-arrow-up"></i><span><b>Add work photos</b> <small>Select images from your device</small></span></label>
               <input id="dashboard-gallery-upload" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
               <div class="dashboard-gallery-grid" id="dashboard-gallery-preview"><span>Your selected portfolio images will appear here.</span></div>
-              <p class="dashboard-image-note"><i class="fa-solid fa-circle-info"></i> Image previews are temporary in this frontend demo. Firebase Storage will handle secure uploads and saved image URLs later.</p>
+              <p class="dashboard-image-note"><i class="fa-solid fa-circle-info"></i> Images are securely hosted on Cloudinary and saved to your business profile. Removing an image hides it from IB Connect; the hosted file is not deleted from Cloudinary.</p>
               <p id="dashboard-image-message" class="dashboard-feedback" role="status" aria-live="polite"></p>
             </section>
           </div>

@@ -60,7 +60,10 @@ document.addEventListener("DOMContentLoaded", async () => {
       services: Array.isArray(data.services) ? data.services : [],
       rating: Number(data.averageRating) || 0,
       reviews: Number(data.totalReviews) || 0,
-      price: Number(data.startingPrice) || 0
+      price: Number(data.startingPrice) || 0,
+      profileImage: data.profileImage || null,
+      coverImage: data.coverImage || null,
+      galleryImages: Array.isArray(data.galleryImages) ? data.galleryImages : []
     };
   } catch (error) {
     console.error("Could not load professional profile:", error);
@@ -90,6 +93,38 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   businessName.textContent = artisan.businessName;
   category.textContent = artisan.category;
+
+  // Load the professional's saved Cloudinary images from their Firestore profile.
+  const profileImage = artisan.profileImage;
+  const coverImage = artisan.coverImage;
+  const galleryImages = artisan.galleryImages.slice(0, 6);
+  const avatar = byId("profile-image");
+  if (avatar && profileImage?.url) {
+    const image = document.createElement("img");
+    image.src = profileImage.url;
+    image.alt = artisan.businessName + " profile";
+    image.loading = "eager";
+    avatar.replaceChildren(image);
+  }
+  const cover = byId("profile-cover");
+  if (cover && coverImage?.url) {
+    cover.style.backgroundImage = `linear-gradient(180deg, rgba(0,0,0,.04), rgba(0,0,0,.08)), url("${coverImage.url}")`;
+    cover.classList.add("has-business-cover");
+  }
+  const gallerySection = byId("profile-gallery-section");
+  const gallery = byId("profile-gallery");
+  if (gallerySection && gallery && galleryImages.length) {
+    gallery.replaceChildren();
+    galleryImages.forEach((item, index) => {
+      if (!item?.url) return;
+      const image = document.createElement("img");
+      image.src = item.url;
+      image.alt = artisan.businessName + " work sample " + (index + 1);
+      image.loading = "lazy";
+      gallery.append(image);
+    });
+    gallerySection.hidden = gallery.children.length === 0;
+  }
   const hasReviews = artisan.reviews > 0;
   rating.textContent = hasReviews ? artisan.rating.toFixed(1) : "New";
   reviews.textContent = hasReviews ? `(${artisan.reviews} reviews)` : "No reviews yet";

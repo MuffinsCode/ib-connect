@@ -100,10 +100,6 @@ import { auth, db } from "./firebase.js";
 
   const form = document.getElementById("professional-profile-form");
   const message = document.getElementById("dashboard-profile-message");
-  const imageMessage = document.getElementById("dashboard-image-message");
-  const maxBytes = 5 * 1024 * 1024;
-  const allowed = ["image/jpeg", "image/png", "image/webp"];
-  const objectUrls = [];
   let currentUser = null;
   let savedProfessional = {};
 
@@ -194,88 +190,4 @@ import { auth, db } from "./firebase.js";
     });
   }
 
-  function validateFile(file) {
-    if (!allowed.includes(file.type)) return "Choose a JPG, PNG or WebP image.";
-    if (file.size > maxBytes) return "Each image must be 5MB or smaller.";
-    return "";
-  }
-
-  function previewFile(inputId, previewId, label) {
-    const input = document.getElementById(inputId);
-    const target = document.getElementById(previewId);
-    if (!input || !target || !imageMessage) return;
-    input.addEventListener("change", () => {
-      imageMessage.textContent = "";
-      imageMessage.className = "dashboard-feedback";
-      const file = input.files && input.files[0];
-      if (!file) return;
-      const error = validateFile(file);
-      if (error) {
-        input.value = "";
-        imageMessage.textContent = error;
-        imageMessage.classList.add("is-error");
-        return;
-      }
-      const url = URL.createObjectURL(file);
-      objectUrls.push(url);
-      const img = document.createElement("img");
-      img.src = url;
-      img.alt = label + " preview";
-      target.replaceChildren(img);
-      if (inputId === "dashboard-profile-upload") {
-        const avatar = document.getElementById("dashboard-avatar");
-        if (avatar) {
-          const avatarImage = document.createElement("img");
-          avatarImage.src = url;
-          avatarImage.alt = "Business profile image";
-          avatar.replaceChildren(avatarImage);
-        }
-      }
-      imageMessage.textContent = label + " preview updated. It has not been uploaded or saved.";
-    });
-  }
-
-  previewFile("dashboard-profile-upload", "dashboard-profile-preview", "Profile image");
-  previewFile("dashboard-cover-upload", "dashboard-cover-preview", "Cover image");
-
-  const galleryInput = document.getElementById("dashboard-gallery-upload");
-  if (galleryInput && imageMessage) galleryInput.addEventListener("change", () => {
-    const files = Array.from(galleryInput.files || []);
-    const target = document.getElementById("dashboard-gallery-preview");
-    if (!target) return;
-    target.replaceChildren();
-    imageMessage.textContent = "";
-    if (files.length > 6) {
-      galleryInput.value = "";
-      target.textContent = "Select no more than 6 images.";
-      imageMessage.textContent = "You can select up to 6 gallery images.";
-      imageMessage.classList.add("is-error");
-      return;
-    }
-    for (const file of files) {
-      const error = validateFile(file);
-      if (error) {
-        galleryInput.value = "";
-        target.textContent = error;
-        imageMessage.textContent = error;
-        imageMessage.classList.add("is-error");
-        return;
-      }
-    }
-    if (!files.length) {
-      target.textContent = "Your selected portfolio images will appear here.";
-      return;
-    }
-    files.forEach(file => {
-      const url = URL.createObjectURL(file);
-      objectUrls.push(url);
-      const img = document.createElement("img");
-      img.src = url;
-      img.alt = "Portfolio image preview";
-      target.append(img);
-    });
-    imageMessage.textContent = files.length + " gallery image preview(s) selected. They have not been uploaded.";
-  });
-
-  window.addEventListener("beforeunload", () => objectUrls.forEach(url => URL.revokeObjectURL(url)));
 })();
