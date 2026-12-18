@@ -398,6 +398,21 @@ html[data-theme="dark"] .booking-modal-content {
 }
 
 
+/* Keep featured business cards readable against the dark section background. */
+html[data-theme="dark"] .artisan-card,
+html[data-theme="dark"] .artisan-card .artisan-content {
+  background: #ffffff !important;
+  color: #172033 !important;
+  border-color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] .artisan-card h3,
+html[data-theme="dark"] .artisan-card .artisan-rating,
+html[data-theme="dark"] .artisan-card .artisan-rating span,
+html[data-theme="dark"] .artisan-card .artisan-location {
+  color: #334155 !important;
+}
+
 /* Preserve the original blue accents on artisan cards in dark mode. */
 html[data-theme="dark"] .artisan-card .artisan-category,
 html[data-theme="dark"] .artisan-card .artisan-link {
