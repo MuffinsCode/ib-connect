@@ -705,3 +705,69 @@ html[data-theme="dark"] .professional-dashboard-page .dashboard-notification-ite
 html[data-theme="dark"] .professional-dashboard-page .dashboard-notification-item button:hover {
   color: #93c5fd !important;
 }
+
+
+/* Professional dashboard: cohesive dark surfaces and readable card typography. */
+html[data-theme="dark"] .professional-dashboard-page .dashboard-panel,
+html[data-theme="dark"] .professional-dashboard-page .dashboard-sidebar {
+  background: #111c2e !important;
+  border-color: #263449 !important;
+  color: #e5edf8 !important;
+}
+
+html[data-theme="dark"] .professional-dashboard-page .dashboard-stat-card,
+html[data-theme="dark"] .professional-dashboard-page .dashboard-overview-card,
+html[data-theme="dark"] .professional-dashboard-page .dashboard-recent-item,
+html[data-theme="dark"] .professional-dashboard-page .dashboard-notification-item,
+html[data-theme="dark"] .professional-dashboard-page .dashboard-request-card {
+  background: #172438 !important;
+  border-color: #2b3b52 !important;
+  color: #e5edf8 !important;
+  box-shadow: 0 5px 16px rgba(0, 0, 0, .14);
+}
+
+html[data-theme="dark"] .professional-dashboard-page .dashboard-stat-card :is(strong, small, p),
+html[data-theme="dark"] .professional-dashboard-page .dashboard-overview-card :is(strong, b),
+html[data-theme="dark"] .professional-dashboard-page .dashboard-recent-item strong,
+html[data-theme="dark"] .professional-dashboard-page .dashboard-notification-copy strong,
+html[data-theme="dark"] .professional-dashboard-page .dashboard-request-card strong {
+  color: #f3f4f6 !important;
+}
+
+html[data-theme="dark"] .professional-dashboard-page .dashboard-overview-card small,
+html[data-theme="dark"] .professional-dashboard-page .dashboard-recent-item small,
+html[data-theme="dark"] .professional-dashboard-page .dashboard-recent-item time,
+html[data-theme="dark"] .professional-dashboard-page .dashboard-notification-copy p,
+html[data-theme="dark"] .professional-dashboard-page .dashboard-notification-copy small,
+html[data-theme="dark"] .professional-dashboard-page .dashboard-stat-card p,
+html[data-theme="dark"] .professional-dashboard-page .dashboard-stat-card small {
+  color: #aebdd0 !important;
+}
+
+html[data-theme="dark"] .professional-dashboard-page .dashboard-panel-heading h2,
+html[data-theme="dark"] .professional-dashboard-page .dashboard-empty-activity h3,
+html[data-theme="dark"] .professional-dashboard-page .dashboard-panel h2,
+html[data-theme="dark"] .professional-dashboard-page .dashboard-panel h3 {
+  color: #f8fafc !important;
+}
+
+html[data-theme="dark"] .professional-dashboard-page .dashboard-panel-heading p,
+html[data-theme="dark"] .professional-dashboard-page .dashboard-greeting,
+html[data-theme="dark"] .professional-dashboard-page .dashboard-panel > p {
+  color: #b8c5d6 !important;
+}
+
+html[data-theme="dark"] .professional-dashboard-page .dashboard-recent-item:hover,
+html[data-theme="dark"] .professional-dashboard-page .dashboard-overview-card:hover {
+  background: #1d304a !important;
+  border-color: #3b82f6 !important;
+}
+
+html[data-theme="dark"] .professional-dashboard-page .dashboard-panel-heading {
+  border-color: #2b3b52 !important;
+}
+
+html[data-theme="dark"] .professional-dashboard-page .dashboard-demo-label {
+  background: #26364d !important;
+  color: #cbd5e1 !important;
+}
