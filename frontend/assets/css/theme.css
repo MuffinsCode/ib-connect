@@ -587,3 +587,38 @@ html[data-theme="dark"] .professional-dashboard-page .dashboard-file-button:hove
     width: 100%;
   }
 }
+
+
+/* Stronger sidebar logout styling (overrides dark-mode muted link rules). */
+html[data-theme="dark"] .professional-dashboard-page .dashboard-sidebar .dashboard-logout-link,
+.professional-dashboard-page .dashboard-sidebar .dashboard-logout-link {
+  display: flex !important;
+  align-items: center;
+  justify-content: center !important;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 8px;
+  padding: 11px 12px !important;
+  border: 1px solid #2563eb !important;
+  border-radius: 9px !important;
+  background: #2563eb !important;
+  color: #ffffff !important;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color .2s ease, border-color .2s ease, transform .2s ease;
+}
+html[data-theme="dark"] .professional-dashboard-page .dashboard-sidebar .dashboard-logout-link:hover,
+.professional-dashboard-page .dashboard-sidebar .dashboard-logout-link:hover {
+  background: #1d4ed8 !important;
+  border-color: #1d4ed8 !important;
+  color: #ffffff !important;
+}
+html[data-theme="dark"] .professional-dashboard-page .dashboard-sidebar .dashboard-logout-link i,
+.professional-dashboard-page .dashboard-sidebar .dashboard-logout-link i {
+  color: #ffffff !important;
+}
+html[data-theme="dark"] .professional-dashboard-page .dashboard-sidebar .dashboard-logout-link:focus-visible,
+.professional-dashboard-page .dashboard-sidebar .dashboard-logout-link:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 3px;
+}
