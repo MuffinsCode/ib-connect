@@ -684,3 +684,24 @@ html[data-theme="dark"] .professional-dashboard-page .dashboard-side-nav a[aria-
   background: #2563eb !important;
   color: #ffffff !important;
 }
+
+/* Improve recent activity and notification text contrast in dark mode. */
+html[data-theme="dark"] .professional-dashboard-page .dashboard-notification-copy strong {
+  color: #f3f4f6 !important;
+}
+
+html[data-theme="dark"] .professional-dashboard-page .dashboard-notification-copy p {
+  color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"] .professional-dashboard-page .dashboard-notification-copy small {
+  color: #94a3b8 !important;
+}
+
+html[data-theme="dark"] .professional-dashboard-page .dashboard-notification-item button {
+  color: #60a5fa !important;
+}
+
+html[data-theme="dark"] .professional-dashboard-page .dashboard-notification-item button:hover {
+  color: #93c5fd !important;
+}
