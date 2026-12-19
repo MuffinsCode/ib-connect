@@ -650,3 +650,37 @@ html[data-theme="dark"] .professional-dashboard-page .dashboard-sidebar .dashboa
     opacity: .85;
   }
 }
+
+/* Clear, polished active state for professional dashboard sidebar in dark mode. */
+html[data-theme="dark"] .professional-dashboard-page .dashboard-side-nav a {
+  color: #cbd5e1 !important;
+  background: transparent;
+  border: 1px solid transparent;
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+
+html[data-theme="dark"] .professional-dashboard-page .dashboard-side-nav a:hover {
+  color: #93c5fd !important;
+  background: #172b46 !important;
+  border-color: #263f60 !important;
+}
+
+html[data-theme="dark"] .professional-dashboard-page .dashboard-side-nav a.active,
+html[data-theme="dark"] .professional-dashboard-page .dashboard-side-nav a[aria-current="page"] {
+  color: #60a5fa !important;
+  background: #172f50 !important;
+  border: 1px solid #294d78 !important;
+  box-shadow: inset 3px 0 0 #3b82f6, 0 4px 12px rgba(0, 0, 0, .12);
+  font-weight: 750;
+}
+
+html[data-theme="dark"] .professional-dashboard-page .dashboard-side-nav a.active i,
+html[data-theme="dark"] .professional-dashboard-page .dashboard-side-nav a[aria-current="page"] i {
+  color: #60a5fa !important;
+}
+
+html[data-theme="dark"] .professional-dashboard-page .dashboard-side-nav a.active .dashboard-nav-count,
+html[data-theme="dark"] .professional-dashboard-page .dashboard-side-nav a[aria-current="page"] .dashboard-nav-count {
+  background: #2563eb !important;
+  color: #ffffff !important;
+}
