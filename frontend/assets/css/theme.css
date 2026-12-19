@@ -519,20 +519,18 @@ html[data-theme="dark"] :is(
   color: #172033 !important;
 }
 
-/* Professional dashboard labels and image controls: readable in dark mode on every dashboard page. */
+/* Keep professional dashboard labels and image controls grey, with clear contrast in dark mode. */
 html[data-theme="dark"] .professional-dashboard-page .dashboard-side-profile > strong,
 html[data-theme="dark"] .professional-dashboard-page .dashboard-side-profile > span:not(.dashboard-side-status),
 html[data-theme="dark"] .professional-dashboard-page .dashboard-image-item strong,
 html[data-theme="dark"] .professional-dashboard-page .dashboard-gallery-heading strong,
 html[data-theme="dark"] .professional-dashboard-page .dashboard-gallery-picker b,
-html[data-theme="dark"] .professional-dashboard-page .dashboard-file-button {
-  color: #ffffff !important;
+html[data-theme="dark"] .professional-dashboard-page .dashboard-file-button,
+html[data-theme="dark"] .professional-dashboard-page .dashboard-logout-link {
+  color: #d1d5db !important;
 }
 
-/* Match the dashboard logout link to the blue Home navigation item. */
+/* Keep logout consistent with the same grey text treatment in light mode too. */
 .professional-dashboard-page .dashboard-logout-link {
-  color: #1d4ed8 !important;
-}
-html[data-theme="dark"] .professional-dashboard-page .dashboard-logout-link {
-  color: #60a5fa !important;
+  color: #6b7280 !important;
 }
