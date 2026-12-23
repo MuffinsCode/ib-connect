@@ -87,19 +87,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     });
   };
 
-  try {
-    // v2 retries sessions marked during the earlier broken API deployment.
-    const visitKey = `ibconnect-profile-view:v2:${artisan.id}`;
-    if (!sessionStorage.getItem(visitKey)) {
-      const visitId = crypto.randomUUID().replace(/-/g, "");
-      sessionStorage.setItem(visitKey, "pending");
-      sendActivity("profile_view", visitId)
-        .then(() => sessionStorage.setItem(visitKey, visitId))
-        .catch(() => sessionStorage.removeItem(visitKey));
-    }
-  } catch (error) {
-    console.warn("Profile view tracking is temporarily unavailable:", error);
-  }
+  // Count each successful public profile page load as a separate view.
+  sendActivity("profile_view").catch(() => {});
 
   const recordEngagement = (eventType) => sendActivity(eventType);
 
