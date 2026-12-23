@@ -1412,3 +1412,50 @@ html[data-theme="dark"] .directory-section-badge i {
     letter-spacing: .035em !important;
   }
 }
+
+
+/* Improve contrast for compact badge/pill containers on both dashboards. */
+html[data-theme="dark"] .founder-dashboard-page .record-badge {
+  background: #1e3a5f !important;
+  border: 1px solid #365477 !important;
+  color: #bfdbfe !important;
+  font-weight: 750;
+}
+html[data-theme="dark"] .founder-dashboard-page .status-badge {
+  background: #123c30 !important;
+  border: 1px solid #247653 !important;
+  color: #a7f3d0 !important;
+}
+html[data-theme="dark"] .founder-dashboard-page .status-badge.founder-inactive-badge {
+  background: #374151 !important;
+  border-color: #6b7280 !important;
+  color: #f3f4f6 !important;
+}
+html[data-theme="dark"] .professional-dashboard-page .dashboard-status-pill {
+  background: #422f12 !important;
+  border: 1px solid #8a6423 !important;
+  color: #fde68a !important;
+}
+html[data-theme="dark"] .professional-dashboard-page .dashboard-edit-tag {
+  background: #123c30 !important;
+  border: 1px solid #247653 !important;
+  color: #a7f3d0 !important;
+}
+html[data-theme="dark"] .professional-dashboard-page .dashboard-edit-tag i {
+  color: #86efac !important;
+}
+html[data-theme="dark"] .professional-dashboard-page .dashboard-side-status {
+  background: #1e3a5f !important;
+  border: 1px solid #365477 !important;
+  color: #bfdbfe !important;
+}
+html[data-theme="dark"] .professional-dashboard-page .dashboard-side-status.approved {
+  background: #123c30 !important;
+  border-color: #247653 !important;
+  color: #a7f3d0 !important;
+}
+html[data-theme="dark"] .professional-dashboard-page .dashboard-side-status.pending {
+  background: #422f12 !important;
+  border-color: #8a6423 !important;
+  color: #fde68a !important;
+}
