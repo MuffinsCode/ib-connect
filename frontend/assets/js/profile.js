@@ -71,8 +71,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     return;
   }
 
-  // Record one profile view per tab session. The server validates visibility
-  // and uses an idempotent event record before incrementing the counter.
+  // Record one profile view per tab session.
   try {
     const visitKey = `ibconnect-profile-view:${artisan.id}`;
     let visitId = sessionStorage.getItem(visitKey);
@@ -82,14 +81,27 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
     const functions = getFunctions(app, "africa-south1");
     const recordView = httpsCallable(functions, "recordProfessionalProfileView");
-    // Do not delay profile rendering while the analytics request completes.
     recordView({ professionalId: artisan.id, visitId }).catch((error) => {
       console.warn("Profile view tracking is temporarily unavailable:", error);
     });
   } catch (error) {
-    // Profile rendering must continue even if analytics is temporarily unavailable.
     console.warn("Profile view tracking is temporarily unavailable:", error);
   }
+
+  // Each customer action receives a unique ID; analytics never blocks navigation.
+  const recordEngagement = async (eventType) => {
+    try {
+      const functions = getFunctions(app, "africa-south1");
+      const recordEvent = httpsCallable(functions, "recordProfessionalEngagement");
+      await recordEvent({
+        professionalId: artisan.id,
+        eventId: crypto.randomUUID().replace(/-/g, ""),
+        eventType
+      });
+    } catch (error) {
+      console.warn("Customer engagement tracking is temporarily unavailable:", error);
+    }
+  };
 
   businessName.textContent = artisan.businessName;
   category.textContent = artisan.category;
@@ -150,6 +162,13 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   location.querySelector("span").textContent = artisan.location;
   phone.querySelector("span").textContent = artisan.phone || "Contact details unavailable";
+  if (artisan.phone) {
+    phone.href = `tel:${String(artisan.phone).replace(/[^\d+]/g, "")}`;
+    phone.setAttribute("aria-label", `Call ${artisan.businessName}`);
+    phone.addEventListener("click", () => recordEngagement("phone_click"));
+  } else {
+    phone.hidden = true;
+  }
   description.textContent = artisan.description;
   price.textContent = artisan.price > 0 ? `₦${artisan.price.toLocaleString("en-NG")}` : "Contact for pricing";
   modalBusinessName.textContent = artisan.businessName;
@@ -175,13 +194,19 @@ document.addEventListener("DOMContentLoaded", async () => {
     modal.setAttribute("aria-hidden", "true");
   }
 
-  requestBtn?.addEventListener("click", openModal);
+  requestBtn?.addEventListener("click", () => {
+    recordEngagement("booking_form_open");
+    openModal();
+  });
   contactBtn?.addEventListener("click", () => {
-    const phoneNumber = String(artisan.phone || "").replace(/[^\d+]/g, "");
-    if (phoneNumber) window.location.href = `tel:${phoneNumber}`;
-    else if (artisan.whatsapp) {
+    if (artisan.whatsapp) {
       const digits = String(artisan.whatsapp).replace(/\D/g, "");
+      recordEngagement("whatsapp_click");
       window.open(`https://wa.me/${digits}`, "_blank", "noopener,noreferrer");
+    } else if (artisan.phone) {
+      const phoneNumber = String(artisan.phone).replace(/[^\d+]/g, "");
+      recordEngagement("phone_click");
+      window.location.href = `tel:${phoneNumber}`;
     } else {
       alert("Contact details are not available for this professional yet.");
     }
@@ -195,4 +220,167 @@ document.addEventListener("DOMContentLoaded", async () => {
     event.preventDefault();
     alert("The service request submission system is not connected yet. Please contact the professional directly for now.");
   });
+});
+
+// Profile-page photo preview: opens each selected image in-place.
+document.addEventListener("DOMContentLoaded", () => {
+  const gallery = document.getElementById("profile-gallery");
+  if (!gallery) return;
+
+  const installViewer = () => {
+    const tiles = [...gallery.querySelectorAll(".profile-gallery-tile")];
+    if (!tiles.length || gallery.dataset.viewerReady === "true") return;
+    gallery.dataset.viewerReady = "true";
+    const photos = tiles.map(tile => ({
+      url: tile.querySelector("img")?.src,
+      alt: tile.querySelector("img")?.alt || "Professional work photo"
+    })).filter(photo => photo.url);
+    if (!photos.length) return;
+
+    const viewer = document.createElement("div");
+    viewer.className = "gallery-lightbox profile-photo-lightbox";
+    viewer.hidden = true;
+    viewer.setAttribute("role", "dialog");
+    viewer.setAttribute("aria-modal", "true");
+    viewer.setAttribute("aria-label", "Work photo preview");
+    viewer.innerHTML = `
+      <button class="gallery-lightbox-close" type="button" aria-label="Close photo viewer">&times;</button>
+      <button class="gallery-lightbox-prev" type="button" aria-label="Previous photo"><i class="fa-solid fa-chevron-left"></i></button>
+      <div class="gallery-lightbox-content">
+        <div class="gallery-lightbox-image-stage"><img class="gallery-lightbox-image" alt="" draggable="false"></div>
+        <div class="gallery-lightbox-toolbar">
+          <button class="gallery-zoom-out" type="button" aria-label="Zoom out">−</button>
+          <button class="gallery-zoom-reset" type="button" aria-label="Reset zoom">100%</button>
+          <button class="gallery-zoom-in" type="button" aria-label="Zoom in">+</button>
+        </div>
+        <p class="gallery-lightbox-counter" aria-live="polite"></p>
+      </div>
+      <button class="gallery-lightbox-next" type="button" aria-label="Next photo"><i class="fa-solid fa-chevron-right"></i></button>`;
+    document.body.append(viewer);
+
+    const image = viewer.querySelector(".gallery-lightbox-image");
+    const counter = viewer.querySelector(".gallery-lightbox-counter");
+    const close = viewer.querySelector(".gallery-lightbox-close");
+    const prev = viewer.querySelector(".gallery-lightbox-prev");
+    const next = viewer.querySelector(".gallery-lightbox-next");
+    const zoomIn = viewer.querySelector(".gallery-zoom-in");
+    const zoomOut = viewer.querySelector(".gallery-zoom-out");
+    const zoomReset = viewer.querySelector(".gallery-zoom-reset");
+    let active = 0, trigger = null, scale = 1, x = 0, y = 0;
+    let pinchDistance = 0, pinchScale = 1, startX = 0, startY = 0, originX = 0, originY = 0;
+
+    const applyZoom = () => {
+      image.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
+      image.style.cursor = scale > 1 ? "grab" : "zoom-in";
+      zoomReset.textContent = `${Math.round(scale * 100)}%`;
+      zoomOut.disabled = scale <= 1;
+      zoomIn.disabled = scale >= 4;
+    };
+    const setZoom = value => {
+      scale = Math.min(4, Math.max(1, value));
+      if (scale === 1) x = y = 0;
+      applyZoom();
+    };
+    const render = () => {
+      image.src = photos[active].url;
+      image.alt = photos[active].alt;
+      counter.textContent = `${active + 1} / ${photos.length}`;
+      prev.disabled = next.disabled = photos.length < 2;
+      setZoom(1);
+    };
+    const open = (index, element) => {
+      active = index; trigger = element; render();
+      viewer.hidden = false;
+      document.body.classList.add("gallery-viewer-open");
+      close.focus();
+    };
+    const shut = () => {
+      viewer.hidden = true;
+      document.body.classList.remove("gallery-viewer-open");
+      image.removeAttribute("src");
+      setZoom(1);
+      trigger?.focus();
+    };
+    const move = direction => {
+      active = (active + direction + photos.length) % photos.length;
+      render();
+    };
+
+    tiles.forEach((tile, index) => {
+      tile.style.cursor = "zoom-in";
+      tile.setAttribute("role", "button");
+      tile.setAttribute("tabindex", "0");
+      tile.setAttribute("aria-label", `Preview work photo ${index + 1} of ${photos.length}`);
+      tile.addEventListener("click", event => {
+        if (event.target.closest(".profile-gallery-more")) return;
+        event.preventDefault();
+        open(index, tile);
+      });
+      tile.addEventListener("keydown", event => {
+        if (event.target !== tile || !["Enter", " "].includes(event.key)) return;
+        event.preventDefault();
+        open(index, tile);
+      });
+    });
+
+    close.addEventListener("click", shut);
+    prev.addEventListener("click", () => move(-1));
+    next.addEventListener("click", () => move(1));
+    zoomIn.addEventListener("click", () => setZoom(scale + .5));
+    zoomOut.addEventListener("click", () => setZoom(scale - .5));
+    zoomReset.addEventListener("click", () => setZoom(1));
+    viewer.addEventListener("click", event => { if (event.target === viewer) shut(); });
+    document.addEventListener("keydown", event => {
+      if (viewer.hidden) return;
+      if (event.key === "Escape") shut();
+      if (event.key === "ArrowLeft" && scale === 1) move(-1);
+      if (event.key === "ArrowRight" && scale === 1) move(1);
+      if ((event.key === "+" || event.key === "=") && !event.ctrlKey && !event.metaKey) setZoom(scale + .5);
+      if (event.key === "-" && !event.ctrlKey && !event.metaKey) setZoom(scale - .5);
+      if (event.key === "0") setZoom(1);
+    });
+    viewer.addEventListener("wheel", event => {
+      if (viewer.hidden) return;
+      event.preventDefault();
+      setZoom(scale + (event.deltaY < 0 ? .2 : -.2));
+    }, { passive: false });
+
+    image.addEventListener("touchstart", event => {
+      if (event.touches.length === 2) {
+        pinchDistance = Math.hypot(event.touches[0].clientX - event.touches[1].clientX, event.touches[0].clientY - event.touches[1].clientY);
+        pinchScale = scale;
+      } else if (event.touches.length === 1 && scale > 1) {
+        startX = event.touches[0].clientX; startY = event.touches[0].clientY; originX = x; originY = y;
+      }
+    }, { passive: true });
+    image.addEventListener("touchmove", event => {
+      if (event.touches.length === 2 && pinchDistance) {
+        event.preventDefault();
+        const distance = Math.hypot(event.touches[0].clientX - event.touches[1].clientX, event.touches[0].clientY - event.touches[1].clientY);
+        setZoom(pinchScale * distance / pinchDistance);
+      } else if (event.touches.length === 1 && scale > 1) {
+        event.preventDefault();
+        x = originX + event.touches[0].clientX - startX;
+        y = originY + event.touches[0].clientY - startY;
+        applyZoom();
+      }
+    }, { passive: false });
+    image.addEventListener("touchend", event => { if (event.touches.length < 2) pinchDistance = 0; }, { passive: true });
+    image.addEventListener("dblclick", () => setZoom(scale > 1 ? 1 : 2));
+    image.addEventListener("pointerdown", event => {
+      if (event.pointerType === "touch" || scale <= 1) return;
+      image.setPointerCapture(event.pointerId);
+      startX = event.clientX; startY = event.clientY; originX = x; originY = y;
+    });
+    image.addEventListener("pointermove", event => {
+      if (!image.hasPointerCapture(event.pointerId) || scale <= 1) return;
+      x = originX + event.clientX - startX;
+      y = originY + event.clientY - startY;
+      applyZoom();
+    });
+  };
+
+  const observer = new MutationObserver(installViewer);
+  observer.observe(gallery, { childList: true });
+  installViewer();
 });
