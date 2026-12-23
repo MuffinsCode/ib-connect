@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description"
-    content="A preview of the tools professionals will use to manage their listing and monitor customer interest.">
+    content="View and manage customer service requests received through your IB Connect professional profile.">
   <title>Service requests | IB Connect</title>
   <link rel="stylesheet" href="../assets/css/style.css">
   <link rel="stylesheet" href="../assets/css/site.css">
@@ -13,6 +13,7 @@
   <script type="module" src="../assets/js/site-ui.js"></script>
   <script type="module" src="../assets/js/professional-dashboard.js"></script>
   <script type="module" src="../assets/js/dashboard-notifications.js"></script>
+  <script type="module" src="../assets/js/professional-requests.js"></script>
   <link rel="stylesheet" href="../assets/css/shared-nav.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
   <script type="module" src="../assets/js/shared-nav.js"></script>
@@ -43,7 +44,7 @@
 
     <section class="section dashboard-section">
       <div class="container">
-        <div class="dashboard-demo-alert"><i class="fa-solid fa-circle-info"></i><span><strong>Dashboard preview</strong> — Your account, approval status and business profile are connected to Firebase. Image uploads and live analytics are not available yet.</span></div>
+        <div class="dashboard-demo-alert"><i class="fa-solid fa-circle-info"></i><span><strong>Live service requests</strong> — Requests submitted by customers through your public artisan profile will appear here.</span></div>
 
         <div class="dashboard-status-banner">
           <div class="dashboard-status-icon"><i class="fa-solid fa-hourglass-half"></i></div>
@@ -60,28 +61,15 @@
         <div class="dashboard-content-grid">
           <aside class="dashboard-sidebar">
             <div class="dashboard-side-profile"><div class="dashboard-avatar" id="dashboard-avatar"><i class="fa-solid fa-store"></i></div><strong id="dashboard-side-business-name">Your business</strong><span id="dashboard-side-category">Business category</span><span class="dashboard-side-status">Pending approval</span></div>
-            <nav class="dashboard-side-nav" aria-label="Dashboard sections"><a class="" href="professional-dashboard.html"><i class="fa-solid fa-house"></i> Overview</a><a class="" href="professional-notifications.html"><i class="fa-regular fa-bell"></i> Notifications <span class="dashboard-nav-count" id="dashboard-unread-count">2</span></a><a class="active" href="professional-requests.html"><i class="fa-regular fa-calendar-check"></i> Service requests <span class="dashboard-nav-count muted">1</span></a><a class="" href="professional-profile.html"><i class="fa-regular fa-building"></i> Business profile</a><a class="" href="professional-images.html"><i class="fa-regular fa-images"></i> Business images</a><a class="" href="professional-activity.html"><i class="fa-solid fa-chart-line"></i> Activity & analytics</a><a class="" href="professional-notification-settings.html"><i class="fa-solid fa-sliders"></i> Notification settings</a></nav>
+            <nav class="dashboard-side-nav" aria-label="Dashboard sections"><a class="" href="professional-dashboard.html"><i class="fa-solid fa-house"></i> Overview</a><a class="" href="professional-notifications.html"><i class="fa-regular fa-bell"></i> Notifications <span class="dashboard-nav-count" id="dashboard-unread-count">2</span></a><a class="active" href="professional-requests.html"><i class="fa-regular fa-calendar-check"></i> Service requests <span class="dashboard-nav-count" id="requests-nav-count" hidden>0</span></a><a class="" href="professional-profile.html"><i class="fa-regular fa-building"></i> Business profile</a><a class="" href="professional-images.html"><i class="fa-regular fa-images"></i> Business images</a><a class="" href="professional-activity.html"><i class="fa-solid fa-chart-line"></i> Activity & analytics</a><a class="" href="professional-notification-settings.html"><i class="fa-solid fa-sliders"></i> Notification settings</a></nav>
             <a class="dashboard-logout-link" href="professional-login.html"><i class="fa-solid fa-arrow-right-from-bracket"></i> Sign in / switch account</a>
           </aside>
 
           <div class="dashboard-main">
 <section class="dashboard-panel" id="dashboard-service-requests">
-              <div class="dashboard-panel-heading"><div><span class="dashboard-panel-kicker">CUSTOMER ENQUIRIES</span><h2>Service requests</h2><p>Review incoming requests and keep track of their progress.</p></div><span class="dashboard-demo-label">Demo data</span></div>
-              <div class="dashboard-request-list" id="dashboard-request-list">
-                <article class="dashboard-request-card">
-                  <div class="dashboard-request-top"><div><span class="dashboard-request-ref">REQUEST · IC-1024</span><h3>Kitchen sink pipe repair</h3></div><span class="dashboard-request-status pending">Pending</span></div>
-                  <div class="dashboard-request-meta"><span><i class="fa-regular fa-user"></i> Adeola A.</span><span><i class="fa-solid fa-location-dot"></i> Oluyole, Ibadan</span><span><i class="fa-regular fa-calendar"></i> 12 Dec 2026</span></div>
-                  <p class="dashboard-request-description">The kitchen sink pipe is leaking and needs inspection and repair.</p>
-                  <div class="dashboard-request-actions"><button type="button" class="btn btn-primary demo-request-action" data-action="accept">Accept request</button><button type="button" class="dashboard-request-secondary demo-request-action" data-action="reject">Decline</button><a href="https://wa.me/" class="dashboard-request-whatsapp" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a></div>
-                </article>
-                <article class="dashboard-request-card">
-                  <div class="dashboard-request-top"><div><span class="dashboard-request-ref">REQUEST · IC-1023</span><h3>Bathroom tap replacement</h3></div><span class="dashboard-request-status accepted">Accepted</span></div>
-                  <div class="dashboard-request-meta"><span><i class="fa-regular fa-user"></i> Samuel O.</span><span><i class="fa-solid fa-location-dot"></i> Ring Road, Ibadan</span><span><i class="fa-regular fa-calendar"></i> 14 Dec 2026</span></div>
-                  <p class="dashboard-request-description">Replace a faulty bathroom tap and check the water connection.</p>
-                  <div class="dashboard-request-actions"><span class="dashboard-request-complete"><i class="fa-solid fa-circle-check"></i> Request accepted</span><a href="https://wa.me/" class="dashboard-request-whatsapp" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a></div>
-                </article>
-              </div>
-              <p class="dashboard-demo-footnote"><i class="fa-solid fa-circle-info"></i> Sample requests only. Accepting or declining here demonstrates the interface; no customer is contacted and no booking is processed.</p>
+              <div class="dashboard-panel-heading"><div><span class="dashboard-panel-kicker">CUSTOMER ENQUIRIES</span><h2>Service requests</h2><p>Review incoming requests and keep track of their progress.</p></div><span class="dashboard-demo-label" id="requests-summary">Loading requests…</span></div>
+              <div class="dashboard-request-list" id="dashboard-request-list"><p class="dashboard-empty-activity">Loading your service requests…</p></div>
+              <p id="requests-message" class="dashboard-request-message" role="status" aria-live="polite"></p>
             </section>
           </div>
         </div>

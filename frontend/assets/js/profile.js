@@ -230,10 +230,49 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (event.target === modal) closeModal();
   });
 
-  bookingForm?.addEventListener("submit", (event) => {
-    event.preventDefault();
-    alert("The service request submission system is not connected yet. Please contact the professional directly for now.");
-  });
+  if (bookingForm) {
+    const feedback = document.createElement("p");
+    feedback.id = "booking-form-message";
+    feedback.setAttribute("role", "status");
+    feedback.setAttribute("aria-live", "polite");
+    feedback.style.marginTop = "12px";
+    bookingForm.append(feedback);
+    const dateInput = bookingForm.elements.serviceDate;
+    if (dateInput) dateInput.min = new Date().toISOString().slice(0, 10);
+    bookingForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!bookingForm.reportValidity()) return;
+      const button = bookingForm.querySelector('button[type="submit"]');
+      const originalLabel = button?.textContent || "Send Request";
+      if (button) { button.disabled = true; button.textContent = "Sending…"; }
+      feedback.textContent = "Sending your request…";
+      feedback.className = "";
+      const values = new FormData(bookingForm);
+      try {
+        const response = await fetch("/api/request-service", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            professionalId: artisan.id,
+            customerName: values.get("customerName"),
+            customerPhone: values.get("customerPhone"),
+            serviceDate: values.get("serviceDate"),
+            serviceDescription: values.get("serviceDescription")
+          })
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(result.error || "Your request could not be sent. Please try again.");
+        bookingForm.reset();
+        feedback.textContent = "Request sent successfully! Reference: " + result.reference + ". The professional can now review your request.";
+        feedback.className = "is-success";
+      } catch (error) {
+        console.error("Service request submission failed:", error);
+        feedback.textContent = error.message || "We couldn't send your request. Please try again.";
+        feedback.className = "is-error";
+      } finally {
+        if (button) { button.disabled = false; button.textContent = originalLabel; }
+      }
+    });
+  }
 });
 
 // Profile-page photo preview: opens each selected image in-place.
