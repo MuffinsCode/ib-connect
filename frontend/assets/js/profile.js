@@ -170,10 +170,24 @@ document.addEventListener("DOMContentLoaded", async () => {
   } else {
     phone.hidden = true;
   }
-  if (whatsappLink && artisan.whatsapp) {
-    const whatsappDigits = String(artisan.whatsapp).replace(/\D/g, "");
-    if (whatsappDigits) {
-      whatsappLink.href = "https://wa.me/" + whatsappDigits;
+  const whatsappNumber = (value) => {
+    let digits = String(value || "").replace(/\D/g, "");
+    if (digits.startsWith("0")) digits = "234" + digits.slice(1);
+    if (digits.length === 10) digits = "234" + digits;
+    return digits;
+  };
+  const whatsappMessage = "Hello " + artisan.businessName + ", I found your profile on IB Connect. I am interested in your " + artisan.category + " services. Please let me know how I can make an enquiry.";
+  const whatsappUrl = () => {
+    const digits = whatsappNumber(artisan.whatsapp || artisan.phone);
+    return digits ? "https://wa.me/" + digits + "?text=" + encodeURIComponent(whatsappMessage) : "";
+  };
+
+  if (whatsappLink) {
+    const url = whatsappUrl();
+    if (url) {
+      whatsappLink.href = url;
+      whatsappLink.target = "_blank";
+      whatsappLink.rel = "noopener noreferrer";
       whatsappLink.hidden = false;
       whatsappLink.addEventListener("click", () => recordEngagement("whatsapp_click"));
     }
