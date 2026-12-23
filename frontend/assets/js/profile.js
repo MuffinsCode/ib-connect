@@ -16,6 +16,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   const reviews = byId("profile-reviews");
   const location = byId("profile-location");
   const phone = byId("profile-phone");
+  const whatsappLink = byId("profile-whatsapp");
   const description = byId("profile-description");
   const services = byId("profile-services");
   const price = byId("profile-price");
@@ -169,6 +170,15 @@ document.addEventListener("DOMContentLoaded", async () => {
   } else {
     phone.hidden = true;
   }
+  if (whatsappLink && artisan.whatsapp) {
+    const whatsappDigits = String(artisan.whatsapp).replace(/\D/g, "");
+    if (whatsappDigits) {
+      whatsappLink.href = "https://wa.me/" + whatsappDigits;
+      whatsappLink.hidden = false;
+      whatsappLink.addEventListener("click", () => recordEngagement("whatsapp_click"));
+    }
+  }
+
   description.textContent = artisan.description;
   price.textContent = artisan.price > 0 ? `₦${artisan.price.toLocaleString("en-NG")}` : "Contact for pricing";
   modalBusinessName.textContent = artisan.businessName;

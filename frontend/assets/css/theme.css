@@ -2158,3 +2158,12 @@ body.gallery-viewer-open { overflow: hidden; }
   font-weight: 700;
 }
 .profile-photo-lightbox .gallery-lightbox-image { cursor: zoom-in; }
+
+/* Direct WhatsApp contact link on artisan profile pages. */
+.profile-whatsapp-link { display:inline-flex; align-items:center; gap:10px; width:fit-content; margin-top:14px; padding:11px 16px; border:1px solid #16a34a; border-radius:10px; background:#f0fdf4; color:#15803d !important; font-weight:700; text-decoration:none; transition:background .2s ease,transform .2s ease; }
+.profile-whatsapp-link i { font-size:1.25rem; color:#16a34a !important; }
+.profile-whatsapp-link:hover { background:#dcfce7; transform:translateY(-1px); }
+.profile-whatsapp-link[hidden] { display:none !important; }
+html[data-theme="dark"] .profile-whatsapp-link { background:#123323; border-color:#23864b; color:#bbf7d0 !important; }
+html[data-theme="dark"] .profile-whatsapp-link i { color:#4ade80 !important; }
+html[data-theme="dark"] .profile-whatsapp-link:hover { background:#17452f; }
