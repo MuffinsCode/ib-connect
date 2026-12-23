@@ -1820,3 +1820,88 @@ html[data-theme="dark"] .professional-dashboard-page :is(
   outline: 3px solid #93c5fd !important;
   outline-offset: 3px;
 }
+
+
+/* Dashboard icon and emoji contrast: overview tiles and icon holders across dashboard pages. */
+html[data-theme="dark"] .professional-dashboard-page :is(
+  .dashboard-overview-icon,
+  .dashboard-stat-icon,
+  .dashboard-status-icon,
+  .dashboard-avatar,
+  .dashboard-empty-activity > span,
+  .dashboard-notification-icon,
+  .dashboard-notification-summary-icon,
+  .dashboard-preference-icon,
+  .dashboard-request-icon,
+  .dashboard-activity-icon,
+  .dashboard-side-icon
+) {
+  background: #203a59 !important;
+  border: 1px solid #52749d !important;
+  color: #bfdbfe !important;
+  -webkit-text-fill-color: #bfdbfe !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+
+html[data-theme="dark"] .professional-dashboard-page :is(
+  .dashboard-overview-icon,
+  .dashboard-stat-icon,
+  .dashboard-status-icon,
+  .dashboard-avatar,
+  .dashboard-empty-activity > span,
+  .dashboard-notification-icon,
+  .dashboard-notification-summary-icon,
+  .dashboard-preference-icon,
+  .dashboard-request-icon,
+  .dashboard-activity-icon,
+  .dashboard-side-icon
+) :is(i, svg) {
+  color: inherit !important;
+  fill: currentColor !important;
+  -webkit-text-fill-color: inherit !important;
+}
+
+html[data-theme="dark"] .professional-dashboard-page .dashboard-overview-icon.teal,
+html[data-theme="dark"] .professional-dashboard-page .dashboard-stat-icon.teal,
+html[data-theme="dark"] .professional-dashboard-page .dashboard-notification-icon.request,
+html[data-theme="dark"] .professional-dashboard-page .dashboard-preference-icon.whatsapp {
+  background: #123c30 !important;
+  border-color: #247653 !important;
+  color: #a7f3d0 !important;
+  -webkit-text-fill-color: #a7f3d0 !important;
+}
+
+html[data-theme="dark"] .professional-dashboard-page .dashboard-overview-icon.violet,
+html[data-theme="dark"] .professional-dashboard-page .dashboard-preference-icon.email {
+  background: #302653 !important;
+  border-color: #6653a0 !important;
+  color: #ddd6fe !important;
+  -webkit-text-fill-color: #ddd6fe !important;
+}
+
+html[data-theme="dark"] .professional-dashboard-page .dashboard-overview-icon.amber,
+html[data-theme="dark"] .professional-dashboard-page .dashboard-stat-icon.amber,
+html[data-theme="dark"] .professional-dashboard-page .dashboard-preference-icon.sms,
+html[data-theme="dark"] .professional-dashboard-page .dashboard-notification-icon.info {
+  background: #422f12 !important;
+  border-color: #8a6423 !important;
+  color: #fde68a !important;
+  -webkit-text-fill-color: #fde68a !important;
+}
+
+/* Keep literal emoji glyphs legible instead of allowing inherited text-fill to hide them. */
+html[data-theme="dark"] .professional-dashboard-page :is(
+  .dashboard-greeting,
+  .dashboard-empty-activity,
+  .dashboard-notification-icon,
+  .dashboard-status-icon
+) {
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+html[data-theme="dark"] .professional-dashboard-page .dashboard-greeting [aria-hidden="true"] {
+  color: initial !important;
+  -webkit-text-fill-color: initial !important;
+  filter: none !important;
+}
