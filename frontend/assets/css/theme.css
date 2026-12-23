@@ -1033,3 +1033,112 @@ html[data-theme="dark"] #booking-modal :is(input,textarea,select) {
   color: #f1f5f9 !important;
   border-color: #34445c !important;
 }
+
+
+/* Final contrast pass: artisan directory cards and notification previews. */
+html[data-theme="dark"] .artisan-card,
+html[data-theme="dark"] .artisan-card .artisan-content,
+html[data-theme="dark"] .directory-artisan-card,
+html[data-theme="dark"] .directory-artisan-card .directory-artisan-content {
+  background: #172f50 !important;
+  color: #eaf2ff !important;
+  border-color: #294d78 !important;
+}
+html[data-theme="dark"] .artisan-card .artisan-content :is(h1,h2,h3,h4,strong,b) ,
+html[data-theme="dark"] .directory-artisan-card .directory-artisan-content :is(h1,h2,h3,h4,strong,b) {
+  color: #f8fafc !important;
+}
+html[data-theme="dark"] .artisan-card .artisan-content :is(p,span,small,li),
+html[data-theme="dark"] .directory-artisan-card .directory-artisan-content :is(p,span,small,li) {
+  color: #cbdaf0 !important;
+}
+html[data-theme="dark"] .artisan-card .artisan-content .artisan-category,
+html[data-theme="dark"] .directory-artisan-card .directory-artisan-content .artisan-category {
+  background: #244b78 !important;
+  border-color: #3b6798 !important;
+  color: #dbeafe !important;
+}
+html[data-theme="dark"] .artisan-card .artisan-content .artisan-location i,
+html[data-theme="dark"] .directory-artisan-card .directory-artisan-content .artisan-location i {
+  color: #93c5fd !important;
+}
+html[data-theme="dark"] .artisan-card .artisan-content .directory-card-actions .artisan-link,
+html[data-theme="dark"] .directory-artisan-card .directory-artisan-content .directory-card-actions .artisan-link,
+html[data-theme="dark"] .artisan-card .artisan-content .directory-card-actions .artisan-link:visited,
+html[data-theme="dark"] .directory-artisan-card .directory-artisan-content .directory-card-actions .artisan-link:visited {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #2563eb !important;
+  border: 1px solid #3b82f6 !important;
+  color: #ffffff !important;
+  border-radius: 9px;
+  padding: 10px 14px;
+  text-decoration: none !important;
+}
+html[data-theme="dark"] .artisan-card .artisan-content .directory-card-actions .artisan-link:hover,
+html[data-theme="dark"] .directory-artisan-card .directory-artisan-content .directory-card-actions .artisan-link:hover,
+html[data-theme="dark"] .artisan-card .artisan-content .directory-card-actions .artisan-link:focus-visible,
+html[data-theme="dark"] .directory-artisan-card .directory-artisan-content .directory-card-actions .artisan-link:focus-visible {
+  background: #1e40af !important;
+  border-color: #60a5fa !important;
+  color: #ffffff !important;
+}
+html[data-theme="dark"] .artisan-card .artisan-content .directory-card-actions .whatsapp-enquiry,
+html[data-theme="dark"] .directory-artisan-card .directory-artisan-content .directory-card-actions .whatsapp-enquiry {
+  color: #dcfce7 !important;
+}
+html[data-theme="dark"] .artisan-card .artisan-content .directory-card-actions .whatsapp-enquiry:hover,
+html[data-theme="dark"] .directory-artisan-card .directory-artisan-content .directory-card-actions .whatsapp-enquiry:hover {
+  background: #166534 !important;
+  color: #ffffff !important;
+}
+html[data-theme="dark"] .artisan-card .artisan-image .verified-badge,
+html[data-theme="dark"] .directory-artisan-card .artisan-image .verified-badge {
+  background: #123c30 !important;
+  border-color: #247653 !important;
+  color: #bbf7d0 !important;
+}
+html[data-theme="dark"] .artisan-card .artisan-image .verified-badge i,
+html[data-theme="dark"] .directory-artisan-card .artisan-image .verified-badge i {
+  color: #86efac !important;
+}
+
+/* Notification preview unread/read rows: visible copy and distinct unread state. */
+html[data-theme="dark"] .dashboard-notifications-panel .dashboard-notification-item {
+  background: #14243a !important;
+  border: 1px solid #2b405d !important;
+  color: #e5edf8 !important;
+}
+html[data-theme="dark"] .dashboard-notifications-panel .dashboard-notification-item.unread {
+  background: #1a3555 !important;
+  border-color: #3b82f6 !important;
+  box-shadow: inset 4px 0 0 #3b82f6;
+}
+html[data-theme="dark"] .dashboard-notifications-panel .dashboard-notification-copy strong {
+  color: #f8fafc !important;
+  font-weight: 750;
+}
+html[data-theme="dark"] .dashboard-notifications-panel .dashboard-notification-copy p {
+  color: #d3deed !important;
+}
+html[data-theme="dark"] .dashboard-notifications-panel .dashboard-notification-copy small {
+  color: #9fb1c9 !important;
+}
+html[data-theme="dark"] .dashboard-notifications-panel .dashboard-notification-icon {
+  background: #203d60 !important;
+  border: 1px solid #365477 !important;
+  color: #bfdbfe !important;
+}
+html[data-theme="dark"] .dashboard-notifications-panel .dashboard-notification-icon i {
+  color: #93c5fd !important;
+}
+html[data-theme="dark"] .dashboard-notifications-panel .dashboard-notification-item button {
+  background: #2563eb !important;
+  border: 1px solid #3b82f6 !important;
+  color: #ffffff !important;
+}
+html[data-theme="dark"] .dashboard-notifications-panel .dashboard-notification-item button:hover {
+  background: #1e40af !important;
+  color: #ffffff !important;
+}
