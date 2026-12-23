@@ -56,7 +56,14 @@ document.addEventListener("DOMContentLoaded", async () => {
       <button class="gallery-lightbox-close" type="button" aria-label="Close photo viewer">&times;</button>
       <button class="gallery-lightbox-prev" type="button" aria-label="Previous photo"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
       <div class="gallery-lightbox-content">
-        <img class="gallery-lightbox-image" alt="">
+        <div class="gallery-lightbox-image-stage">
+          <img class="gallery-lightbox-image" alt="" draggable="false">
+        </div>
+        <div class="gallery-lightbox-toolbar" aria-label="Image zoom controls">
+          <button class="gallery-zoom-out" type="button" aria-label="Zoom out" title="Zoom out">−</button>
+          <button class="gallery-zoom-reset" type="button" aria-label="Reset zoom" title="Reset zoom">100%</button>
+          <button class="gallery-zoom-in" type="button" aria-label="Zoom in" title="Zoom in">+</button>
+        </div>
         <p class="gallery-lightbox-counter" aria-live="polite"></p>
       </div>
       <button class="gallery-lightbox-next" type="button" aria-label="Next photo"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
@@ -68,9 +75,38 @@ document.addEventListener("DOMContentLoaded", async () => {
     const closeButton = viewer.querySelector(".gallery-lightbox-close");
     const previousButton = viewer.querySelector(".gallery-lightbox-prev");
     const nextButton = viewer.querySelector(".gallery-lightbox-next");
+    const zoomInButton = viewer.querySelector(".gallery-zoom-in");
+    const zoomOutButton = viewer.querySelector(".gallery-zoom-out");
+    const zoomResetButton = viewer.querySelector(".gallery-zoom-reset");
+
     let activeIndex = 0;
     let lastTrigger = null;
-    let touchStartX = 0;
+    let scale = 1;
+    let translateX = 0;
+    let translateY = 0;
+    let touchStartDistance = 0;
+    let touchStartScale = 1;
+    let panStartX = 0;
+    let panStartY = 0;
+    let panOriginX = 0;
+    let panOriginY = 0;
+
+    const applyZoom = () => {
+      preview.style.transform = `translate(${translateX}px, ${translateY}px) scale(${scale})`;
+      preview.style.cursor = scale > 1 ? "grab" : "zoom-in";
+      zoomResetButton.textContent = `${Math.round(scale * 100)}%`;
+      zoomOutButton.disabled = scale <= 1;
+      zoomInButton.disabled = scale >= 4;
+    };
+
+    const setZoom = (nextScale) => {
+      scale = Math.min(4, Math.max(1, nextScale));
+      if (scale === 1) {
+        translateX = 0;
+        translateY = 0;
+      }
+      applyZoom();
+    };
 
     const renderPhoto = () => {
       const photo = photos[activeIndex];
@@ -79,6 +115,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       counter.textContent = `${activeIndex + 1} / ${photos.length}`;
       previousButton.disabled = photos.length < 2;
       nextButton.disabled = photos.length < 2;
+      setZoom(1);
     };
 
     const openViewer = (index, trigger) => {
@@ -94,6 +131,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       viewer.hidden = true;
       document.body.classList.remove("gallery-viewer-open");
       preview.removeAttribute("src");
+      setZoom(1);
       lastTrigger?.focus();
     };
 
@@ -122,22 +160,91 @@ document.addEventListener("DOMContentLoaded", async () => {
     closeButton.addEventListener("click", closeViewer);
     previousButton.addEventListener("click", () => movePhoto(-1));
     nextButton.addEventListener("click", () => movePhoto(1));
+    zoomInButton.addEventListener("click", () => setZoom(scale + 0.5));
+    zoomOutButton.addEventListener("click", () => setZoom(scale - 0.5));
+    zoomResetButton.addEventListener("click", () => setZoom(1));
+
     viewer.addEventListener("click", (event) => {
       if (event.target === viewer) closeViewer();
     });
+
     document.addEventListener("keydown", (event) => {
       if (viewer.hidden) return;
       if (event.key === "Escape") closeViewer();
-      if (event.key === "ArrowLeft") movePhoto(-1);
-      if (event.key === "ArrowRight") movePhoto(1);
+      if (event.key === "ArrowLeft" && scale === 1) movePhoto(-1);
+      if (event.key === "ArrowRight" && scale === 1) movePhoto(1);
+      if ((event.key === "+" || event.key === "=") && !event.ctrlKey && !event.metaKey) setZoom(scale + 0.5);
+      if (event.key === "-" && !event.ctrlKey && !event.metaKey) setZoom(scale - 0.5);
+      if (event.key === "0") setZoom(1);
     });
-    viewer.addEventListener("touchstart", (event) => {
-      touchStartX = event.changedTouches[0].clientX;
+
+    // Mouse wheel zoom on desktop; prevent page scrolling while the viewer is open.
+    viewer.addEventListener("wheel", (event) => {
+      if (viewer.hidden) return;
+      event.preventDefault();
+      setZoom(scale + (event.deltaY < 0 ? 0.2 : -0.2));
+    }, { passive: false });
+
+    // Pinch to zoom on touchscreens. A one-finger drag pans only when zoomed;
+    // it never changes to another photo, preventing accidental gallery swipes.
+    preview.addEventListener("touchstart", (event) => {
+      if (event.touches.length === 2) {
+        touchStartDistance = Math.hypot(
+          event.touches[0].clientX - event.touches[1].clientX,
+          event.touches[0].clientY - event.touches[1].clientY
+        );
+        touchStartScale = scale;
+      } else if (event.touches.length === 1 && scale > 1) {
+        panStartX = event.touches[0].clientX;
+        panStartY = event.touches[0].clientY;
+        panOriginX = translateX;
+        panOriginY = translateY;
+      }
     }, { passive: true });
-    viewer.addEventListener("touchend", (event) => {
-      const delta = event.changedTouches[0].clientX - touchStartX;
-      if (Math.abs(delta) > 55) movePhoto(delta < 0 ? 1 : -1);
+
+    preview.addEventListener("touchmove", (event) => {
+      if (event.touches.length === 2 && touchStartDistance) {
+        event.preventDefault();
+        const distance = Math.hypot(
+          event.touches[0].clientX - event.touches[1].clientX,
+          event.touches[0].clientY - event.touches[1].clientY
+        );
+        setZoom(touchStartScale * (distance / touchStartDistance));
+      } else if (event.touches.length === 1 && scale > 1) {
+        event.preventDefault();
+        translateX = panOriginX + event.touches[0].clientX - panStartX;
+        translateY = panOriginY + event.touches[0].clientY - panStartY;
+        applyZoom();
+      }
+    }, { passive: false });
+
+    preview.addEventListener("touchend", (event) => {
+      if (event.touches.length < 2) touchStartDistance = 0;
     }, { passive: true });
+
+    // Double-click / double-tap toggles a useful 2x view.
+    preview.addEventListener("dblclick", () => setZoom(scale > 1 ? 1 : 2));
+
+    // Drag to inspect a zoomed image with a mouse or trackpad.
+    preview.addEventListener("pointerdown", (event) => {
+      if (event.pointerType === "touch" || scale <= 1) return;
+      preview.setPointerCapture(event.pointerId);
+      panStartX = event.clientX;
+      panStartY = event.clientY;
+      panOriginX = translateX;
+      panOriginY = translateY;
+      preview.style.cursor = "grabbing";
+    });
+    preview.addEventListener("pointermove", (event) => {
+      if (!preview.hasPointerCapture(event.pointerId) || scale <= 1) return;
+      translateX = panOriginX + event.clientX - panStartX;
+      translateY = panOriginY + event.clientY - panStartY;
+      applyZoom();
+      preview.style.cursor = "grabbing";
+    });
+    preview.addEventListener("pointerup", () => {
+      if (scale > 1) preview.style.cursor = "grab";
+    });
 
     showStatus(`${photos.length} work photo${photos.length === 1 ? "" : "s"} · Select a photo to view it`);
   } catch (error) {
