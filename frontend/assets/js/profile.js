@@ -73,21 +73,29 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   // Record activity through the Vercel API; no customer sign-in is required.
   const sendActivity = (eventType, eventId = crypto.randomUUID().replace(/-/g, "")) => {
-    fetch("/api/record-professional-activity", {
+    return fetch("/api/record-professional-activity", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       keepalive: true,
       body: JSON.stringify({ professionalId: artisan.id, eventId, eventType })
-    }).catch(error => console.warn("Activity tracking is temporarily unavailable:", error));
+    }).then(response => {
+      if (!response.ok) throw new Error("Activity API returned " + response.status);
+      return response.json();
+    }).catch(error => {
+      console.warn("Activity tracking is temporarily unavailable:", error);
+      throw error;
+    });
   };
 
   try {
-    const visitKey = `ibconnect-profile-view:${artisan.id}`;
-    let visitId = sessionStorage.getItem(visitKey);
-    if (!visitId) {
-      visitId = crypto.randomUUID().replace(/-/g, "");
-      sessionStorage.setItem(visitKey, visitId);
-      sendActivity("profile_view", visitId);
+    // v2 retries sessions marked during the earlier broken API deployment.
+    const visitKey = `ibconnect-profile-view:v2:${artisan.id}`;
+    if (!sessionStorage.getItem(visitKey)) {
+      const visitId = crypto.randomUUID().replace(/-/g, "");
+      sessionStorage.setItem(visitKey, "pending");
+      sendActivity("profile_view", visitId)
+        .then(() => sessionStorage.setItem(visitKey, visitId))
+        .catch(() => sessionStorage.removeItem(visitKey));
     }
   } catch (error) {
     console.warn("Profile view tracking is temporarily unavailable:", error);
