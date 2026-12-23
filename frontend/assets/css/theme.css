@@ -1638,3 +1638,185 @@ html[data-theme="dark"] .professional-dashboard-page .dashboard-request-actions 
 html[data-theme="dark"] .professional-dashboard-page .dashboard-text-button {
   color: #bfdbfe !important;
 }
+
+
+/* Professional dashboard: high-contrast action buttons and icon/emoji tiles. */
+html[data-theme="dark"] .professional-dashboard-page :is(
+  .dashboard-file-button,
+  .dashboard-gallery-picker,
+  .dashboard-request-actions .btn-primary,
+  .dashboard-request-secondary,
+  .dashboard-request-whatsapp,
+  .dashboard-notification-item button,
+  .dashboard-text-button,
+  .dashboard-preference-footer .btn
+) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 9px 13px !important;
+  border: 1px solid #52749d !important;
+  border-radius: 9px !important;
+  background: #1e3a5f !important;
+  color: #eff6ff !important;
+  -webkit-text-fill-color: #eff6ff !important;
+  font-size: .82rem !important;
+  font-weight: 800 !important;
+  line-height: 1.35;
+  text-decoration: none !important;
+  cursor: pointer;
+}
+html[data-theme="dark"] .professional-dashboard-page .dashboard-gallery-picker {
+  width: 100%;
+  justify-content: flex-start;
+  min-height: 64px;
+  border-style: dashed !important;
+  background: #142b46 !important;
+}
+html[data-theme="dark"] .professional-dashboard-page .dashboard-gallery-picker :is(b, small, i, span) {
+  color: #dbeafe !important;
+  -webkit-text-fill-color: #dbeafe !important;
+}
+html[data-theme="dark"] .professional-dashboard-page .dashboard-file-button:hover,
+html[data-theme="dark"] .professional-dashboard-page .dashboard-request-actions .btn-primary:hover,
+html[data-theme="dark"] .professional-dashboard-page .dashboard-notification-item button:hover,
+html[data-theme="dark"] .professional-dashboard-page .dashboard-text-button:hover {
+  background: #2563eb !important;
+  border-color: #60a5fa !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+html[data-theme="dark"] .professional-dashboard-page .dashboard-request-secondary {
+  background: #4a2028 !important;
+  border-color: #a04452 !important;
+  color: #ffe4e6 !important;
+  -webkit-text-fill-color: #ffe4e6 !important;
+}
+html[data-theme="dark"] .professional-dashboard-page .dashboard-request-secondary:hover {
+  background: #7f1d1d !important;
+  border-color: #ef4444 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+html[data-theme="dark"] .professional-dashboard-page .dashboard-request-whatsapp {
+  background: #123c2c !important;
+  border-color: #238653 !important;
+  color: #bbf7d0 !important;
+  -webkit-text-fill-color: #bbf7d0 !important;
+}
+html[data-theme="dark"] .professional-dashboard-page .dashboard-request-whatsapp:hover {
+  background: #166534 !important;
+  border-color: #4ade80 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+html[data-theme="dark"] .professional-dashboard-page .dashboard-request-whatsapp i {
+  color: #4ade80 !important;
+}
+
+/* Keep icon/emoji tiles visibly distinct from their dark card backgrounds. */
+html[data-theme="dark"] .professional-dashboard-page :is(
+  .dashboard-status-icon,
+  .dashboard-stat-icon,
+  .dashboard-avatar,
+  .dashboard-empty-activity > span,
+  .dashboard-notification-summary-icon,
+  .dashboard-notification-icon,
+  .dashboard-preference-icon
+) {
+  display: inline-grid;
+  place-items: center;
+  background: #1e3a5f !important;
+  border: 1px solid #42658e !important;
+  color: #bfdbfe !important;
+  -webkit-text-fill-color: #bfdbfe !important;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, .18);
+}
+html[data-theme="dark"] .professional-dashboard-page :is(
+  .dashboard-stat-icon.teal,
+  .dashboard-notification-icon.request,
+  .dashboard-preference-icon.whatsapp
+) {
+  background: #123c30 !important;
+  border-color: #247653 !important;
+  color: #a7f3d0 !important;
+  -webkit-text-fill-color: #a7f3d0 !important;
+}
+html[data-theme="dark"] .professional-dashboard-page :is(
+  .dashboard-stat-icon.amber,
+  .dashboard-notification-icon.info,
+  .dashboard-status-icon
+) {
+  background: #422f12 !important;
+  border-color: #8a6423 !important;
+  color: #fde68a !important;
+  -webkit-text-fill-color: #fde68a !important;
+}
+html[data-theme="dark"] .professional-dashboard-page .dashboard-preference-icon.sms {
+  background: #422f12 !important;
+  border-color: #8a6423 !important;
+  color: #fde68a !important;
+  -webkit-text-fill-color: #fde68a !important;
+}
+html[data-theme="dark"] .professional-dashboard-page .dashboard-preference-icon.email {
+  background: #302653 !important;
+  border-color: #6653a0 !important;
+  color: #ddd6fe !important;
+  -webkit-text-fill-color: #ddd6fe !important;
+}
+html[data-theme="dark"] .professional-dashboard-page :is(
+  .dashboard-status-icon,
+  .dashboard-stat-icon,
+  .dashboard-avatar,
+  .dashboard-empty-activity > span,
+  .dashboard-notification-summary-icon,
+  .dashboard-notification-icon,
+  .dashboard-preference-icon
+) i {
+  color: inherit !important;
+  -webkit-text-fill-color: inherit !important;
+}
+
+html[data-theme="dark"] .professional-dashboard-page .dashboard-notification-summary {
+  background: #172235 !important;
+  border-color: #34445b !important;
+}
+html[data-theme="dark"] .professional-dashboard-page .dashboard-notification-summary :is(strong, small) {
+  color: #e2e8f0 !important;
+  -webkit-text-fill-color: #e2e8f0 !important;
+}
+html[data-theme="dark"] .professional-dashboard-page .dashboard-notification-item {
+  background: #172235 !important;
+  border-color: #34445b !important;
+}
+html[data-theme="dark"] .professional-dashboard-page .dashboard-notification-item.unread {
+  background: #192b42 !important;
+  border-color: #42658e !important;
+}
+html[data-theme="dark"] .professional-dashboard-page .dashboard-notification-copy :is(strong, p, small) {
+  color: #dbe5f2 !important;
+  -webkit-text-fill-color: #dbe5f2 !important;
+}
+html[data-theme="dark"] .professional-dashboard-page .dashboard-request-complete {
+  color: #86efac !important;
+  -webkit-text-fill-color: #86efac !important;
+}
+html[data-theme="dark"] .professional-dashboard-page .dashboard-image-remove {
+  background: #4a2028 !important;
+  border-color: #a04452 !important;
+  color: #ffe4e6 !important;
+  -webkit-text-fill-color: #ffe4e6 !important;
+}
+html[data-theme="dark"] .professional-dashboard-page :is(
+  .dashboard-file-button,
+  .dashboard-gallery-picker,
+  .dashboard-request-actions a,
+  .dashboard-request-actions button,
+  .dashboard-notification-item button,
+  .dashboard-text-button
+):focus-visible {
+  outline: 3px solid #93c5fd !important;
+  outline-offset: 3px;
+}
