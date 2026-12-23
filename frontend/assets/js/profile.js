@@ -97,7 +97,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   // Load the professional's saved Cloudinary images from their Firestore profile.
   const profileImage = artisan.profileImage;
   const coverImage = artisan.coverImage;
-  const galleryImages = artisan.galleryImages.slice(0, 6);
+  const galleryImages = artisan.galleryImages.filter((item) => item?.url).slice(0, 30);
   const avatar = byId("profile-image");
   if (avatar && profileImage?.url) {
     const image = document.createElement("img");
@@ -115,13 +115,25 @@ document.addEventListener("DOMContentLoaded", async () => {
   const gallery = byId("profile-gallery");
   if (gallerySection && gallery && galleryImages.length) {
     gallery.replaceChildren();
-    galleryImages.forEach((item, index) => {
-      if (!item?.url) return;
+    galleryImages.slice(0, 4).forEach((item, index) => {
+      const tile = document.createElement("div");
+      tile.className = "profile-gallery-tile";
       const image = document.createElement("img");
       image.src = item.url;
       image.alt = artisan.businessName + " work sample " + (index + 1);
       image.loading = "lazy";
-      gallery.append(image);
+      image.referrerPolicy = "no-referrer";
+      tile.append(image);
+
+      if (index === 3 && galleryImages.length > 4) {
+        const more = document.createElement("a");
+        more.className = "profile-gallery-more";
+        more.href = `business-gallery.html?id=${encodeURIComponent(artisan.id)}`;
+        more.textContent = `View all ${galleryImages.length} photos`;
+        more.setAttribute("aria-label", `View all ${galleryImages.length} work photos for ${artisan.businessName}`);
+        tile.append(more);
+      }
+      gallery.append(tile);
     });
     gallerySection.hidden = gallery.children.length === 0;
   }

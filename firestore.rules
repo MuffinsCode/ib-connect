@@ -37,13 +37,37 @@ service cloud.firestore {
 
       function validGalleryImages(images) {
         return images is list
-          && images.size() <= 6
+          && images.size() <= 30
           && (images.size() < 1 || validBusinessImage(images[0]))
           && (images.size() < 2 || validBusinessImage(images[1]))
           && (images.size() < 3 || validBusinessImage(images[2]))
           && (images.size() < 4 || validBusinessImage(images[3]))
           && (images.size() < 5 || validBusinessImage(images[4]))
-          && (images.size() < 6 || validBusinessImage(images[5]));
+          && (images.size() < 6 || validBusinessImage(images[5]))
+          && (images.size() < 7 || validBusinessImage(images[6]))
+          && (images.size() < 8 || validBusinessImage(images[7]))
+          && (images.size() < 9 || validBusinessImage(images[8]))
+          && (images.size() < 10 || validBusinessImage(images[9]))
+          && (images.size() < 11 || validBusinessImage(images[10]))
+          && (images.size() < 12 || validBusinessImage(images[11]))
+          && (images.size() < 13 || validBusinessImage(images[12]))
+          && (images.size() < 14 || validBusinessImage(images[13]))
+          && (images.size() < 15 || validBusinessImage(images[14]))
+          && (images.size() < 16 || validBusinessImage(images[15]))
+          && (images.size() < 17 || validBusinessImage(images[16]))
+          && (images.size() < 18 || validBusinessImage(images[17]))
+          && (images.size() < 19 || validBusinessImage(images[18]))
+          && (images.size() < 20 || validBusinessImage(images[19]))
+          && (images.size() < 21 || validBusinessImage(images[20]))
+          && (images.size() < 22 || validBusinessImage(images[21]))
+          && (images.size() < 23 || validBusinessImage(images[22]))
+          && (images.size() < 24 || validBusinessImage(images[23]))
+          && (images.size() < 25 || validBusinessImage(images[24]))
+          && (images.size() < 26 || validBusinessImage(images[25]))
+          && (images.size() < 27 || validBusinessImage(images[26]))
+          && (images.size() < 28 || validBusinessImage(images[27]))
+          && (images.size() < 29 || validBusinessImage(images[28]))
+          && (images.size() < 30 || validBusinessImage(images[29]));
       }
 
       function validImageUpdate() {

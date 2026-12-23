@@ -9,6 +9,7 @@ const pages = [
   'pages/how-it-works.html',
   'pages/artisans.html',
   'pages/artisan-profile.html',
+  'pages/business-gallery.html',
   'pages/contact.html',
   'pages/support.html',
   'pages/privacy-policy.html',

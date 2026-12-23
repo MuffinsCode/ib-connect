@@ -7,7 +7,7 @@ const UPLOAD_PRESET = "ibconnect_business_images";
 const UPLOAD_URL = `https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`;
 const MAX_BYTES = 5 * 1024 * 1024;
 const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp"];
-const MAX_GALLERY = 6;
+const MAX_GALLERY = 30;
 
 const profileInput = document.getElementById("dashboard-profile-upload");
 const coverInput = document.getElementById("dashboard-cover-upload");
@@ -164,7 +164,7 @@ galleryInput?.addEventListener("change", async () => {
   galleryInput.value = "";
   if (!files.length) return;
   if (files.length + images.galleryImages.length > MAX_GALLERY) {
-    feedback("Your gallery can contain up to 6 images in total. Remove an image before adding more.", "is-error");
+    feedback("Your gallery can contain up to 30 images in total. Remove an image before adding more.", "is-error");
     return;
   }
   const invalid = files.map(validate).find(Boolean);
