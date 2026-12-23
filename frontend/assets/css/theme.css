@@ -1459,3 +1459,41 @@ html[data-theme="dark"] .professional-dashboard-page .dashboard-side-status.pend
   border-color: #8a6423 !important;
   color: #fde68a !important;
 }
+
+
+/* Professional dashboard: readable text inside compact rounded labels. */
+html[data-theme="dark"] .professional-dashboard-page .dashboard-overview-card .dashboard-overview-number {
+  background: #1e3a5f !important;
+  border: 1px solid #365477 !important;
+  color: #bfdbfe !important;
+  -webkit-text-fill-color: #bfdbfe !important;
+  font-weight: 800 !important;
+}
+html[data-theme="dark"] .professional-dashboard-page .dashboard-side-nav a .dashboard-nav-count {
+  background: #1e3a5f !important;
+  border: 1px solid #365477 !important;
+  color: #bfdbfe !important;
+  -webkit-text-fill-color: #bfdbfe !important;
+}
+html[data-theme="dark"] .professional-dashboard-page .dashboard-side-nav a .dashboard-nav-count.muted {
+  background: #273449 !important;
+  border-color: #475569 !important;
+  color: #cbd5e1 !important;
+  -webkit-text-fill-color: #cbd5e1 !important;
+}
+html[data-theme="dark"] .professional-dashboard-page .dashboard-side-nav a.active .dashboard-nav-count,
+html[data-theme="dark"] .professional-dashboard-page .dashboard-side-nav a[aria-current="page"] .dashboard-nav-count {
+  background: #2563eb !important;
+  border-color: #3b82f6 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+html[data-theme="dark"] .professional-dashboard-page .dashboard-panel .dashboard-demo-label {
+  background: #26364d !important;
+  border: 1px solid #475569 !important;
+  color: #e2e8f0 !important;
+  -webkit-text-fill-color: #e2e8f0 !important;
+}
+html[data-theme="dark"] .professional-dashboard-page .dashboard-panel .dashboard-demo-label i {
+  color: #93c5fd !important;
+}
