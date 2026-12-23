@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="../assets/css/tailwind.css">
   <script type="module" src="../assets/js/site-ui.js"></script>
   <script type="module" src="../assets/js/professional-dashboard.js"></script>
+  <script type="module" src="../assets/js/professional-analytics.js"></script>
   <script type="module" src="../assets/js/dashboard-notifications.js"></script>
   <link rel="stylesheet" href="../assets/css/shared-nav.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
@@ -43,7 +44,7 @@
 
     <section class="section dashboard-section">
       <div class="container">
-        <div class="dashboard-demo-alert"><i class="fa-solid fa-circle-info"></i><span><strong>Dashboard preview</strong> — Your account, approval status and business profile are connected to Firebase. Image uploads and live analytics are not available yet.</span></div>
+        <div class="dashboard-demo-alert"><i class="fa-solid fa-circle-info"></i><span><strong>Live business analytics</strong> — Activity is counted when customers view your public profile, open WhatsApp, call you or open the service request form.</span></div>
 
         <div class="dashboard-status-banner">
           <div class="dashboard-status-icon"><i class="fa-solid fa-hourglass-half"></i></div>
@@ -52,12 +53,16 @@
         </div>
 
         <div class="dashboard-stats-grid">
-          <article class="dashboard-stat-card"><span class="dashboard-stat-icon"><i class="fa-regular fa-eye"></i></span><div><small>Profile views</small><strong>—</strong><p>Analytics coming soon</p></div></article>
-          <article class="dashboard-stat-card"><span class="dashboard-stat-icon teal"><i class="fa-regular fa-message"></i></span><div><small>Customer enquiries</small><strong>—</strong><p>Enquiry tracking coming soon</p></div></article>
-          <article class="dashboard-stat-card"><span class="dashboard-stat-icon amber"><i class="fa-solid fa-star"></i></span><div><small>Customer rating</small><strong>New</strong><p>Reviews appear after approval</p></div></article>
+          <article class="dashboard-stat-card"><span class="dashboard-stat-icon"><i class="fa-regular fa-eye"></i></span><div><small>Profile views</small><strong id="analytics-profile-views">—</strong><p>Public profile visits</p></div></article>
+          <article class="dashboard-stat-card"><span class="dashboard-stat-icon teal"><i class="fa-brands fa-whatsapp"></i></span><div><small>WhatsApp clicks</small><strong id="analytics-whatsapp-clicks">—</strong><p>Customers opening WhatsApp</p></div></article>
+          <article class="dashboard-stat-card"><span class="dashboard-stat-icon amber"><i class="fa-solid fa-phone"></i></span><div><small>Phone calls</small><strong id="analytics-phone-clicks">—</strong><p>Customers tapping your number</p></div></article>
         </div>
 
-        <div class="dashboard-content-grid">
+        <section class="dashboard-panel" style="margin-bottom:20px">
+              <div class="dashboard-panel-heading"><div><span class="dashboard-panel-kicker">LAST 14 DAYS</span><h2>Activity trend</h2><p>Daily profile views across the last two weeks.</p></div></div>
+              <div id="professional-analytics-trend" role="img" aria-label="Daily profile view trend for the last 14 days" style="display:flex;align-items:flex-end;gap:7px;height:145px;padding:14px 4px 0;border-bottom:1px solid var(--border-color,#ddd)"></div>
+            </section>
+            <div class="dashboard-content-grid">
           <aside class="dashboard-sidebar">
             <div class="dashboard-side-profile"><div class="dashboard-avatar" id="dashboard-avatar"><i class="fa-solid fa-store"></i></div><strong id="dashboard-side-business-name">Your business</strong><span id="dashboard-side-category">Business category</span><span class="dashboard-side-status">Pending approval</span></div>
             <nav class="dashboard-side-nav" aria-label="Dashboard sections"><a class="" href="professional-dashboard.html"><i class="fa-solid fa-house"></i> Overview</a><a class="" href="professional-notifications.html"><i class="fa-regular fa-bell"></i> Notifications <span class="dashboard-nav-count" id="dashboard-unread-count">2</span></a><a class="" href="professional-requests.html"><i class="fa-regular fa-calendar-check"></i> Service requests <span class="dashboard-nav-count muted">1</span></a><a class="" href="professional-profile.html"><i class="fa-regular fa-building"></i> Business profile</a><a class="" href="professional-images.html"><i class="fa-regular fa-images"></i> Business images</a><a class="active" href="professional-activity.html"><i class="fa-solid fa-chart-line"></i> Activity & analytics</a><a class="" href="professional-notification-settings.html"><i class="fa-solid fa-sliders"></i> Notification settings</a></nav>
@@ -67,7 +72,7 @@
           <div class="dashboard-main">
 <section class="dashboard-panel" id="business-activity">
               <div class="dashboard-panel-heading"><div><span class="dashboard-panel-kicker">BUSINESS PERFORMANCE</span><h2>Activity & enquiries</h2><p>Understand how customers interact with your business.</p></div></div>
-              <div class="dashboard-empty-activity"><span><i class="fa-solid fa-chart-simple"></i></span><h3>Your activity will appear here</h3><p>Once your profile is approved and the platform backend is connected, you will be able to monitor profile views, calls, WhatsApp clicks and customer booking enquiries.</p></div>
+              <div class="dashboard-overview-grid"><article class="dashboard-overview-card"><span class="dashboard-overview-icon violet"><i class="fa-solid fa-calendar-check"></i></span><span><strong>Service request form opens</strong><small>Customers who open your request form</small></span><b class="dashboard-overview-number" id="analytics-booking-opens">—</b></article><article class="dashboard-overview-card"><span class="dashboard-overview-icon teal"><i class="fa-solid fa-star"></i></span><span><strong>Customer rating</strong><small>Your current public rating</small></span><b class="dashboard-overview-number" id="analytics-rating">New</b></article></div><p class="muted" id="analytics-updated" role="status" style="margin-top:16px">Loading your latest activity…</p>
             </section>
           </div>
         </div>

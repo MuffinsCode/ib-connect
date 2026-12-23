@@ -1,6 +1,5 @@
 import { doc, getDocFromServer } from "firebase/firestore";
-import { getFunctions, httpsCallable } from "firebase/functions";
-import { app, db } from "./firebase.js";
+import { db } from "./firebase.js";
 
 "use strict";
 
@@ -72,37 +71,29 @@ document.addEventListener("DOMContentLoaded", async () => {
     return;
   }
 
-  // Record one profile view per tab session.
+  // Record activity through the Vercel API; no customer sign-in is required.
+  const sendActivity = (eventType, eventId = crypto.randomUUID().replace(/-/g, "")) => {
+    fetch("/api/record-professional-activity", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      keepalive: true,
+      body: JSON.stringify({ professionalId: artisan.id, eventId, eventType })
+    }).catch(error => console.warn("Activity tracking is temporarily unavailable:", error));
+  };
+
   try {
     const visitKey = `ibconnect-profile-view:${artisan.id}`;
     let visitId = sessionStorage.getItem(visitKey);
     if (!visitId) {
       visitId = crypto.randomUUID().replace(/-/g, "");
       sessionStorage.setItem(visitKey, visitId);
+      sendActivity("profile_view", visitId);
     }
-    const functions = getFunctions(app, "africa-south1");
-    const recordView = httpsCallable(functions, "recordProfessionalProfileView");
-    recordView({ professionalId: artisan.id, visitId }).catch((error) => {
-      console.warn("Profile view tracking is temporarily unavailable:", error);
-    });
   } catch (error) {
     console.warn("Profile view tracking is temporarily unavailable:", error);
   }
 
-  // Each customer action receives a unique ID; analytics never blocks navigation.
-  const recordEngagement = async (eventType) => {
-    try {
-      const functions = getFunctions(app, "africa-south1");
-      const recordEvent = httpsCallable(functions, "recordProfessionalEngagement");
-      await recordEvent({
-        professionalId: artisan.id,
-        eventId: crypto.randomUUID().replace(/-/g, ""),
-        eventType
-      });
-    } catch (error) {
-      console.warn("Customer engagement tracking is temporarily unavailable:", error);
-    }
-  };
+  const recordEngagement = (eventType) => sendActivity(eventType);
 
   businessName.textContent = artisan.businessName;
   category.textContent = artisan.category;

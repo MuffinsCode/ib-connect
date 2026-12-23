@@ -16,6 +16,7 @@
   <script type="module" src="../assets/js/founder-guard.js"></script>
   <script type="module" src="../assets/js/site.js"></script>
   <script type="module" src="../assets/js/founder-admin.js"></script>
+  <script type="module" src="../assets/js/founder-analytics.js"></script>
   <script type="module" src="../assets/js/founder-applications.js"></script>
   <link rel="stylesheet" href="../assets/css/shared-nav.css">
   <link rel="stylesheet" href="../assets/css/founder-applications.css">
@@ -47,6 +48,20 @@
     <section class="section">
       <div class="container">
         <div class="notice"><strong>Founder workspace:</strong> Review professional applications here. Approval creates an active, approved professional profile in Firestore.</div>
+        <section class="card" id="founder-analytics" style="margin-top:20px">
+          <div class="founder-application-heading"><div><h2>Platform analytics</h2><p class="muted">Customer activity across approved, active professional profiles.</p></div><span id="founder-analytics-updated" class="muted">Loading analytics…</span></div>
+          <div id="founder-analytics-trend" role="img" aria-label="Platform-wide profile views over the last 14 days" style="display:flex;align-items:flex-end;gap:7px;height:145px;padding:14px 4px 0;margin:16px 0;border-bottom:1px solid var(--border-color,#ddd)"></div>
+          <div class="grid-cards" style="margin-top:16px">
+            <div class="card"><div class="muted">Profile views</div><div class="stat" id="founder-analytics-views">—</div></div>
+            <div class="card"><div class="muted">WhatsApp clicks</div><div class="stat" id="founder-analytics-whatsapp">—</div></div>
+            <div class="card"><div class="muted">Phone clicks</div><div class="stat" id="founder-analytics-phone">—</div></div>
+            <div class="card"><div class="muted">Request form opens</div><div class="stat" id="founder-analytics-forms">—</div></div>
+          </div>
+          <div class="grid-cards" style="margin-top:18px">
+            <div><h3>Most viewed professionals</h3><div id="founder-most-viewed" class="muted">Loading…</div></div>
+            <div><h3>Most contacted professionals</h3><div id="founder-most-contacted" class="muted">Loading…</div></div>
+          </div>
+        </section>
 
         <section id="founder-applications" class="card founder-application-section" aria-labelledby="founder-applications-title">
           <div class="founder-application-heading">
@@ -168,5 +183,3 @@
 </body>
 
 </html>
-
-[executed on device: DESKTOP-LRTS66Q (65f670f1-03ce-40f7-bf72-c5f7ec578e3d)]
