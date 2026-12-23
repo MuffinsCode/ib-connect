@@ -1497,3 +1497,144 @@ html[data-theme="dark"] .professional-dashboard-page .dashboard-panel .dashboard
 html[data-theme="dark"] .professional-dashboard-page .dashboard-panel .dashboard-demo-label i {
   color: #93c5fd !important;
 }
+
+
+/* Professional workspace: consistent contrast for compact labels across every dashboard page. */
+html[data-theme="dark"] .professional-dashboard-page :is(
+  .dashboard-status-pill,
+  .dashboard-side-status,
+  .dashboard-edit-tag,
+  .dashboard-demo-label,
+  .dashboard-nav-count,
+  .dashboard-overview-number,
+  .dashboard-request-status,
+  .dashboard-request-ref,
+  .dashboard-request-meta,
+  .dashboard-demo-footnote
+) {
+  color: #e2e8f0 !important;
+  -webkit-text-fill-color: #e2e8f0 !important;
+  font-weight: 750 !important;
+  text-shadow: none !important;
+}
+
+html[data-theme="dark"] .professional-dashboard-page :is(
+  .dashboard-status-pill,
+  .dashboard-side-status,
+  .dashboard-demo-label,
+  .dashboard-nav-count,
+  .dashboard-overview-number,
+  .dashboard-request-ref
+) {
+  background: #26364d !important;
+  border: 1px solid #475569 !important;
+}
+
+html[data-theme="dark"] .professional-dashboard-page :is(
+  .dashboard-edit-tag,
+  .dashboard-request-status.accepted
+) {
+  background: #123c30 !important;
+  border: 1px solid #247653 !important;
+  color: #a7f3d0 !important;
+  -webkit-text-fill-color: #a7f3d0 !important;
+}
+
+html[data-theme="dark"] .professional-dashboard-page :is(
+  .dashboard-status-pill,
+  .dashboard-side-status.pending,
+  .dashboard-request-status.pending
+) {
+  background: #422f12 !important;
+  border: 1px solid #8a6423 !important;
+  color: #fde68a !important;
+  -webkit-text-fill-color: #fde68a !important;
+}
+
+html[data-theme="dark"] .professional-dashboard-page .dashboard-side-status.approved {
+  background: #123c30 !important;
+  border-color: #247653 !important;
+  color: #a7f3d0 !important;
+  -webkit-text-fill-color: #a7f3d0 !important;
+}
+
+html[data-theme="dark"] .professional-dashboard-page .dashboard-nav-count.muted {
+  background: #273449 !important;
+  border-color: #475569 !important;
+  color: #cbd5e1 !important;
+  -webkit-text-fill-color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"] .professional-dashboard-page .dashboard-side-nav a.active .dashboard-nav-count,
+html[data-theme="dark"] .professional-dashboard-page .dashboard-side-nav a[aria-current="page"] .dashboard-nav-count {
+  background: #2563eb !important;
+  border-color: #3b82f6 !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+
+html[data-theme="dark"] .professional-dashboard-page :is(
+  .dashboard-request-card,
+  .dashboard-notification-summary,
+  .dashboard-preference-row,
+  .dashboard-image-item,
+  .dashboard-gallery-picker
+) {
+  background-color: #172235 !important;
+  border-color: #34445b !important;
+  color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] .professional-dashboard-page :is(
+  .dashboard-request-card,
+  .dashboard-notification-summary,
+  .dashboard-preference-row,
+  .dashboard-image-item,
+  .dashboard-gallery-picker
+) :is(strong, b, label, small, span, p, time, a) {
+  color: #dbe5f2 !important;
+  -webkit-text-fill-color: #dbe5f2 !important;
+}
+
+html[data-theme="dark"] .professional-dashboard-page :is(
+  .dashboard-request-status,
+  .dashboard-notification-summary-icon,
+  .dashboard-preference-icon,
+  .dashboard-preference-icon.email,
+  .dashboard-preference-icon.sms,
+  .dashboard-preference-icon.whatsapp
+) {
+  border: 1px solid #475569 !important;
+}
+
+html[data-theme="dark"] .professional-dashboard-page .dashboard-demo-alert {
+  background: #172f50 !important;
+  border-color: #315783 !important;
+  color: #dbeafe !important;
+}
+html[data-theme="dark"] .professional-dashboard-page .dashboard-demo-alert :is(strong, span, i) {
+  color: #dbeafe !important;
+  -webkit-text-fill-color: #dbeafe !important;
+}
+
+html[data-theme="dark"] .professional-dashboard-page .dashboard-preference-copy :is(strong, p, small),
+html[data-theme="dark"] .professional-dashboard-page .dashboard-preference-footer,
+html[data-theme="dark"] .professional-dashboard-page .dashboard-request-description,
+html[data-theme="dark"] .professional-dashboard-page .dashboard-demo-footnote {
+  color: #cbd5e1 !important;
+  -webkit-text-fill-color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"] .professional-dashboard-page .dashboard-toggle-ui {
+  background: #475569 !important;
+  border-color: #64748b !important;
+}
+html[data-theme="dark"] .professional-dashboard-page .dashboard-toggle:checked + .dashboard-toggle-ui {
+  background: #2563eb !important;
+  border-color: #3b82f6 !important;
+}
+
+html[data-theme="dark"] .professional-dashboard-page .dashboard-request-actions :is(button, a),
+html[data-theme="dark"] .professional-dashboard-page .dashboard-text-button {
+  color: #bfdbfe !important;
+}
