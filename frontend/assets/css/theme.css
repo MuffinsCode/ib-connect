@@ -1371,3 +1371,44 @@ html[data-theme="dark"] .dashboard-panel-kicker {
     white-space: normal;
   }
 }
+
+
+/* Explicit coverage for homepage and artisan-directory section badges. */
+html[data-theme="dark"] .section-badge,
+html[data-theme="dark"] .directory-hero-badge,
+html[data-theme="dark"] .directory-section-badge {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 8px 15px !important;
+  border: 1px solid #315783 !important;
+  border-radius: 999px !important;
+  background: linear-gradient(135deg, #1b3554 0%, #172b46 100%) !important;
+  color: #bfdbfe !important;
+  -webkit-text-fill-color: #bfdbfe !important;
+  font-size: .78rem !important;
+  font-weight: 800 !important;
+  line-height: 1.4 !important;
+  letter-spacing: .055em !important;
+  text-transform: uppercase;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .16);
+}
+html[data-theme="dark"] .section-badge i,
+html[data-theme="dark"] .section-badge svg,
+html[data-theme="dark"] .directory-hero-badge i,
+html[data-theme="dark"] .directory-section-badge i {
+  color: #60a5fa !important;
+  fill: #60a5fa !important;
+}
+@media (max-width: 480px) {
+  html[data-theme="dark"] .section-badge,
+  html[data-theme="dark"] .directory-hero-badge,
+  html[data-theme="dark"] .directory-section-badge {
+    padding: 7px 11px !important;
+    font-size: .7rem !important;
+    letter-spacing: .035em !important;
+  }
+}
