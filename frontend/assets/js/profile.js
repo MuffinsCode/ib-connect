@@ -213,15 +213,17 @@ document.addEventListener("DOMContentLoaded", async () => {
     recordEngagement("booking_form_open");
     openModal();
   });
+  // Contact Artisan prioritizes a direct phone call. WhatsApp remains available
+  // through the separate Chat on WhatsApp link in the profile details.
   contactBtn?.addEventListener("click", () => {
-    if (artisan.whatsapp) {
-      const digits = String(artisan.whatsapp).replace(/\D/g, "");
-      recordEngagement("whatsapp_click");
-      window.open(`https://wa.me/${digits}`, "_blank", "noopener,noreferrer");
-    } else if (artisan.phone) {
+    if (artisan.phone) {
       const phoneNumber = String(artisan.phone).replace(/[^\d+]/g, "");
       recordEngagement("phone_click");
       window.location.href = `tel:${phoneNumber}`;
+    } else if (artisan.whatsapp) {
+      const digits = whatsappNumber(artisan.whatsapp);
+      recordEngagement("whatsapp_click");
+      window.open(`https://wa.me/${digits}`, "_blank", "noopener,noreferrer");
     } else {
       alert("Contact details are not available for this professional yet.");
     }
