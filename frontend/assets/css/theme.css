@@ -842,3 +842,194 @@ html[data-theme="dark"] :is(.site-footer,footer) {
   background: #070d18 !important;
   color: #cbd5e1 !important;
 }
+
+
+/* Dark-mode status chips, verification labels and compact icon containers. */
+html[data-theme="dark"] :is(
+  .dashboard-side-status,
+  .application-status,
+  .verified-badge,
+  .profile-badge,
+  .status-badge,
+  .status-pill,
+  .dashboard-status,
+  .dashboard-status-badge
+) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 6px 11px !important;
+  border: 1px solid #365477 !important;
+  border-radius: 999px !important;
+  background: #1e3a5f !important;
+  color: #bfdbfe !important;
+  font-size: .78rem;
+  font-weight: 750;
+  line-height: 1.2;
+  letter-spacing: .01em;
+  opacity: 1 !important;
+}
+html[data-theme="dark"] :is(.dashboard-side-status,.application-status,.verified-badge,.profile-badge,.status-badge,.status-pill,.dashboard-status,.dashboard-status-badge) i {
+  color: #93c5fd !important;
+}
+html[data-theme="dark"] :is(.application-status.pending,.dashboard-side-status.pending,[class~="status-pending"]) {
+  background: #422f12 !important;
+  border-color: #8a6423 !important;
+  color: #fde68a !important;
+}
+html[data-theme="dark"] :is(.application-status.approved,.dashboard-side-status.approved,[class~="status-approved"]) {
+  background: #123c30 !important;
+  border-color: #247653 !important;
+  color: #a7f3d0 !important;
+}
+html[data-theme="dark"] :is(.application-status.rejected,.dashboard-side-status.rejected,[class~="status-rejected"]) {
+  background: #451f29 !important;
+  border-color: #8f394c !important;
+  color: #fecdd3 !important;
+}
+html[data-theme="dark"] :is(.dashboard-side-status,.application-status,.verified-badge,.profile-badge) :is(span,strong,b) {
+  color: inherit !important;
+}
+
+/* Keep small icon tiles and emoji holders distinct from the dark card surface. */
+html[data-theme="dark"] :is(.dashboard-side-profile > i,.dashboard-side-profile .dashboard-side-icon,.dashboard-stat-icon,.dashboard-icon,.application-icon,.artisan-placeholder,.category-icon) {
+  background: #203a59 !important;
+  border: 1px solid #365477 !important;
+  color: #93c5fd !important;
+}
+html[data-theme="dark"] :is(.dashboard-side-profile > i,.dashboard-side-profile .dashboard-side-icon,.dashboard-stat-icon,.dashboard-icon,.application-icon,.artisan-placeholder,.category-icon) i {
+  color: #93c5fd !important;
+}
+
+/* Artisan directory: cards, metadata, rating and actions. */
+html[data-theme="dark"] .directory-artisan-card,
+html[data-theme="dark"] .artisan-card {
+  background: #111c2e !important;
+  border: 1px solid #2b3b52 !important;
+  color: #e5edf8 !important;
+}
+html[data-theme="dark"] .directory-artisan-content :is(h3,p,strong,span),
+html[data-theme="dark"] .artisan-content :is(h3,p,strong,span) {
+  color: #d5dfec !important;
+}
+html[data-theme="dark"] .directory-artisan-content h3,
+html[data-theme="dark"] .artisan-content h3 {
+  color: #f8fafc !important;
+}
+html[data-theme="dark"] .directory-artisan-content .artisan-category,
+html[data-theme="dark"] .artisan-content .artisan-category {
+  display: inline-flex;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #1e3a5f !important;
+  color: #bfdbfe !important;
+  border: 1px solid #365477;
+}
+html[data-theme="dark"] .directory-artisan-content .artisan-location,
+html[data-theme="dark"] .directory-artisan-content .artisan-rating,
+html[data-theme="dark"] .directory-artisan-content .artisan-rating span {
+  color: #b8c5d6 !important;
+}
+html[data-theme="dark"] .directory-artisan-content .artisan-rating i {
+  color: #fbbf24 !important;
+}
+html[data-theme="dark"] .directory-artisan-content .directory-card-actions a {
+  color: #ffffff !important;
+}
+html[data-theme="dark"] .directory-artisan-content .directory-card-actions .artisan-link {
+  background: #1d4ed8 !important;
+  border-color: #1d4ed8 !important;
+}
+html[data-theme="dark"] .directory-artisan-content .directory-card-actions .whatsapp-enquiry {
+  background: #14532d !important;
+  border: 1px solid #166534 !important;
+  color: #bbf7d0 !important;
+}
+html[data-theme="dark"] .directory-artisan-content .directory-card-actions .whatsapp-enquiry i {
+  color: #86efac !important;
+}
+html[data-theme="dark"] .directory-artisan-image .verified-badge {
+  background: #123c30 !important;
+  border-color: #247653 !important;
+  color: #a7f3d0 !important;
+}
+html[data-theme="dark"] #artisan-count,
+html[data-theme="dark"] #artisan-empty-state {
+  color: #b8c5d6 !important;
+}
+
+/* Artisan profile page: all content surfaces and supporting information. */
+html[data-theme="dark"] #profile-header {
+  background: #0f1b2d !important;
+  border-bottom: 1px solid #2b3b52;
+}
+html[data-theme="dark"] #profile-logo,
+html[data-theme="dark"] #profile-logo .logo-text {
+  color: #f8fafc !important;
+}
+html[data-theme="dark"] .profile-main-card,
+html[data-theme="dark"] .booking-card,
+html[data-theme="dark"] .profile-content,
+html[data-theme="dark"] .profile-section,
+html[data-theme="dark"] .profile-info-card,
+html[data-theme="dark"] .profile-gallery-section {
+  background: #111c2e !important;
+  color: #e5edf8 !important;
+  border-color: #2b3b52 !important;
+}
+html[data-theme="dark"] .profile-main-card :is(h1,h2,h3,h4,h5,h6,.profile-title,.profile-section-title) {
+  color: #f8fafc !important;
+}
+html[data-theme="dark"] .profile-main-card :is(p,span,li,strong,b,label,.profile-description,.profile-meta,.profile-info-item) {
+  color: #cbd5e1 !important;
+}
+html[data-theme="dark"] .profile-main-card .artisan-category {
+  background: #1e3a5f !important;
+  border: 1px solid #365477;
+  color: #bfdbfe !important;
+  border-radius: 999px;
+  padding: 6px 11px;
+}
+html[data-theme="dark"] .profile-main-card .profile-badge,
+html[data-theme="dark"] .profile-main-card .verified-badge {
+  background: #123c30 !important;
+  border-color: #247653 !important;
+  color: #a7f3d0 !important;
+}
+html[data-theme="dark"] #profile-description,
+html[data-theme="dark"] #profile-services,
+html[data-theme="dark"] #profile-services span,
+html[data-theme="dark"] .profile-main-card .profile-description {
+  color: #d5dfec !important;
+}
+html[data-theme="dark"] #profile-services span {
+  display: inline-flex;
+  margin: 4px 6px 4px 0;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: #1b304b !important;
+  border: 1px solid #365477;
+  color: #bfdbfe !important;
+}
+html[data-theme="dark"] .profile-main-card :is(a,button):not(.btn-primary) {
+  color: #93c5fd;
+}
+html[data-theme="dark"] .profile-main-card :is(.profile-info,.profile-info-item,.profile-detail,.profile-meta-row) {
+  background: #172438 !important;
+  border-color: #2b3b52 !important;
+}
+html[data-theme="dark"] #booking-modal .booking-card,
+html[data-theme="dark"] #booking-modal .booking-modal-content {
+  background: #111c2e !important;
+  color: #e5edf8 !important;
+}
+html[data-theme="dark"] #booking-modal :is(h1,h2,h3,h4,label,p,span) {
+  color: #e5edf8 !important;
+}
+html[data-theme="dark"] #booking-modal :is(input,textarea,select) {
+  background: #0b1525 !important;
+  color: #f1f5f9 !important;
+  border-color: #34445c !important;
+}
