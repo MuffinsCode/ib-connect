@@ -73,7 +73,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     card.innerHTML = `
       <div class="artisan-image directory-artisan-image">
         ${imageMarkup}
-        <span class="verified-badge"><i class="fa-solid fa-circle-check"></i> Verified</span>
+        <span class="verified-badge" aria-label="Verified professional"><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span class="verified-label">Verified</span></span>
       </div>
       <div class="artisan-content directory-artisan-content">
         <span class="artisan-category">${escapeHTML(artisan.category)}</span>

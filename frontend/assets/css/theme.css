@@ -1142,3 +1142,30 @@ html[data-theme="dark"] .dashboard-notifications-panel .dashboard-notification-i
   background: #1e40af !important;
   color: #ffffff !important;
 }
+
+/* Compact verified mark on small screens; retain full label on tablets/desktop. */
+@media (max-width: 639px) {
+  html[data-theme="dark"] .directory-artisan-image .verified-badge,
+  html:not([data-theme="dark"]) .directory-artisan-image .verified-badge {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 0 !important;
+    width: 34px;
+    min-width: 34px;
+    height: 34px;
+    min-height: 34px;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    white-space: nowrap;
+  }
+  .directory-artisan-image .verified-badge .verified-label {
+    display: none !important;
+  }
+  .directory-artisan-image .verified-badge i {
+    display: inline-block;
+    margin: 0 !important;
+    font-size: 16px !important;
+    line-height: 1;
+  }
+}
