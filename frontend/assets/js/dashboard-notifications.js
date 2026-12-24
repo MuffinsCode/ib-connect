@@ -232,7 +232,7 @@ import { auth } from "./firebase.js";
   window.setInterval(() => loadNotifications(true), 60000);
 
   const preferenceKey = uid => "ibconnect_notification_preferences_" + uid;
-  const preferenceIds = ["pref-push", "pref-whatsapp", "pref-sms", "pref-email"];
+  const preferenceIds = ["pref-whatsapp", "pref-sms", "pref-email"];
   onAuthStateChanged(auth, user => {
     if (!user) return;
     let preferences = {};
@@ -252,7 +252,7 @@ import { auth } from "./firebase.js";
     const status = document.getElementById("notification-preference-message");
     try {
       localStorage.setItem(preferenceKey(activeUser.uid), JSON.stringify(preferences));
-      if (status) status.textContent = "Preferences saved on this device. External push, SMS and WhatsApp alerts are not enabled yet.";
+      if (status) status.textContent = "WhatsApp and SMS preferences saved on this device. Browser push is managed above.";
     } catch {
       if (status) status.textContent = "Could not save preferences on this device.";
     }
