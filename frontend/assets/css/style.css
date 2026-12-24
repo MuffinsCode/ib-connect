@@ -2114,7 +2114,9 @@ button {
 
     margin:0;
 
-    white-space:pre-wrap;
+    padding:14px 16px;
+
+    text-indent:0;
 
 }
 
@@ -3078,3 +3080,13 @@ body.founder-dashboard-page #shared-site-header + main {
 .homepage-featured-card .artisan-footer {
   justify-content: flex-end;
 }
+
+/* ===================================================
+   CUSTOMER SERVICE REQUEST TRACKING LINKS
+=================================================== */
+.track-request-prompt{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 12px;margin-top:16px;color:#64748B;font-size:.9rem;text-align:center}
+.track-request-prompt__link,.track-request-success-link{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:40px;padding:9px 15px;border:1px solid #BFDBFE;border-radius:10px;background:#EFF6FF;color:#1D4ED8;font-size:.88rem;font-weight:700;line-height:1.3;text-decoration:none;transition:background .2s ease,border-color .2s ease,transform .2s ease,box-shadow .2s ease}
+.track-request-prompt__link:hover,.track-request-success-link:hover{border-color:#2563EB;background:#DBEAFE;color:#1E40AF;transform:translateY(-1px);box-shadow:0 5px 14px rgba(37,99,235,.12)}
+.track-request-prompt__link:focus-visible,.track-request-success-link:focus-visible{outline:3px solid rgba(37,99,235,.35);outline-offset:3px}
+.track-request-success-link{margin:10px 0 0 6px;white-space:nowrap}
+@media(max-width:480px){.track-request-prompt{flex-direction:column;gap:9px}.track-request-success-link{margin-left:0}}

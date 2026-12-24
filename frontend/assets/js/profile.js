@@ -24,6 +24,25 @@ document.addEventListener("DOMContentLoaded", async () => {
   const modalBusinessName = byId("profile-modal-business-name");
   const modal = byId("booking-modal");
   const bookingForm = byId("booking-form");
+  const serviceDescriptionInput = byId("service-description");
+  serviceDescriptionInput?.addEventListener("input", () => {
+    const input = serviceDescriptionInput;
+    const start = input.selectionStart;
+    const end = input.selectionEnd;
+    const leadingWhitespace = input.value.match(/^\s+/)?.[0].length || 0;
+
+    if (leadingWhitespace) {
+      input.value = input.value.slice(leadingWhitespace);
+    }
+
+    if (input.value) {
+      input.value = input.value.charAt(0).toLocaleUpperCase() + input.value.slice(1);
+    }
+
+    const nextStart = Math.max(0, start - leadingWhitespace);
+    const nextEnd = Math.max(0, end - leadingWhitespace);
+    input.setSelectionRange(nextStart, nextEnd);
+  });
 
   const showUnavailable = (message) => {
     if (businessName) businessName.textContent = "Professional Not Available";
@@ -272,9 +291,8 @@ document.addEventListener("DOMContentLoaded", async () => {
         feedback.textContent = "Request sent! Reference: " + result.reference + ". " + (result.emailSent ? "A confirmation email has been sent." : "Keep this reference to track your request.");
         const trackLink = document.createElement("a");
         trackLink.href = "track-request.html";
-        trackLink.textContent = " Track request status";
-        trackLink.style.display = "inline-block";
-        trackLink.style.marginLeft = "6px";
+        trackLink.className = "track-request-success-link";
+        trackLink.innerHTML = '<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i><span>Track request status</span>';
         feedback.append(trackLink);
         feedback.className = "is-success";
       } catch (error) {
