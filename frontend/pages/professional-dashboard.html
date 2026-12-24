@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="../assets/css/tailwind.css">
     <script type="module" src="../assets/js/site-ui.js"></script>
     <script type="module" src="../assets/js/professional-dashboard.js"></script>
+    <script type="module" src="../assets/js/professional-analytics.js"></script>
     <script type="module" src="../assets/js/dashboard-notifications.js"></script>
     <link rel="stylesheet" href="../assets/css/shared-nav.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
@@ -49,8 +50,6 @@
 
         <section class="section dashboard-section">
             <div class="container">
-                <div class="dashboard-demo-alert"><i class="fa-solid fa-circle-info"></i><span><strong>Workspace update</strong> — Your account and approval status are connected to Firebase. Business image uploads and live analytics are not available yet.</span></div>
-
                 <div class="dashboard-status-banner" id="professional-approval-banner">
                     <div class="dashboard-status-icon" id="professional-approval-icon"><i class="fa-solid fa-circle-check"></i></div>
                     <div><strong id="professional-approval-title">Checking your approval status…</strong>
@@ -62,20 +61,20 @@
                 <div class="dashboard-stats-grid">
                     <article class="dashboard-stat-card"><span class="dashboard-stat-icon"><i
                                 class="fa-regular fa-eye"></i></span>
-                        <div><small>Profile views</small><strong>—</strong>
-                            <p>Analytics coming soon</p>
+                        <div><small>Profile views</small><strong id="analytics-profile-views">—</strong>
+                            <p>Public profile visits</p>
                         </div>
                     </article>
                     <article class="dashboard-stat-card"><span class="dashboard-stat-icon teal"><i
                                 class="fa-regular fa-message"></i></span>
-                        <div><small>Customer enquiries</small><strong>—</strong>
-                            <p>Enquiry tracking coming soon</p>
+                        <div><small>WhatsApp clicks</small><strong id="analytics-whatsapp-clicks">—</strong>
+                            <p>Customers opening WhatsApp</p>
                         </div>
                     </article>
                     <article class="dashboard-stat-card"><span class="dashboard-stat-icon amber"><i
                                 class="fa-solid fa-star"></i></span>
-                        <div><small>Customer rating</small><strong>New</strong>
-                            <p>Reviews appear after approval</p>
+                        <div><small>Customer rating</small><strong id="analytics-rating">New</strong>
+                            <p>Based on published reviews</p>
                         </div>
                     </article>
                 </div>
@@ -92,9 +91,9 @@
                                 href="professional-dashboard.html"><i class="fa-solid fa-house"></i> Overview</a><a
                                 class="" href="professional-notifications.html"><i class="fa-regular fa-bell"></i>
                                 Notifications <span class="dashboard-nav-count"
-                                    id="dashboard-unread-count">2</span></a><a class=""
+                                    id="dashboard-unread-count" hidden>0</span></a><a class=""
                                 href="professional-requests.html"><i class="fa-regular fa-calendar-check"></i> Service
-                                requests <span class="dashboard-nav-count muted" id="dashboard-service-request-count" hidden>0</span></a><a class=""
+                                requests <span class="dashboard-nav-count" id="dashboard-service-request-count" hidden>0</span></a><a class=""
                                 href="professional-profile.html"><i class="fa-regular fa-building"></i> Business
                                 profile</a><a class="" href="professional-images.html"><i
                                     class="fa-regular fa-images"></i> Business images</a><a class=""
@@ -112,15 +111,14 @@
                                 <div><span class="dashboard-panel-kicker">YOUR WORKSPACE</span>
                                     <h2>Business overview</h2>
                                     <p>Here is what needs your attention today.</p>
-                                </div><span class="dashboard-demo-label"><i class="fa-solid fa-flask"></i> Preview
-                                    data</span>
+                                </div>
                             </div>
                             <div class="dashboard-overview-grid">
                                 <a class="dashboard-overview-card" href="professional-notifications.html"><span
                                         class="dashboard-overview-icon"><i
                                             class="fa-regular fa-bell"></i></span><span><strong>Notifications</strong><small>View
                                             updates and account alerts</small></span><b
-                                        class="dashboard-overview-number" id="overview-unread-count">2 unread</b><i
+                                        class="dashboard-overview-number" id="overview-unread-count">0 unread</b><i
                                         class="fa-solid fa-chevron-right"></i></a>
                                 <a class="dashboard-overview-card" href="professional-requests.html"><span
                                         class="dashboard-overview-icon teal"><i
@@ -158,20 +156,7 @@
                                 </div><a class="dashboard-inline-link" href="professional-notifications.html">View all
                                     notifications <i class="fa-solid fa-arrow-right"></i></a>
                             </div>
-                            <div class="dashboard-recent-list">
-                                <a href="professional-notifications.html" class="dashboard-recent-item"><span
-                                        class="dashboard-recent-dot unread"></span><span><strong>New service request
-                                            received</strong><small>Adeola A. · Kitchen sink pipe
-                                            repair</small></span><time>Today</time></a>
-                                <a href="professional-requests.html" class="dashboard-recent-item"><span
-                                        class="dashboard-recent-dot"></span><span><strong>Service request
-                                            accepted</strong><small>Samuel O. · Bathroom tap
-                                            replacement</small></span><time>28 Nov</time></a>
-                                <a href="professional-notifications.html" class="dashboard-recent-item"><span
-                                        class="dashboard-recent-dot unread"></span><span><strong>Your profile is
-                                            awaiting review</strong><small>We will notify you when the review is
-                                            complete.</small></span><time>Yesterday</time></a>
-                            </div>
+                            <div class="dashboard-recent-list" id="dashboard-recent-list"><p class="dashboard-empty-activity">Loading recent activity…</p></div>
                         </section>
                     </div>
                 </div>

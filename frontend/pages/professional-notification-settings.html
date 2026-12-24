@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description"
-    content="A preview of the tools professionals will use to manage their listing and monitor customer interest.">
+    content="Manage your approved IB Connect professional workspace, customer requests and business information.">
   <title>Notification settings | IB Connect</title>
   <link rel="stylesheet" href="../assets/css/style.css">
   <link rel="stylesheet" href="../assets/css/site.css">
@@ -43,37 +43,29 @@
 
     <section class="section dashboard-section">
       <div class="container">
-        <div class="dashboard-demo-alert"><i class="fa-solid fa-circle-info"></i><span><strong>Dashboard preview</strong> — Your account, approval status and business profile are connected to Firebase. Image uploads and live analytics are not available yet.</span></div>
-
         <div class="dashboard-status-banner">
           <div class="dashboard-status-icon"><i class="fa-solid fa-hourglass-half"></i></div>
           <div><strong>Your listing is awaiting review</strong><p>Your business profile will only appear publicly after the IB Connect team approves it.</p></div>
           <span class="dashboard-status-pill">Pending review</span>
         </div>
 
-        <div class="dashboard-stats-grid">
-          <article class="dashboard-stat-card"><span class="dashboard-stat-icon"><i class="fa-regular fa-eye"></i></span><div><small>Profile views</small><strong>—</strong><p>Analytics coming soon</p></div></article>
-          <article class="dashboard-stat-card"><span class="dashboard-stat-icon teal"><i class="fa-regular fa-message"></i></span><div><small>Customer enquiries</small><strong>—</strong><p>Enquiry tracking coming soon</p></div></article>
-          <article class="dashboard-stat-card"><span class="dashboard-stat-icon amber"><i class="fa-solid fa-star"></i></span><div><small>Customer rating</small><strong>New</strong><p>Reviews appear after approval</p></div></article>
-        </div>
-
         <div class="dashboard-content-grid">
           <aside class="dashboard-sidebar">
             <div class="dashboard-side-profile"><div class="dashboard-avatar" id="dashboard-avatar"><i class="fa-solid fa-store"></i></div><strong id="dashboard-side-business-name">Your business</strong><span id="dashboard-side-category">Business category</span><span class="dashboard-side-status">Pending approval</span></div>
-            <nav class="dashboard-side-nav" aria-label="Dashboard sections"><a class="" href="professional-dashboard.html"><i class="fa-solid fa-house"></i> Overview</a><a class="" href="professional-notifications.html"><i class="fa-regular fa-bell"></i> Notifications <span class="dashboard-nav-count" id="dashboard-unread-count">2</span></a><a class="" href="professional-requests.html"><i class="fa-regular fa-calendar-check"></i> Service requests <span class="dashboard-nav-count muted">1</span></a><a class="" href="professional-profile.html"><i class="fa-regular fa-building"></i> Business profile</a><a class="" href="professional-images.html"><i class="fa-regular fa-images"></i> Business images</a><a class="" href="professional-activity.html"><i class="fa-solid fa-chart-line"></i> Activity & analytics</a><a class="active" href="professional-notification-settings.html"><i class="fa-solid fa-sliders"></i> Notification settings</a></nav>
+            <nav class="dashboard-side-nav" aria-label="Dashboard sections"><a class="" href="professional-dashboard.html"><i class="fa-solid fa-house"></i> Overview</a><a class="" href="professional-notifications.html"><i class="fa-regular fa-bell"></i> Notifications <span class="dashboard-nav-count" id="dashboard-unread-count" hidden>0</span></a><a class="" href="professional-requests.html"><i class="fa-regular fa-calendar-check"></i> Service requests <span class="dashboard-nav-count" hidden>0</span></a><a class="" href="professional-profile.html"><i class="fa-regular fa-building"></i> Business profile</a><a class="" href="professional-images.html"><i class="fa-regular fa-images"></i> Business images</a><a class="" href="professional-activity.html"><i class="fa-solid fa-chart-line"></i> Activity & analytics</a><a class="active" href="professional-notification-settings.html"><i class="fa-solid fa-sliders"></i> Notification settings</a></nav>
             <a class="dashboard-logout-link" href="professional-login.html"><i class="fa-solid fa-arrow-right-from-bracket"></i> Sign in / switch account</a>
           </aside>
 
           <div class="dashboard-main">
 <section class="dashboard-panel" id="dashboard-notification-settings">
-              <div class="dashboard-panel-heading"><div><span class="dashboard-panel-kicker">YOUR PREFERENCES</span><h2>Notification settings</h2><p>Choose how you would like IB Connect to keep you informed.</p></div></div>
+              <div class="dashboard-panel-heading"><div><span class="dashboard-panel-kicker">YOUR PREFERENCES</span><h2>Notification settings</h2><p>Choose which updates matter to you. These preferences are saved on this device; delivery channels are not connected yet.</p></div></div>
               <div class="dashboard-preference-list">
-                <label class="dashboard-preference-row"><span class="dashboard-preference-icon"><i class="fa-solid fa-mobile-screen-button"></i></span><span class="dashboard-preference-copy"><strong>Push notifications</strong><small>Receive alerts on your phone or computer, even when IB Connect isn't open.</small></span><input type="checkbox" class="dashboard-toggle" id="pref-push" checked><span class="dashboard-toggle-ui"></span></label>
-                <label class="dashboard-preference-row"><span class="dashboard-preference-icon whatsapp"><i class="fa-brands fa-whatsapp"></i></span><span class="dashboard-preference-copy"><strong>WhatsApp updates</strong><small>Use WhatsApp for direct customer communication and important updates.</small></span><input type="checkbox" class="dashboard-toggle" id="pref-whatsapp" checked><span class="dashboard-toggle-ui"></span></label>
-                <label class="dashboard-preference-row"><span class="dashboard-preference-icon sms"><i class="fa-regular fa-comment-dots"></i></span><span class="dashboard-preference-copy"><strong>SMS alerts</strong><small>Receive a text message for important new service requests.</small></span><input type="checkbox" class="dashboard-toggle" id="pref-sms"><span class="dashboard-toggle-ui"></span></label>
-                <label class="dashboard-preference-row"><span class="dashboard-preference-icon email"><i class="fa-regular fa-envelope"></i></span><span class="dashboard-preference-copy"><strong>Email notifications</strong><small>Receive a copy of important account and request updates by email.</small></span><input type="checkbox" class="dashboard-toggle" id="pref-email"><span class="dashboard-toggle-ui"></span></label>
+                <label class="dashboard-preference-row"><span class="dashboard-preference-icon"><i class="fa-solid fa-mobile-screen-button"></i></span><span class="dashboard-preference-copy"><strong>Push notifications</strong><small>Preference only. Browser push delivery is not enabled yet.</small></span><input type="checkbox" class="dashboard-toggle" id="pref-push" checked><span class="dashboard-toggle-ui"></span></label>
+                <label class="dashboard-preference-row"><span class="dashboard-preference-icon whatsapp"><i class="fa-brands fa-whatsapp"></i></span><span class="dashboard-preference-copy"><strong>WhatsApp updates</strong><small>Preference only. Automated WhatsApp alerts are not enabled yet.</small></span><input type="checkbox" class="dashboard-toggle" id="pref-whatsapp" checked><span class="dashboard-toggle-ui"></span></label>
+                <label class="dashboard-preference-row"><span class="dashboard-preference-icon sms"><i class="fa-regular fa-comment-dots"></i></span><span class="dashboard-preference-copy"><strong>SMS alerts</strong><small>Preference only. SMS delivery is not enabled yet.</small></span><input type="checkbox" class="dashboard-toggle" id="pref-sms"><span class="dashboard-toggle-ui"></span></label>
+                <label class="dashboard-preference-row"><span class="dashboard-preference-icon email"><i class="fa-regular fa-envelope"></i></span><span class="dashboard-preference-copy"><strong>Email notifications</strong><small>Preference only. Professional email alerts are not enabled yet.</small></span><input type="checkbox" class="dashboard-toggle" id="pref-email"><span class="dashboard-toggle-ui"></span></label>
               </div>
-              <div class="dashboard-preference-footer"><p id="notification-preference-message" role="status" aria-live="polite">Preferences are saved in this browser preview.</p><button class="btn btn-primary" type="button" id="save-notification-preferences">Save preferences</button></div>
+              <div class="dashboard-preference-footer"><p id="notification-preference-message" role="status" aria-live="polite">Preferences are saved on this device only. Push, SMS and WhatsApp delivery are not connected yet.</p><button class="btn btn-primary" type="button" id="save-notification-preferences">Save preferences</button></div>
             </section>
           </div>
         </div>

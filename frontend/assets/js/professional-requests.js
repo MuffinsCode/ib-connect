@@ -6,6 +6,7 @@ const summary = document.getElementById("requests-summary");
 const message = document.getElementById("requests-message");
 const countBadge = document.getElementById("requests-nav-count");
 let activeUser = null;
+let loadingRequests = false;
 
 const safe = value => String(value ?? "");
 const dateLabel = value => {
@@ -74,10 +75,37 @@ function render(requests) {
   });
 }
 async function loadRequests() {
-  if (!activeUser) return;
-  setMessage("Loading service requests…");
-  try { const data = await api("/api/professional-service-requests"); render(data.requests || []); setMessage(""); }
-  catch (error) { setMessage(error.message, "error"); if (list) list.replaceChildren(); }
+  if (!activeUser || loadingRequests) return;
+  loadingRequests = true;
+  if (list) list.setAttribute("aria-busy", "true");
+  setMessage("Loading service requests...");
+  try {
+    const data = await api("/api/professional-service-requests");
+    render(data.requests || []);
+    setMessage("");
+    window.dispatchEvent(new Event("ib-connect:service-requests-updated"));
+  } catch (error) {
+    setMessage(error.message, "error");
+    if (list) {
+      list.replaceChildren();
+      const state = document.createElement("div");
+      state.className = "dashboard-empty-activity";
+      const copy = document.createElement("p");
+      copy.textContent = "We couldn't load your service requests. Check your connection and try again.";
+      const retry = document.createElement("button");
+      retry.type = "button";
+      retry.className = "dashboard-request-secondary";
+      retry.textContent = "Try again";
+      retry.addEventListener("click", loadRequests);
+      state.append(copy, retry);
+      list.append(state);
+    }
+    if (countBadge) countBadge.hidden = true;
+    if (summary) summary.textContent = "Requests unavailable";
+  } finally {
+    loadingRequests = false;
+    if (list) list.removeAttribute("aria-busy");
+  }
 }
 onAuthStateChanged(auth, user => { activeUser = user; if (user) loadRequests(); });
 window.addEventListener("focus", () => { if (activeUser) loadRequests(); });
