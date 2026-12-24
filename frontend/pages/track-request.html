@@ -1,19 +1,69 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <script>
+    try {
+      const savedTheme = localStorage.getItem("ib-connect-theme");
+      document.documentElement.dataset.theme = savedTheme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    } catch (error) {
+      document.documentElement.dataset.theme = "light";
+    }
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Securely check the status of your IB Connect service request.">
   <title>Track a service request | IB Connect</title>
-  <link rel="stylesheet" href="../assets/css/style.css"><link rel="stylesheet" href="../assets/css/site.css"><link rel="stylesheet" href="../assets/css/tailwind.css"><link rel="stylesheet" href="../assets/css/theme.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/tailwind.css">
+  <link rel="stylesheet" href="../assets/css/theme.css">
+  <link rel="stylesheet" href="../assets/css/shared-nav.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
   <style>
-    .track-wrap{max-width:680px;margin:70px auto;padding:0 20px}.track-card{background:var(--card-bg,#fff);border:1px solid var(--border-color,#e5e7eb);border-radius:18px;padding:clamp(22px,5vw,38px);box-shadow:0 12px 40px #0000000a}.track-card h1{margin:8px 0}.track-form{display:grid;gap:14px;margin-top:24px}.track-form label{display:grid;gap:7px;font-weight:600}.track-form input{width:100%;padding:13px 14px;border:1px solid var(--border-color,#ddd);border-radius:10px;background:var(--input-bg,transparent);color:inherit}.track-result{margin-top:22px;padding:18px;border-radius:12px;background:var(--surface,#f5f6f8)}.track-status{display:inline-block;padding:6px 12px;border-radius:30px;font-weight:700;text-transform:capitalize;background:#e9edf3;color:#344054}.track-status.accepted{background:#dcfce7;color:#166534}.track-status.declined{background:#fee2e2;color:#991b1b}.track-status.pending{background:#fef3c7;color:#92400e}.track-result p{margin:9px 0}.track-muted{opacity:.7;font-size:.92rem}
+    .track-wrap{max-width:680px;margin:110px auto 70px;padding:0 20px}
+    .track-card{background:var(--theme-surface,#fff);border:1px solid var(--theme-border,#e5e7eb);border-radius:18px;padding:clamp(22px,5vw,38px);box-shadow:0 12px 40px #0000000a;color:var(--theme-text,#172033)}
+    .track-card h1{margin:8px 0;color:var(--theme-text,#172033)}
+    .track-card .lead{color:var(--theme-muted,#64748b)}
+    .track-form{display:grid;gap:14px;margin-top:24px}
+    .track-form label{display:grid;gap:7px;font-weight:600;color:var(--theme-text,#172033)}
+    .track-form input{width:100%;padding:13px 14px;border:1px solid var(--theme-border,#ddd);border-radius:10px;background:var(--theme-surface,#fff);color:var(--theme-text,#172033)}
+    .track-result{margin-top:22px;padding:18px;border-radius:12px;background:var(--theme-surface-soft,#f5f6f8);color:var(--theme-text,#172033)}
+    .track-result h2,.track-result p{color:var(--theme-text,#172033)}
+    .track-status{display:inline-block;padding:6px 12px;border-radius:30px;font-weight:700;text-transform:capitalize;background:#e9edf3;color:#344054}
+    .track-status.accepted{background:#dcfce7;color:#166534}
+    .track-status.declined{background:#fee2e2;color:#991b1b}
+    .track-status.pending{background:#fef3c7;color:#92400e}
+    .track-result p{margin:9px 0}
+    .track-muted{opacity:.8;font-size:.92rem}
+    html[data-theme="dark"] .track-card{background:#111c2e;border-color:#263449;color:#e5edf8}
+    html[data-theme="dark"] .track-card h1,html[data-theme="dark"] .track-form label,html[data-theme="dark"] .track-result h2,html[data-theme="dark"] .track-result p{color:#e5edf8!important}
+    html[data-theme="dark"] .track-card .lead{color:#a7b4c8!important}
+    html[data-theme="dark"] .track-form input{background:#0b1525!important;border-color:#34445c!important;color:#e5edf8!important}
+    html[data-theme="dark"] .track-result{background:#0e192a;color:#e5edf8}
+    #track-message.is-error{color:#dc2626}
+    html[data-theme="dark"] #track-message.is-error{color:#fca5a5}
+    @media(max-width:640px){.track-wrap{margin:96px auto 48px}}
   </style>
+  <script type="module" src="../assets/js/site-ui.js"></script>
+  <script type="module" src="../assets/js/shared-nav.js"></script>
 </head>
 <body>
-<header class="site-header"><div class="container nav"><a class="brand" href="../index.html">IB <span>Connect</span></a><nav class="nav-links"><a href="../index.html">Home</a><a href="artisans.html">Find professionals</a><a href="how-it-works.html">How it works</a></nav></div></header>
-<main class="track-wrap"><section class="track-card"><span class="eyebrow">CUSTOMER SUPPORT</span><h1>Track your request</h1><p class="lead">Enter the reference number and email address you used when submitting your request.</p>
-<form id="track-form" class="track-form"><label>Request reference<input name="reference" placeholder="IC-XXXXXXXX" maxlength="11" required></label><label>Email address<input name="email" type="email" placeholder="you@example.com" autocomplete="email" required></label><button class="btn btn-primary" type="submit">Check request status</button></form>
-<p id="track-message" role="status" aria-live="polite"></p><div id="track-result" class="track-result" hidden></div>
-</section></main>
-<script type="module" src="../assets/js/track-request.js"></script>
-</body></html>
+  <header class="site-header"></header>
+  <main class="track-wrap">
+    <section class="track-card">
+      <span class="eyebrow">CUSTOMER SUPPORT</span>
+      <h1>Track your request</h1>
+      <p class="lead">Enter the reference number and email address you used when submitting your request.</p>
+      <form id="track-form" class="track-form">
+        <label>Request reference<input name="reference" placeholder="IC-XXXXXXXX" maxlength="11" required></label>
+        <label>Email address<input name="email" type="email" placeholder="you@example.com" autocomplete="email" required></label>
+        <button class="btn btn-primary" type="submit">Check request status</button>
+      </form>
+      <p id="track-message" role="status" aria-live="polite"></p>
+      <div id="track-result" class="track-result" hidden></div>
+    </section>
+  </main>
+  <footer class="site-footer" style="text-align:center;padding:24px 16px"><a href="../index.html">IB Connect</a></footer>
+  <script type="module" src="../assets/js/track-request.js"></script>
+</body>
+</html>
