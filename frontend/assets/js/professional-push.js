@@ -3,14 +3,16 @@ import { onAuthStateChanged } from "firebase/auth";
 import { app, auth } from "./firebase.js";
 
 (() => {
-  const enableButton = document.getElementById("enable-browser-push");
-  const disableButton = document.getElementById("disable-browser-push");
+  const toggle = document.getElementById("pref-push");
   const status = document.getElementById("browser-push-status");
-  if (!enableButton || !status) return;
+  if (!toggle || !status) return;
 
   let user = null;
   let messaging = null;
   let currentToken = "";
+  let updating = false;
+
+  const preferenceKey = uid => "ibconnect_browser_push_enabled_" + uid;
 
   const show = (text, error = false) => {
     status.textContent = text;
@@ -54,61 +56,74 @@ import { app, auth } from "./firebase.js";
     if (!token) throw new Error("Firebase could not create a browser push token. Please try again.");
     await registerToken(token);
     currentToken = token;
+    localStorage.setItem(preferenceKey(user.uid), "1");
     show("Browser push notifications are enabled on this device.");
-    enableButton.hidden = true;
-    if (disableButton) disableButton.hidden = false;
   }
 
-  enableButton.addEventListener("click", async () => {
-    enableButton.disabled = true;
-    show("Enabling browser notifications…");
-    try {
-      await enablePush();
-    } catch (error) {
-      console.error("Could not enable browser push:", error);
-      show(error.message || "Could not enable browser notifications.", true);
-    } finally {
-      enableButton.disabled = false;
-    }
-  });
-
-  disableButton?.addEventListener("click", async () => {
-    disableButton.disabled = true;
-    try {
-      if (!user || !currentToken) throw new Error("No active push subscription was found on this device.");
+  async function disablePush() {
+    if (!user) throw new Error("Please sign in again.");
+    if (currentToken) {
       const idToken = await user.getIdToken();
       const response = await fetch("/api/professional-push-subscription", {
         method: "DELETE",
         headers: { Authorization: "Bearer " + idToken, "Content-Type": "application/json" },
         body: JSON.stringify({ token: currentToken })
       });
-      if (!response.ok) throw new Error("Could not remove this device's push subscription.");
-      show("Browser push notifications have been disabled for this device.");
-      currentToken = "";
-      disableButton.hidden = true;
-      enableButton.hidden = false;
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || "Could not remove this device's push subscription.");
+    }
+    currentToken = "";
+    localStorage.setItem(preferenceKey(user.uid), "0");
+    show("Browser push notifications are disabled on this device.");
+  }
+
+  toggle.addEventListener("change", async () => {
+    if (updating) return;
+    updating = true;
+    toggle.disabled = true;
+    try {
+      if (toggle.checked) {
+        show("Enabling browser notifications…");
+        await enablePush();
+      } else {
+        show("Disabling browser notifications…");
+        await disablePush();
+      }
     } catch (error) {
-      show(error.message, true);
+      console.error("Could not update browser push:", error);
+      toggle.checked = !toggle.checked;
+      show(error.message || "Could not update browser notifications.", true);
     } finally {
-      disableButton.disabled = false;
+      toggle.disabled = false;
+      updating = false;
     }
   });
 
   onAuthStateChanged(auth, async activeUser => {
     user = activeUser;
+    currentToken = "";
+    toggle.checked = false;
+    toggle.disabled = !user;
+
     if (!user) {
-      enableButton.disabled = true;
       show("Sign in with an approved professional account to manage browser push.");
       return;
     }
-    enableButton.disabled = false;
     if (!("Notification" in window) || !("serviceWorker" in navigator)) {
       show("This browser does not support web push notifications.", true);
-      enableButton.disabled = true;
+      toggle.disabled = true;
       return;
     }
+
+    let savedPreference = null;
+    try { savedPreference = localStorage.getItem(preferenceKey(user.uid)); } catch {}
+
     if (Notification.permission === "denied") {
       show("Notifications are blocked in this browser. Allow them in browser settings to enable push.", true);
+      return;
+    }
+    if (savedPreference === "0") {
+      show("Browser push notifications are disabled on this device.");
       return;
     }
     if (Notification.permission === "granted") {
@@ -116,16 +131,16 @@ import { app, auth } from "./firebase.js";
         currentToken = await getBrowserToken();
         if (currentToken) {
           await registerToken(currentToken);
+          toggle.checked = true;
+          localStorage.setItem(preferenceKey(user.uid), "1");
           show("Browser push notifications are enabled on this device.");
-          enableButton.hidden = true;
-          if (disableButton) disableButton.hidden = false;
           return;
         }
       } catch (error) {
         console.warn("Could not restore this browser push subscription:", error);
       }
     }
-    show("Enable browser notifications to receive new service request alerts on this device.");
+    show("Turn on the toggle to receive new service request alerts on this device.");
   });
 
   if ("serviceWorker" in navigator) {
