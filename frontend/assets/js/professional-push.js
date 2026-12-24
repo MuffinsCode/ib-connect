@@ -15,9 +15,10 @@ import { app, auth } from "./firebase.js";
   const preferenceKey = uid => "ibconnect_browser_push_enabled_" + uid;
 
   const show = (text, error = false) => {
-    status.textContent = text;
+    status.textContent = error ? text : "";
+    status.hidden = !error;
     status.classList.toggle("is-error", error);
-    status.classList.toggle("is-success", !error);
+    status.classList.toggle("is-success", false);
   };
 
   async function registerToken(token) {
