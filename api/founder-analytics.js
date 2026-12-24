@@ -8,6 +8,9 @@ export default async function handler(req, res) {
   try {
     const decoded = await adminAuth.verifyIdToken(token);
     if (decoded.role !== "founder_admin") return send(res, 403, { error: "Founder access required." });
+    const start = new Date();
+    start.setUTCDate(start.getUTCDate() - 13);
+    const startKey = start.toISOString().slice(0,10);
     const [profileSnap, dailySnap] = await Promise.all([
       adminDb.collection("professionals").get(),
       adminDb.collection("professionalAnalyticsDaily").where("date", ">=", startKey).get()
@@ -35,9 +38,6 @@ export default async function handler(req, res) {
       ((Number(b.whatsappClicks)||0)+(Number(b.phoneClicks)||0)) -
       ((Number(a.whatsappClicks)||0)+(Number(a.phoneClicks)||0))
     ).slice(0,10).map(shape);
-    const start = new Date();
-    start.setUTCDate(start.getUTCDate() - 13);
-    const startKey = start.toISOString().slice(0,10);
     const trendMap = new Map();
     for (let i=0;i<14;i++) {
       const date = new Date(start);
