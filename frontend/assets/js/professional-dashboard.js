@@ -97,10 +97,10 @@ import { auth, db } from "./firebase.js";
   }
 
   async function loadServiceRequestCount(user) {
-    const navCount = document.getElementById("dashboard-service-request-count");
+    const navCounts = document.querySelectorAll('a[href="professional-requests.html"] .dashboard-nav-count');
     const overviewCount = document.getElementById("overview-service-request-count");
     if (!user) {
-      if (navCount) navCount.hidden = true;
+      navCounts.forEach(node => { node.hidden = true; node.textContent = "0"; });
       if (overviewCount) overviewCount.textContent = "Sign in to view requests";
       return;
     }
@@ -112,22 +112,22 @@ import { auth, db } from "./firebase.js";
       const data = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(data.error || "Could not load service requests");
       const requests = data.requests || [];
-      const total = requests.length;
       const pending = requests.filter(request => request.status === "pending").length;
-      if (navCount) {
-        navCount.textContent = String(total);
-        navCount.hidden = total === 0;
-      }
+      navCounts.forEach(node => {
+        node.textContent = String(pending);
+        node.hidden = pending === 0;
+      });
       if (overviewCount) {
-        overviewCount.textContent = total + " request" + (total === 1 ? "" : "s");
+        overviewCount.textContent = pending + " pending request" + (pending === 1 ? "" : "s");
       }
     } catch (error) {
       console.error("Could not load service request count:", error);
-      if (navCount) navCount.hidden = true;
+      navCounts.forEach(node => { node.hidden = true; });
       if (overviewCount) overviewCount.textContent = "Count unavailable";
     }
   }
 
+  document.querySelectorAll('a[href="professional-requests.html"] .dashboard-nav-count').forEach(node => { node.hidden = true; node.textContent = "0"; });
   let activeDashboardUser = null;
   onAuthStateChanged(auth, user => {
     activeDashboardUser = user;
@@ -136,6 +136,8 @@ import { auth, db } from "./firebase.js";
   });
 
   window.addEventListener("focus", () => loadServiceRequestCount(activeDashboardUser));
+  window.addEventListener("pageshow", () => loadServiceRequestCount(activeDashboardUser));
+  window.addEventListener('ib-connect:service-requests-updated', () => loadServiceRequestCount(activeDashboardUser));
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "visible") loadServiceRequestCount(activeDashboardUser);
   });

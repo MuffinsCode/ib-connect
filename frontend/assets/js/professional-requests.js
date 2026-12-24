@@ -32,7 +32,7 @@ function render(requests) {
   list.replaceChildren();
   const pending = requests.filter(item => item.status === "pending").length;
   if (summary) summary.textContent = requests.length + " request" + (requests.length === 1 ? "" : "s") + " · " + pending + " pending";
-  if (countBadge) { countBadge.textContent = requests.length; countBadge.hidden = requests.length === 0; }
+  if (countBadge) { countBadge.textContent = pending; countBadge.hidden = pending === 0; }
   if (!requests.length) {
     const empty = document.createElement("div");
     empty.className = "dashboard-empty-activity";
@@ -64,7 +64,7 @@ function render(requests) {
         button.textContent = label;
         button.addEventListener("click", async () => {
           button.disabled = true; setMessage("Updating request…");
-          try { const result = await api("/api/update-service-request", { method: "PATCH", body: JSON.stringify({ requestId: item.id, status: value }) }); await loadRequests(); setMessage("Request marked as " + value + (result.emailSent ? ". Customer email notification sent." : ". Email notification is not configured yet."), "success"); }
+          try { const result = await api("/api/update-service-request", { method: "PATCH", body: JSON.stringify({ requestId: item.id, status: value }) }); await loadRequests(); window.dispatchEvent(new Event("ib-connect:service-requests-updated")); setMessage("Request marked as " + value + (result.emailSent ? ". Customer email notification sent." : ". Email notification is not configured yet."), "success"); }
           catch (error) { button.disabled = false; setMessage(error.message, "error"); }
         });
         actions.append(button);
