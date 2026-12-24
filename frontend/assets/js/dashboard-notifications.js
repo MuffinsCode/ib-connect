@@ -13,21 +13,31 @@ import { auth } from "./firebase.js";
   let notifications = [];
   let loading = false;
   let lastLoadedAt = 0;
+  let readNotificationIds = new Set();
 
-  const storageKey = uid => "ibconnect_notifications_read_" + uid;
-  const readIds = () => {
-    if (!activeUser) return new Set();
+  const readIds = () => new Set(readNotificationIds);
+  async function saveReadIds(ids) {
+    if (!activeUser) throw new Error("Please sign in again.");
+    const previous = readNotificationIds;
+    readNotificationIds = new Set(ids);
+    render();
+    renderRecentActivity();
     try {
-      const value = JSON.parse(localStorage.getItem(storageKey(activeUser.uid)) || "[]");
-      return new Set(Array.isArray(value) ? value : []);
-    } catch {
-      return new Set();
+      const token = await activeUser.getIdToken();
+      const response = await fetch("/api/professional-notification-reads", {
+        method: "POST",
+        headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
+        body: JSON.stringify({ notificationIds: [...readNotificationIds] })
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || "Could not save notification read status.");
+    } catch (error) {
+      readNotificationIds = previous;
+      render();
+      renderRecentActivity();
+      throw error;
     }
-  };
-  const saveReadIds = ids => {
-    if (!activeUser) return;
-    try { localStorage.setItem(storageKey(activeUser.uid), JSON.stringify([...ids])); } catch {}
-  };
+  }
   const formatDate = value => {
     if (!value) return "Date unavailable";
     const date = new Date(value);
@@ -89,9 +99,7 @@ import { auth } from "./firebase.js";
         button.addEventListener("click", () => {
           const next = readIds();
           next.add(item.id);
-          saveReadIds(next);
-          render();
-          renderRecentActivity();
+          saveReadIds(next).catch(error => setMessage(error.message, "error"));
         });
         row.append(button);
       }
@@ -153,6 +161,14 @@ import { auth } from "./firebase.js";
       const data = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(data.error || "Could not load notifications.");
 
+      const readResponse = await fetch("/api/professional-notification-reads", {
+        headers: { Authorization: "Bearer " + token },
+        cache: "no-store"
+      });
+      const readData = await readResponse.json().catch(() => ({}));
+      if (!readResponse.ok) throw new Error(readData.error || "Could not load notification read status.");
+      readNotificationIds = new Set(readData.readIds || []);
+
       notifications = (data.requests || []).map(request => {
         const status = ["pending", "accepted", "declined"].includes(request.status) ? request.status : "pending";
         const title = status === "pending"
@@ -190,14 +206,15 @@ import { auth } from "./firebase.js";
   }
 
   markAllButton?.addEventListener("click", () => {
-    saveReadIds(new Set([...readIds(), ...notifications.map(item => item.id)]));
-    render();
-    renderRecentActivity();
+    saveReadIds(new Set([...readIds(), ...notifications.map(item => item.id)]))
+      .then(() => setMessage("All notifications marked as read."))
+      .catch(error => setMessage(error.message, "error"));
   });
 
   onAuthStateChanged(auth, user => {
     activeUser = user;
     notifications = [];
+    readNotificationIds = new Set();
     lastLoadedAt = 0;
     if (user) loadNotifications(true);
     else {
