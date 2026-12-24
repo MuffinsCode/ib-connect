@@ -2167,3 +2167,38 @@ body.gallery-viewer-open { overflow: hidden; }
 html[data-theme="dark"] .profile-whatsapp-link { background:#123323; border-color:#23864b; color:#bbf7d0 !important; }
 html[data-theme="dark"] .profile-whatsapp-link i { color:#4ade80 !important; }
 html[data-theme="dark"] .profile-whatsapp-link:hover { background:#17452f; }
+
+
+/* Booking modal: close control contrast and mobile-safe form sizing. */
+#booking-modal .modal-close {
+  color: #172033;
+  background: #e2e8f0;
+  border: 1px solid #cbd5e1;
+}
+#booking-modal .modal-close i {
+  color: inherit;
+}
+#booking-modal .booking-form,
+#booking-modal .booking-form input,
+#booking-modal .booking-form textarea,
+#booking-modal .booking-form select {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+}
+#booking-modal .booking-form input[type="date"] {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  -webkit-appearance: none;
+  appearance: none;
+}
+html[data-theme="dark"] #booking-modal .modal-close {
+  color: #f8fafc !important;
+  background: #26364d !important;
+  border-color: #405574 !important;
+}
+html[data-theme="dark"] #booking-modal .modal-close i {
+  color: #f8fafc !important;
+}
