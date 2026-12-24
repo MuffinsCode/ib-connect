@@ -1,14 +1,9 @@
 import { randomUUID } from "node:crypto";
 import { FieldValue } from "firebase-admin/firestore";
 import { adminDb } from "./_lib/firebase-admin.js";
+import { getPublicAppUrl, sendIBConnectEmail } from "./_lib/email.js";
 const send=(res,status,body)=>res.status(status).json(body);
 const clean=value=>typeof value==="string"?value.trim():"";
-async function notifyCustomer(email,subject,message,baseUrl){
-  if(!process.env.RESEND_API_KEY||!process.env.RESEND_FROM_EMAIL)return false;
-  const response=await fetch("https://api.resend.com/emails",{method:"POST",headers:{"Authorization":"Bearer "+process.env.RESEND_API_KEY,"Content-Type":"application/json"},body:JSON.stringify({from:process.env.RESEND_FROM_EMAIL,to:[email],subject,text:message})});
-  if(!response.ok)console.error("Customer email delivery failed:",await response.text());
-  return response.ok;
-}
 export default async function handler(req,res){
   if(req.method!=="POST"){res.setHeader("Allow","POST");return send(res,405,{error:"Method not allowed."});}
   const {professionalId,customerName,customerPhone,customerEmail,serviceDate,serviceDescription}=req.body||{};
@@ -23,8 +18,15 @@ export default async function handler(req,res){
     if(professional.verificationStatus!=="approved"||professional.accountStatus!=="active")return send(res,403,{error:"This professional is not currently accepting requests."});
     const id=randomUUID().replace(/-/g,""),reference="IC-"+id.slice(0,8).toUpperCase();
     await adminDb.collection("serviceRequests").doc(id).create({reference,professionalId,professionalBusinessName:clean(professional.businessName)||"Professional",professionalCategory:clean(professional.category),professionalLocation:clean(professional.location),customerName:name,customerPhone:phone,customerEmail:email,serviceDate,serviceDescription:description,status:"pending",createdAt:FieldValue.serverTimestamp(),updatedAt:FieldValue.serverTimestamp()});
-    const baseUrl=process.env.PUBLIC_APP_URL || ("https://" + String(req.headers["x-forwarded-host"] || req.headers.host || "").split(",")[0]);
-    const emailSent=await notifyCustomer(email,"IB Connect request received · "+reference,`Hello ${name},\n\nYour service request for ${professional.businessName||"this professional"} has been received. Its current status is PENDING.\n\nReference: ${reference}\nTrack your request: ${baseUrl}/pages/track-request.html\n\nIB Connect`,baseUrl).catch(error=>{console.error("Request confirmation email failed:",error);return false;});
-    return send(res,201,{success:true,reference,emailSent,message:"Your service request has been sent successfully."});
+    const baseUrl=getPublicAppUrl(req),userSnap=await adminDb.collection("users").doc(professionalId).get();
+    const professionalEmail=clean(userSnap.data()?.email||professional.email).toLowerCase();
+    const professionalName=clean(userSnap.data()?.fullName||professional.businessName||"there");
+    const customerText="Hello "+name+",\n\nYour service request for "+(professional.businessName||"this professional")+" has been received. Its current status is PENDING.\n\nReference: "+reference+"\nTrack your request: "+baseUrl+"/pages/track-request.html\n\nIB Connect";
+    const professionalText="Hello "+professionalName+",\n\nYou have received a new service request on IB Connect.\n\nReference: "+reference+"\nCustomer: "+name+"\nCustomer phone: "+phone+"\nCustomer email: "+email+"\nRequested date: "+serviceDate+"\n\nService details:\n"+description+"\n\nReview and respond to this request:\n"+baseUrl+"/pages/professional-requests.html\n\nIB Connect";
+    const [emailSent,professionalEmailSent]=await Promise.all([
+      sendIBConnectEmail({to:email,subject:"IB Connect request received · "+reference,text:customerText}).catch(error=>{console.error("Customer confirmation email failed:",error);return false;}),
+      sendIBConnectEmail({to:professionalEmail,subject:"New service request · "+reference,text:professionalText}).catch(error=>{console.error("Professional new-request email failed:",error);return false;})
+    ]);
+    return send(res,201,{success:true,reference,emailSent,professionalEmailSent,message:"Your service request has been sent successfully."});
   }catch(error){console.error("Service request submission failed:",error);return send(res,500,{error:"We couldn't send your request right now. Please try again."});}
 }
