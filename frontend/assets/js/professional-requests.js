@@ -49,7 +49,7 @@ function render(requests) {
     const status = document.createElement("span"); status.className = "dashboard-request-status " + item.status; status.textContent = item.status.charAt(0).toUpperCase() + item.status.slice(1);
     top.append(heading, status);
     const meta = document.createElement("div"); meta.className = "dashboard-request-meta";
-    [["fa-user", item.customerName], ["fa-phone", item.customerPhone], ["fa-calendar", dateLabel(item.serviceDate)]].forEach(([icon, value]) => {
+    [["fa-user", item.customerName], ["fa-phone", item.customerPhone], ["fa-envelope", item.customerEmail || "Email not provided"], ["fa-calendar", dateLabel(item.serviceDate)]].forEach(([icon, value]) => {
       const span = document.createElement("span"); const i = document.createElement("i"); i.className = "fa-solid " + icon;
       span.append(i, document.createTextNode(" " + safe(value))); meta.append(span);
     });
@@ -64,7 +64,7 @@ function render(requests) {
         button.textContent = label;
         button.addEventListener("click", async () => {
           button.disabled = true; setMessage("Updating request…");
-          try { await api("/api/update-service-request", { method: "PATCH", body: JSON.stringify({ requestId: item.id, status: value }) }); await loadRequests(); setMessage("Request marked as " + value + ".", "success"); }
+          try { const result = await api("/api/update-service-request", { method: "PATCH", body: JSON.stringify({ requestId: item.id, status: value }) }); await loadRequests(); setMessage("Request marked as " + value + (result.emailSent ? ". Customer email notification sent." : ". Email notification is not configured yet."), "success"); }
           catch (error) { button.disabled = false; setMessage(error.message, "error"); }
         });
         actions.append(button);

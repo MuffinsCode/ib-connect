@@ -71,13 +71,19 @@ document.addEventListener("DOMContentLoaded", async () => {
     return;
   }
 
+  // Keep an anonymous visitor ID so refreshes do not inflate profile views.
+  const getVisitorId = () => {
+    try { let id = localStorage.getItem("ib-connect-visitor-id"); if (!id) { id = crypto.randomUUID().replace(/-/g, ""); localStorage.setItem("ib-connect-visitor-id", id); } return id; }
+    catch { return crypto.randomUUID().replace(/-/g, ""); }
+  };
+
   // Record activity through the Vercel API; no customer sign-in is required.
   const sendActivity = (eventType, eventId = crypto.randomUUID().replace(/-/g, "")) => {
     return fetch("/api/record-professional-activity", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       keepalive: true,
-      body: JSON.stringify({ professionalId: artisan.id, eventId, eventType })
+      body: JSON.stringify({ professionalId: artisan.id, eventId, eventType, ...(eventType === "profile_view" ? { visitorId: getVisitorId() } : {}) })
     }).then(response => {
       if (!response.ok) throw new Error("Activity API returned " + response.status);
       return response.json();
@@ -87,7 +93,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     });
   };
 
-  // Count each successful public profile page load as a separate view.
+  // Count one unique visitor per professional profile within a rolling 24-hour window.
   sendActivity("profile_view").catch(() => {});
 
   const recordEngagement = (eventType) => sendActivity(eventType);
@@ -255,6 +261,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             professionalId: artisan.id,
             customerName: values.get("customerName"),
             customerPhone: values.get("customerPhone"),
+            customerEmail: values.get("customerEmail"),
             serviceDate: values.get("serviceDate"),
             serviceDescription: values.get("serviceDescription")
           })
@@ -262,7 +269,13 @@ document.addEventListener("DOMContentLoaded", async () => {
         const result = await response.json().catch(() => ({}));
         if (!response.ok) throw new Error(result.error || "Your request could not be sent. Please try again.");
         bookingForm.reset();
-        feedback.textContent = "Request sent successfully! Reference: " + result.reference + ". The professional can now review your request.";
+        feedback.textContent = "Request sent! Reference: " + result.reference + ". " + (result.emailSent ? "A confirmation email has been sent." : "Keep this reference to track your request.");
+        const trackLink = document.createElement("a");
+        trackLink.href = "track-request.html";
+        trackLink.textContent = " Track request status";
+        trackLink.style.display = "inline-block";
+        trackLink.style.marginLeft = "6px";
+        feedback.append(trackLink);
         feedback.className = "is-success";
       } catch (error) {
         console.error("Service request submission failed:", error);

@@ -14,7 +14,7 @@ export default async function handler(req, res) {
     const requests = snapshot.docs.map(doc => {
       const value = doc.data();
       return { id: doc.id, reference: value.reference || "", customerName: value.customerName || "",
-        customerPhone: value.customerPhone || "", serviceDate: value.serviceDate || "",
+        customerPhone: value.customerPhone || "", customerEmail: value.customerEmail || "", serviceDate: value.serviceDate || "",
         serviceDescription: value.serviceDescription || "", status: value.status || "pending",
         createdAt: value.createdAt?.toDate?.()?.toISOString() || null };
     }).sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || ""));
