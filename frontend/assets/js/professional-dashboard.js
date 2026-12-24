@@ -111,12 +111,16 @@ import { auth, db } from "./firebase.js";
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(data.error || "Could not load service requests");
-      const pending = (data.requests || []).filter(request => request.status === "pending").length;
+      const requests = data.requests || [];
+      const total = requests.length;
+      const pending = requests.filter(request => request.status === "pending").length;
       if (navCount) {
-        navCount.textContent = String(pending);
-        navCount.hidden = pending === 0;
+        navCount.textContent = String(total);
+        navCount.hidden = total === 0;
       }
-      if (overviewCount) overviewCount.textContent = pending + " pending";
+      if (overviewCount) {
+        overviewCount.textContent = total + " request" + (total === 1 ? "" : "s");
+      }
     } catch (error) {
       console.error("Could not load service request count:", error);
       if (navCount) navCount.hidden = true;
@@ -124,10 +128,18 @@ import { auth, db } from "./firebase.js";
     }
   }
 
+  let activeDashboardUser = null;
   onAuthStateChanged(auth, user => {
+    activeDashboardUser = user;
     loadProfessionalDashboard(user);
     loadServiceRequestCount(user);
   });
+
+  window.addEventListener("focus", () => loadServiceRequestCount(activeDashboardUser));
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") loadServiceRequestCount(activeDashboardUser);
+  });
+  window.setInterval(() => loadServiceRequestCount(activeDashboardUser), 60000);
 
   const form = document.getElementById("professional-profile-form");
   const message = document.getElementById("dashboard-profile-message");

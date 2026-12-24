@@ -32,7 +32,7 @@ function render(requests) {
   list.replaceChildren();
   const pending = requests.filter(item => item.status === "pending").length;
   if (summary) summary.textContent = requests.length + " request" + (requests.length === 1 ? "" : "s") + " · " + pending + " pending";
-  if (countBadge) { countBadge.textContent = pending; countBadge.hidden = pending === 0; }
+  if (countBadge) { countBadge.textContent = requests.length; countBadge.hidden = requests.length === 0; }
   if (!requests.length) {
     const empty = document.createElement("div");
     empty.className = "dashboard-empty-activity";
@@ -80,3 +80,8 @@ async function loadRequests() {
   catch (error) { setMessage(error.message, "error"); if (list) list.replaceChildren(); }
 }
 onAuthStateChanged(auth, user => { activeUser = user; if (user) loadRequests(); });
+window.addEventListener("focus", () => { if (activeUser) loadRequests(); });
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible" && activeUser) loadRequests();
+});
+window.setInterval(() => { if (activeUser) loadRequests(); }, 60000);
