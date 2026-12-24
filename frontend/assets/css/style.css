@@ -2106,6 +2106,18 @@ button {
 
 }
 
+.booking-form textarea{
+
+    display:block;
+
+    line-height:1.45;
+
+    margin:0;
+
+    white-space:pre-wrap;
+
+}
+
 .booking-form input:focus,
 .booking-form textarea:focus{
 
