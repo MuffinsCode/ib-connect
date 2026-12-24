@@ -25,24 +25,19 @@ document.addEventListener("DOMContentLoaded", async () => {
   const modal = byId("booking-modal");
   const bookingForm = byId("booking-form");
   const serviceDescriptionInput = byId("service-description");
-  serviceDescriptionInput?.addEventListener("input", () => {
-    const input = serviceDescriptionInput;
-    const start = input.selectionStart;
-    const end = input.selectionEnd;
-    const leadingWhitespace = input.value.match(/^\s+/)?.[0].length || 0;
-
-    if (leadingWhitespace) {
-      input.value = input.value.slice(leadingWhitespace);
-    }
-
-    if (input.value) {
-      input.value = input.value.charAt(0).toLocaleUpperCase() + input.value.slice(1);
-    }
-
-    const nextStart = Math.max(0, start - leadingWhitespace);
-    const nextEnd = Math.max(0, end - leadingWhitespace);
-    input.setSelectionRange(nextStart, nextEnd);
-  });
+  if (serviceDescriptionInput) {
+    const cleanServiceDescription = () => {
+      const input = serviceDescriptionInput;
+      const start = input.selectionStart;
+      const end = input.selectionEnd;
+      const leadingWhitespace = input.value.match(/^\s+/)?.[0].length || 0;
+      if (leadingWhitespace) input.value = input.value.slice(leadingWhitespace);
+      if (input.value) input.value = input.value.charAt(0).toLocaleUpperCase() + input.value.slice(1);
+      input.setSelectionRange(Math.max(0, start - leadingWhitespace), Math.max(0, end - leadingWhitespace));
+    };
+    serviceDescriptionInput.addEventListener("focus", cleanServiceDescription);
+    serviceDescriptionInput.addEventListener("input", cleanServiceDescription);
+  }
 
   const showUnavailable = (message) => {
     if (businessName) businessName.textContent = "Professional Not Available";

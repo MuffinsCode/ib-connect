@@ -2117,7 +2117,22 @@ button {
     padding:14px 16px;
 
     text-indent:0;
+    text-align:left !important;
+    direction:ltr;
+    unicode-bidi:plaintext;
+    color:#334155;
+    font-weight:500;
+}
 
+.booking-form textarea::placeholder{
+    color:#94a3b8;
+    opacity:1;
+    font-weight:400;
+    text-align:left;
+}
+
+html[data-theme="dark"] .booking-form textarea::placeholder{
+    color:#94a3b8;
 }
 
 .booking-form input:focus,
