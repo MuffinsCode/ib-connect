@@ -96,7 +96,38 @@ import { auth, db } from "./firebase.js";
     }
   }
 
-  onAuthStateChanged(auth, loadProfessionalDashboard);
+  async function loadServiceRequestCount(user) {
+    const navCount = document.getElementById("dashboard-service-request-count");
+    const overviewCount = document.getElementById("overview-service-request-count");
+    if (!user) {
+      if (navCount) navCount.hidden = true;
+      if (overviewCount) overviewCount.textContent = "Sign in to view requests";
+      return;
+    }
+    try {
+      const token = await user.getIdToken();
+      const response = await fetch("/api/professional-service-requests", {
+        headers: { Authorization: "Bearer " + token }
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || "Could not load service requests");
+      const pending = (data.requests || []).filter(request => request.status === "pending").length;
+      if (navCount) {
+        navCount.textContent = String(pending);
+        navCount.hidden = pending === 0;
+      }
+      if (overviewCount) overviewCount.textContent = pending + " pending";
+    } catch (error) {
+      console.error("Could not load service request count:", error);
+      if (navCount) navCount.hidden = true;
+      if (overviewCount) overviewCount.textContent = "Count unavailable";
+    }
+  }
+
+  onAuthStateChanged(auth, user => {
+    loadProfessionalDashboard(user);
+    loadServiceRequestCount(user);
+  });
 
   const form = document.getElementById("professional-profile-form");
   const message = document.getElementById("dashboard-profile-message");
