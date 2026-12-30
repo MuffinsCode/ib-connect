@@ -40,7 +40,21 @@ function firebaseChunks(id) {
 export default defineConfig({
   root: resolve(root, 'frontend'),
   envDir: root,
-  plugins: [tailwindcss()],
+  plugins: [
+    tailwindcss(),
+    {
+      name: 'ib-connect-favicon',
+      transformIndexHtml() {
+        return [
+          { tag: 'link', attrs: { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }, injectTo: 'head' },
+          { tag: 'link', attrs: { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/icon-32.png' }, injectTo: 'head' },
+          { tag: 'link', attrs: { rel: 'apple-touch-icon', sizes: '180x180', href: '/icon-180.png' }, injectTo: 'head' },
+          { tag: 'link', attrs: { rel: 'manifest', href: '/site.webmanifest' }, injectTo: 'head' },
+          { tag: 'meta', attrs: { name: 'theme-color', content: '#07132b' }, injectTo: 'head' }
+        ];
+      }
+    }
+  ],
   build: {
     // Firestore is isolated to Firebase-powered pages; its current gzip size is ~159 KB.
     chunkSizeWarningLimit: 650,

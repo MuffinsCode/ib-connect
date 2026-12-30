@@ -16,8 +16,8 @@ messaging.onBackgroundMessage(payload => {
   const title = payload.notification?.title || "IB Connect";
   const options = {
     body: payload.notification?.body || "You have a new service request.",
-    icon: "/favicon.ico",
-    badge: "/favicon.ico",
+    icon: "/icon-192.png",
+    badge: "/icon-32.png",
     data: { url: payload.data?.url || "/pages/professional-requests.html" }
   };
   self.registration.showNotification(title, options);
