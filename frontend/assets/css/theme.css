@@ -2249,3 +2249,15 @@ html[data-theme="dark"] .dashboard-request-card .dashboard-request-actions > .da
   opacity: .65 !important;
   cursor: wait;
 }
+
+
+/* Professional request status: make Declined badge readable in dark mode. */
+html[data-theme="dark"] .professional-dashboard-page .dashboard-request-status.declined {
+  background: #4b1f2b !important;
+  border: 1px solid #a9435b !important;
+  color: #fecdd3 !important;
+  -webkit-text-fill-color: #fecdd3 !important;
+  font-weight: 800 !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
