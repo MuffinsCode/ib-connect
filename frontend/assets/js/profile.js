@@ -277,12 +277,14 @@ document.addEventListener("DOMContentLoaded", async () => {
             customerPhone: values.get("customerPhone"),
             customerEmail: values.get("customerEmail"),
             serviceDate: values.get("serviceDate"),
-            serviceDescription: values.get("serviceDescription")
+            serviceDescription: values.get("serviceDescription"),
+            turnstileToken: window.turnstile?.getResponse() || ""
           })
         });
         const result = await response.json().catch(() => ({}));
         if (!response.ok) throw new Error(result.error || "Your request could not be sent. Please try again.");
         bookingForm.reset();
+        window.turnstile?.reset();
         feedback.textContent = "Request sent! Reference: " + result.reference + ". " + (result.emailSent ? "A confirmation email has been sent." : "Keep this reference to track your request.");
         const trackLink = document.createElement("a");
         trackLink.href = "track-request.html";
@@ -294,6 +296,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         console.error("Service request submission failed:", error);
         feedback.textContent = error.message || "We couldn't send your request. Please try again.";
         feedback.className = "is-error";
+        window.turnstile?.reset();
       } finally {
         if (button) { button.disabled = false; button.textContent = originalLabel; }
       }

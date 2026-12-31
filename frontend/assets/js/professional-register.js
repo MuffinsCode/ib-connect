@@ -168,6 +168,12 @@ import { auth, db } from "./firebase.js";
       return;
     }
 
+    const turnstileToken = window.turnstile?.getResponse() || "";
+    if (!turnstileToken) {
+      showMessage("Please complete the security check before submitting your application.", "error");
+      return;
+    }
+
     submitButton.disabled = true;
     submitButton.setAttribute("aria-busy", "true");
     submitButton.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Creating your account...';
@@ -176,6 +182,17 @@ import { auth, db } from "./firebase.js";
     let applicationSaved = false;
 
     try {
+      const securityResponse = await fetch("/api/verify-turnstile", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ token: turnstileToken })
+      });
+      const securityResult = await securityResponse.json().catch(() => ({}));
+      if (!securityResponse.ok) {
+        window.turnstile?.reset();
+        throw new Error(securityResult.error || "Please complete the security check and try again.");
+      }
+
       const credential = await createUserWithEmailAndPassword(
         auth,
         form.elements.email.value.trim(),
@@ -237,6 +254,7 @@ import { auth, db } from "./firebase.js";
       }
 
       form.reset();
+      window.turnstile?.reset();
       document.getElementById("profile-image-preview").textContent = "Image preview";
       document.getElementById("cover-image-preview").textContent = "Cover preview";
       document.getElementById("gallery-image-preview").textContent = "Your selected work images will appear here.";
@@ -255,6 +273,7 @@ import { auth, db } from "./firebase.js";
         "success"
       );
     } catch (error) {
+      window.turnstile?.reset();
       console.error("Professional registration failed:", error);
 
       if (createdUser && !applicationSaved) {
@@ -265,7 +284,7 @@ import { auth, db } from "./firebase.js";
         }
       }
 
-      showMessage(friendlyAuthError(error), "error");
+      showMessage(error.message && !error.code ? error.message : friendlyAuthError(error), "error");
     } finally {
       submitButton.disabled = false;
       submitButton.removeAttribute("aria-busy");

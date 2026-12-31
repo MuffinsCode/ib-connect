@@ -3,6 +3,7 @@ import { FieldValue } from "firebase-admin/firestore";
 import { adminDb } from "./_lib/firebase-admin.js";
 import { getPublicAppUrl, sendIBConnectEmail } from "./_lib/email.js";
 import { sendProfessionalPush } from "./_lib/push.js";
+import { verifyTurnstile } from "./_lib/turnstile.js";
 
 const send = (res, status, body) => res.status(status).json(body);
 const clean = value => typeof value === "string" ? value.trim() : "";
@@ -13,7 +14,10 @@ export default async function handler(req, res) {
     return send(res, 405, { error: "Method not allowed." });
   }
 
-  const { professionalId, customerName, customerPhone, customerEmail, serviceDate, serviceDescription } = req.body || {};
+  const { professionalId, customerName, customerPhone, customerEmail, serviceDate, serviceDescription, turnstileToken } = req.body || {};
+  if (!(await verifyTurnstile(turnstileToken, req.headers["x-forwarded-for"]?.split(",")[0]?.trim()))) {
+    return send(res, 400, { error: "Please complete the security check and try again." });
+  }
   const name = clean(customerName);
   const phone = clean(customerPhone).replace(/[\s()-]/g, "");
   const email = clean(customerEmail).toLowerCase();

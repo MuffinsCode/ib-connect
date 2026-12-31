@@ -35,6 +35,7 @@
 <link rel="stylesheet" href="../assets/css/shared-nav.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 <script type="module" src="../assets/js/shared-nav.js"></script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   <link rel="stylesheet" href="/assets/css/theme.css">
 </head>
 
@@ -432,7 +433,7 @@
                             <a href="../pages/support.html">Support</a>
                         </li>
 
-                            <li><a href="../pages/track-request.html">Track a Service Request</a></li>
+            <li><a href="../pages/track-request.html">Track a Service Request</a></li>
 
                     </ul>
 
@@ -545,10 +546,9 @@
                 <input id="service-date" name="serviceDate" type="date" required>
 
 
-                <textarea id="service-description" name="serviceDescription" rows="4"
-                    placeholder="Tell the artisan what you need..." required>
-                </textarea>
+                <textarea id="service-description" name="serviceDescription" rows="4" autocapitalize="sentences" placeholder="Tell the artisan what you need..." required></textarea>
 
+                <div class="cf-turnstile" data-sitekey="0x4AAAAAAHLXVNbMSzvD02z4" data-theme="auto"></div>
 
                 <button type="submit" class="btn-primary">
 

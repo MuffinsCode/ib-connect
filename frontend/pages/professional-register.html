@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="../assets/css/site.css">
   <link rel="stylesheet" href="../assets/css/tailwind.css">
   <script type="module" src="../assets/js/site-ui.js"></script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   <script type="module" src="../assets/js/professional-register.js"></script>
   <script type="module" src="../assets/js/password-toggle.js"></script>
   <link rel="stylesheet" href="../assets/css/shared-nav.css">
@@ -46,8 +47,6 @@
           <p>Share your business details, services and images so customers in Ibadan can understand what you offer.</p>
           <ul class="register-benefits">
             <li><i class="fa-solid fa-circle-check"></i> Create and manage your own business profile</li>
-
-          <li><a href="../pages/track-request.html">Track a Service Request</a></li>
             <li><i class="fa-solid fa-circle-check"></i> Showcase your work with business photos</li>
             <li><i class="fa-solid fa-circle-check"></i> Get listed after the review process</li>
           </ul>
@@ -154,6 +153,7 @@
               </div>
             </fieldset>
 
+            <div class="cf-turnstile" data-sitekey="0x4AAAAAAHLXVNbMSzvD02z4" data-theme="auto"></div>
             <label class="register-consent"><input name="termsAccepted" type="checkbox" required> <span>I confirm that the information provided is accurate and agree that my business profile may be reviewed by IB Connect before publication. <b>*</b></span></label>
             <div class="register-submit-area">
               <button class="btn btn-primary register-submit" type="submit">Submit for review <i class="fa-solid fa-arrow-right"></i></button>
@@ -275,6 +275,8 @@
                         <li>
                             <a href="../pages/support.html">Support</a>
                         </li>
+
+            <li><a href="../pages/track-request.html">Track a Service Request</a></li>
 
                     </ul>
 
