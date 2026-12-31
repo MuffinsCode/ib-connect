@@ -2225,3 +2225,27 @@ html[data-theme="dark"] #booking-form-message .track-request-success-link:focus-
   outline: 3px solid #93c5fd;
   outline-offset: 3px;
 }
+
+
+/* Professional dashboard: make the Decline request action clear in dark mode. */
+html[data-theme="dark"] .dashboard-request-card .dashboard-request-actions > .dashboard-request-secondary {
+  background: #4a1f2b !important;
+  border: 1px solid #b94b61 !important;
+  color: #ffe4e8 !important;
+  opacity: 1 !important;
+  font-weight: 700 !important;
+  text-shadow: none !important;
+}
+html[data-theme="dark"] .dashboard-request-card .dashboard-request-actions > .dashboard-request-secondary:hover {
+  background: #642536 !important;
+  border-color: #e8798d !important;
+  color: #ffffff !important;
+}
+html[data-theme="dark"] .dashboard-request-card .dashboard-request-actions > .dashboard-request-secondary:focus-visible {
+  outline: 3px solid #fda4af !important;
+  outline-offset: 3px;
+}
+html[data-theme="dark"] .dashboard-request-card .dashboard-request-actions > .dashboard-request-secondary:disabled {
+  opacity: .65 !important;
+  cursor: wait;
+}
