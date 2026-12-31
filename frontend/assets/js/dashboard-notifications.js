@@ -1,5 +1,9 @@
-import { onAuthStateChanged } from "firebase/auth";
-import { auth } from "./firebase.js";
+import {
+  onAuthStateChanged
+} from "firebase/auth";
+import {
+  auth
+} from "./firebase.js";
 
 (() => {
   const list = document.getElementById("dashboard-notification-list");
@@ -26,8 +30,13 @@ import { auth } from "./firebase.js";
       const token = await activeUser.getIdToken();
       const response = await fetch("/api/professional-notification-reads", {
         method: "POST",
-        headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
-        body: JSON.stringify({ notificationIds: [...readNotificationIds] })
+        headers: {
+          Authorization: "Bearer " + token,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          notificationIds: [...readNotificationIds]
+        })
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(data.error || "Could not save notification read status.");
@@ -41,9 +50,15 @@ import { auth } from "./firebase.js";
   const formatDate = value => {
     if (!value) return "Date unavailable";
     const date = new Date(value);
-    return Number.isNaN(date.getTime())
-      ? "Date unavailable"
-      : date.toLocaleString("en-NG", { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit" });
+    return Number.isNaN(date.getTime()) ?
+      "Date unavailable" :
+      date.toLocaleString("en-NG", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+        hour: "numeric",
+        minute: "2-digit"
+      });
   };
   const currentUnread = () => {
     const read = readIds();
@@ -77,9 +92,9 @@ import { auth } from "./firebase.js";
 
       const icon = document.createElement("span");
       icon.className = "dashboard-notification-icon " + (item.status === "pending" ? "request" : "info");
-      icon.innerHTML = item.status === "pending"
-        ? '<i class="fa-regular fa-calendar-check"></i>'
-        : '<i class="fa-solid fa-circle-info"></i>';
+      icon.innerHTML = item.status === "pending" ?
+        '<i class="fa-regular fa-calendar-check"></i>' :
+        '<i class="fa-solid fa-circle-info"></i>';
 
       const copy = document.createElement("div");
       copy.className = "dashboard-notification-copy";
@@ -155,14 +170,18 @@ import { auth } from "./firebase.js";
     try {
       const token = await activeUser.getIdToken();
       const response = await fetch("/api/professional-service-requests", {
-        headers: { Authorization: "Bearer " + token },
+        headers: {
+          Authorization: "Bearer " + token
+        },
         cache: "no-store"
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(data.error || "Could not load notifications.");
 
       const readResponse = await fetch("/api/professional-notification-reads", {
-        headers: { Authorization: "Bearer " + token },
+        headers: {
+          Authorization: "Bearer " + token
+        },
         cache: "no-store"
       });
       const readData = await readResponse.json().catch(() => ({}));
@@ -171,9 +190,9 @@ import { auth } from "./firebase.js";
 
       notifications = (data.requests || []).map(request => {
         const status = ["pending", "accepted", "declined"].includes(request.status) ? request.status : "pending";
-        const title = status === "pending"
-          ? "New service request received"
-          : status === "accepted" ? "Service request accepted" : "Service request declined";
+        const title = status === "pending" ?
+          "New service request received" :
+          status === "accepted" ? "Service request accepted" : "Service request declined";
         const customer = request.customerName || "A customer";
         const description = request.serviceDescription || "Service details not provided";
         return {
@@ -198,14 +217,16 @@ import { auth } from "./firebase.js";
         failure.textContent = "We couldn't load your notifications. Check your connection and try again.";
         list.append(failure);
       }
-      navCounts.forEach(node => { node.hidden = true; });
+      navCounts.forEach(node => {
+        node.hidden = true;
+      });
       if (unreadTotal) unreadTotal.textContent = "—";
     } finally {
       loading = false;
     }
   }
 
-  markAllButton?.addEventListener("click", () => {
+  markAllButton ?.addEventListener("click", () => {
     saveReadIds(new Set([...readIds(), ...notifications.map(item => item.id)]))
       .then(() => setMessage("All notifications marked as read."))
       .catch(error => setMessage(error.message, "error"));
@@ -218,7 +239,9 @@ import { auth } from "./firebase.js";
     lastLoadedAt = 0;
     if (user) loadNotifications(true);
     else {
-      navCounts.forEach(node => { node.hidden = true; });
+      navCounts.forEach(node => {
+        node.hidden = true;
+      });
       if (unreadTotal) unreadTotal.textContent = "0";
     }
   });
@@ -236,18 +259,20 @@ import { auth } from "./firebase.js";
   onAuthStateChanged(auth, user => {
     if (!user) return;
     let preferences = {};
-    try { preferences = JSON.parse(localStorage.getItem(preferenceKey(user.uid)) || "{}"); } catch {}
+    try {
+      preferences = JSON.parse(localStorage.getItem(preferenceKey(user.uid)) || "{}");
+    } catch {}
     preferenceIds.forEach(id => {
       const input = document.getElementById(id);
       if (input && Object.hasOwn(preferences, id)) input.checked = Boolean(preferences[id]);
     });
   });
 
-  document.getElementById("save-notification-preferences")?.addEventListener("click", () => {
+  document.getElementById("save-notification-preferences") ?.addEventListener("click", () => {
     if (!activeUser) return;
     const preferences = {};
     preferenceIds.forEach(id => {
-      preferences[id] = Boolean(document.getElementById(id)?.checked);
+      preferences[id] = Boolean(document.getElementById(id) ?.checked);
     });
     const status = document.getElementById("notification-preference-message");
     try {

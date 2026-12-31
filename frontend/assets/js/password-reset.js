@@ -1,14 +1,18 @@
-import { sendPasswordResetEmail } from "firebase/auth";
-import { auth } from "./firebase.js";
+import {
+  sendPasswordResetEmail
+} from "firebase/auth";
+import {
+  auth
+} from "./firebase.js";
 
 document.querySelectorAll("[data-password-reset]").forEach((trigger) => {
   trigger.addEventListener("click", async () => {
     const form = document.getElementById(trigger.dataset.form);
-    const email = form?.elements.email?.value.trim();
+    const email = form ?.elements.email ?.value.trim();
 
     if (!email) {
       window.alert("Enter your email address first, then select Forgot password.");
-      form?.elements.email?.focus();
+      form ?.elements.email ?.focus();
       return;
     }
 

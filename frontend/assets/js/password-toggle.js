@@ -19,9 +19,9 @@ document.querySelectorAll('input[type="password"]').forEach((input, index) => {
     input.type = show ? "text" : "password";
     button.setAttribute("aria-label", show ? "Hide password" : "Show password");
     button.setAttribute("aria-pressed", String(show));
-    button.innerHTML = show
-      ? '<i class="fa-regular fa-eye-slash" aria-hidden="true"></i>'
-      : '<i class="fa-regular fa-eye" aria-hidden="true"></i>';
+    button.innerHTML = show ?
+      '<i class="fa-regular fa-eye-slash" aria-hidden="true"></i>' :
+      '<i class="fa-regular fa-eye" aria-hidden="true"></i>';
     input.focus();
   });
   wrapper.appendChild(button);

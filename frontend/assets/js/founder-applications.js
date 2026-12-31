@@ -1,8 +1,17 @@
-import { onAuthStateChanged } from "firebase/auth";
 import {
-  collection, doc, getDocs, runTransaction, serverTimestamp
+  onAuthStateChanged
+} from "firebase/auth";
+import {
+  collection,
+  doc,
+  getDocs,
+  runTransaction,
+  serverTimestamp
 } from "firebase/firestore";
-import { auth, db } from "./firebase.js";
+import {
+  auth,
+  db
+} from "./firebase.js";
 
 const root = document.getElementById("founder-applications");
 if (root) {
@@ -16,13 +25,18 @@ if (root) {
   };
 
   const escapeHTML = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
   })[char]);
 
   const dateLabel = (value) => {
-    if (!value?.toDate) return "Date unavailable";
+    if (!value ?.toDate) return "Date unavailable";
     return value.toDate().toLocaleString("en-NG", {
-      dateStyle: "medium", timeStyle: "short"
+      dateStyle: "medium",
+      timeStyle: "short"
     });
   };
 
@@ -74,10 +88,13 @@ if (root) {
     refreshButton.disabled = true;
     try {
       const snapshot = await getDocs(collection(db, "professionalApplications"));
-      const applications = snapshot.docs.map((item) => ({ id: item.id, ...item.data() }));
+      const applications = snapshot.docs.map((item) => ({
+        id: item.id,
+        ...item.data()
+      }));
       applications.sort((a, b) => {
-        const aTime = a.submittedAt?.toMillis?.() ?? 0;
-        const bTime = b.submittedAt?.toMillis?.() ?? 0;
+        const aTime = a.submittedAt ?.toMillis ?.() ?? 0;
+        const bTime = b.submittedAt ?.toMillis ?.() ?? 0;
         return bTime - aTime;
       });
       renderApplications(applications);
@@ -93,14 +110,16 @@ if (root) {
 
   async function reviewApplication(uid, decision, button) {
     const approve = decision === "approve";
-    const confirmation = approve
-      ? "Approve this application and publish the professional profile in the directory?"
-      : "Reject this professional application? The applicant account will remain unable to access the professional workspace.";
+    const confirmation = approve ?
+      "Approve this application and publish the professional profile in the directory?" :
+      "Reject this professional application? The applicant account will remain unable to access the professional workspace.";
     if (!window.confirm(confirmation)) return;
 
     const card = button.closest("[data-application-card]");
     const buttons = card.querySelectorAll("button");
-    buttons.forEach((item) => { item.disabled = true; });
+    buttons.forEach((item) => {
+      item.disabled = true;
+    });
     button.textContent = approve ? "Approving…" : "Rejecting…";
     setFeedback(approve ? "Approving application…" : "Rejecting application…");
 
@@ -155,14 +174,16 @@ if (root) {
         }
       });
 
-      setFeedback(approve
-        ? "Application approved. The professional profile has been published."
-        : "Application rejected. The applicant account has been marked as rejected.");
+      setFeedback(approve ?
+        "Application approved. The professional profile has been published." :
+        "Application rejected. The applicant account has been marked as rejected.");
       await loadApplications();
     } catch (error) {
       console.error("Application review failed:", error);
       setFeedback(error.message || "The application could not be updated. Please try again.", true);
-      buttons.forEach((item) => { item.disabled = false; });
+      buttons.forEach((item) => {
+        item.disabled = false;
+      });
       button.textContent = approve ? "Approve & publish" : "Reject application";
     }
   }

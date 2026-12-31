@@ -1,5 +1,12 @@
-import { collection, getDocsFromServer, query, where } from "firebase/firestore";
-import { db } from "./firebase.js";
+import {
+  collection,
+  getDocsFromServer,
+  query,
+  where
+} from "firebase/firestore";
+import {
+  db
+} from "./firebase.js";
 
 "use strict";
 
@@ -29,8 +36,12 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   function escapeHTML(value) {
     return String(value ?? "").replace(/[&<>"']/g, (char) => ({
-      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-    }[char]));
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    } [char]));
   }
 
   function normalize(value) {
@@ -61,14 +72,14 @@ document.addEventListener("DOMContentLoaded", async () => {
     card.dataset.artisanId = artisan.id;
     card.dataset.category = normalize(artisan.category);
 
-    const imageMarkup = artisan.profileImage?.url
-      ? `<img class="directory-profile-image" src="${escapeHTML(artisan.profileImage.url)}" alt="${escapeHTML(artisan.businessName)} profile" loading="lazy">`
-      : '<div class="artisan-placeholder"><i class="fa-solid fa-user"></i></div>';
+    const imageMarkup = artisan.profileImage ?.url ?
+      `<img class="directory-profile-image" src="${escapeHTML(artisan.profileImage.url)}" alt="${escapeHTML(artisan.businessName)} profile" loading="lazy">` :
+      '<div class="artisan-placeholder"><i class="fa-solid fa-user"></i></div>';
 
     const contactNumber = whatsappNumber(artisan.whatsapp || artisan.phone);
-    const whatsappMarkup = contactNumber
-      ? `<a href="${whatsappLink(artisan)}" class="whatsapp-enquiry" target="_blank" rel="noopener noreferrer" aria-label="Enquire with ${escapeHTML(artisan.businessName)} on WhatsApp"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>`
-      : "";
+    const whatsappMarkup = contactNumber ?
+      `<a href="${whatsappLink(artisan)}" class="whatsapp-enquiry" target="_blank" rel="noopener noreferrer" aria-label="Enquire with ${escapeHTML(artisan.businessName)} on WhatsApp"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>` :
+      "";
 
     card.innerHTML = `
       <div class="artisan-image directory-artisan-image">
@@ -100,18 +111,18 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (emptyState) {
       emptyState.classList.toggle("hidden", list.length !== 0);
       if (!list.length) {
-        emptyState.textContent = directoryArtisans.length
-          ? "No professionals match these filters. Try a different service or location, or clear your filters."
-          : "There are currently no approved professionals available. Please check back soon.";
+        emptyState.textContent = directoryArtisans.length ?
+          "No professionals match these filters. Try a different service or location, or clear your filters." :
+          "There are currently no approved professionals available. Please check back soon.";
       }
     }
   }
 
   function filterArtisans() {
     const stopWords = new Set(["in", "near", "at", "the", "and", "for", "a", "an", "of"]);
-    const terms = normalize(searchInput?.value).split(" ").filter((term) => term && !stopWords.has(term));
-    const locationTerm = normalize(locationFilter?.value);
-    const selectedCategory = normalize(categoryFilter?.value || "all");
+    const terms = normalize(searchInput ?.value).split(" ").filter((term) => term && !stopWords.has(term));
+    const locationTerm = normalize(locationFilter ?.value);
+    const selectedCategory = normalize(categoryFilter ?.value || "all");
 
     const filtered = directoryArtisans.filter((artisan) => {
       const category = normalize(artisan.category);
@@ -143,7 +154,9 @@ document.addEventListener("DOMContentLoaded", async () => {
   function populateLocationSuggestions() {
     if (!locationSuggestions) return;
     const locations = new Set();
-    directoryArtisans.forEach(({ location }) => {
+    directoryArtisans.forEach(({
+      location
+    }) => {
       const value = String(location || "").trim();
       if (value) locations.add(value);
     });
@@ -198,21 +211,24 @@ document.addEventListener("DOMContentLoaded", async () => {
   if (locationFilter) locationFilter.value = params.get("location") || "";
   if (categoryFilter && params.has("category")) categoryFilter.value = params.get("category");
 
-  searchButton?.addEventListener("click", () => {
+  searchButton ?.addEventListener("click", () => {
     filterArtisans();
-    document.getElementById("artisan-results")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    document.getElementById("artisan-results") ?.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
   });
-  clearButton?.addEventListener("click", () => {
+  clearButton ?.addEventListener("click", () => {
     if (searchInput) searchInput.value = "";
     if (locationFilter) locationFilter.value = "";
     if (categoryFilter) categoryFilter.value = "all";
     window.history.replaceState({}, "", window.location.pathname);
     filterArtisans();
   });
-  searchInput?.addEventListener("input", filterArtisans);
-  locationFilter?.addEventListener("input", filterArtisans);
-  categoryFilter?.addEventListener("change", filterArtisans);
-  [searchInput, locationFilter].forEach((input) => input?.addEventListener("keydown", (event) => {
+  searchInput ?.addEventListener("input", filterArtisans);
+  locationFilter ?.addEventListener("input", filterArtisans);
+  categoryFilter ?.addEventListener("change", filterArtisans);
+  [searchInput, locationFilter].forEach((input) => input ?.addEventListener("keydown", (event) => {
     if (event.key === "Enter") {
       event.preventDefault();
       filterArtisans();

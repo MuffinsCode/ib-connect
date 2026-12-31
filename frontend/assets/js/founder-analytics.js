@@ -1,15 +1,23 @@
-import { onAuthStateChanged } from "firebase/auth";
-import { auth } from "./firebase.js";
+import {
+  onAuthStateChanged
+} from "firebase/auth";
+import {
+  auth
+} from "./firebase.js";
 const number = value => Math.max(0, Number(value) || 0).toLocaleString("en-NG");
 const set = (id, value) => {
   const node = document.getElementById(id);
   if (node) node.textContent = String(value);
 };
+
 function renderList(id, items, metric) {
   const host = document.getElementById(id);
   if (!host) return;
   host.replaceChildren();
-  if (!items?.length) { host.textContent = "No activity recorded yet."; return; }
+  if (!items ?.length) {
+    host.textContent = "No activity recorded yet.";
+    return;
+  }
   const list = document.createElement("ol");
   list.style.paddingLeft = "22px";
   list.style.marginTop = "10px";
@@ -19,13 +27,14 @@ function renderList(id, items, metric) {
     const name = document.createElement("strong");
     name.textContent = item.businessName;
     const details = document.createElement("span");
-    const count = metric === "contactClicks" ? (Number(item.whatsappClicks)||0)+(Number(item.phoneClicks)||0) : item[metric];
+    const count = metric === "contactClicks" ? (Number(item.whatsappClicks) || 0) + (Number(item.phoneClicks) || 0) : item[metric];
     details.textContent = ` — ${number(count)} ${metric === "profileViews" ? "views" : "contacts"}`;
     row.append(name, details);
     list.append(row);
   });
   host.append(list);
 }
+
 function renderTrend(days) {
   const host = document.getElementById("founder-analytics-trend");
   if (!host) return;
@@ -48,7 +57,12 @@ function renderTrend(days) {
 async function load(user) {
   try {
     const token = await user.getIdToken();
-    const response = await fetch("/api/founder-analytics", { headers: { Authorization: `Bearer ${token}` }, cache: "no-store" });
+    const response = await fetch("/api/founder-analytics", {
+      headers: {
+        Authorization: `Bearer ${token}`
+      },
+      cache: "no-store"
+    });
     const data = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(data.error || "Founder analytics could not be loaded.");
     set("founder-analytics-views", number(data.totals.profileViews));

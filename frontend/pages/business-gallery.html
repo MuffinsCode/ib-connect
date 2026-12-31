@@ -1,14 +1,25 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <script>try{const t=localStorage.getItem("ib-connect-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){document.documentElement.dataset.theme="light"}</script>
+  <script>
+    try {
+      const t = localStorage.getItem("ib-connect-theme");
+      document.documentElement.dataset.theme = t || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" :
+        "light")
+    } catch (e) {
+      document.documentElement.dataset.theme = "light"
+    }
+  </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Business Gallery | IB Connect</title>
   <meta name="description" content="Explore work photos and projects from trusted local professionals on IB Connect.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/style.css">
   <link rel="stylesheet" href="../assets/css/site.css">
   <link rel="stylesheet" href="../assets/css/tailwind.css">
@@ -18,6 +29,7 @@
   <script type="module" src="../assets/js/shared-nav.js"></script>
   <script type="module" src="../assets/js/business-gallery.js"></script>
 </head>
+
 <body class="business-gallery-page bg-slate-50 font-body">
   <header class="bg-white shadow-sm"></header>
 
@@ -35,11 +47,17 @@
       <div id="business-gallery-grid" class="business-gallery-grid"></div>
     </div>
   </main>
+
   <footer class="site-footer">
     <div class="max-w-7xl mx-auto px-6">
       <p>© <span id="current-year"></span> IB Connect. All rights reserved. <a href="../pages/track-request.html">Track a Service Request</a></p>
     </div>
   </footer>
-  <script>document.getElementById("current-year").textContent = new Date().getFullYear();</script>
+
+
+  <script>
+    document.getElementById("current-year").textContent = new Date().getFullYear();
+  </script>
 </body>
+
 </html>

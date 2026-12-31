@@ -1,5 +1,9 @@
-import { onAuthStateChanged } from "firebase/auth";
-import { auth } from "./firebase.js";
+import {
+  onAuthStateChanged
+} from "firebase/auth";
+import {
+  auth
+} from "./firebase.js";
 
 const fields = {
   profileViews: "analytics-profile-views",
@@ -38,7 +42,10 @@ async function loadAnalytics(user) {
   try {
     const token = await user.getIdToken();
     const response = await fetch("/api/professional-analytics", {
-      headers: { Authorization: `Bearer ${token}` }, cache: "no-store"
+      headers: {
+        Authorization: `Bearer ${token}`
+      },
+      cache: "no-store"
     });
     const data = await response.json().catch(() => ({}));
     if (!response.ok) {

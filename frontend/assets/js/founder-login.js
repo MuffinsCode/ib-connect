@@ -1,5 +1,10 @@
-import { signInWithEmailAndPassword, signOut } from "firebase/auth";
-import { auth } from "./firebase.js";
+import {
+  signInWithEmailAndPassword,
+  signOut
+} from "firebase/auth";
+import {
+  auth
+} from "./firebase.js";
 
 const form = document.getElementById("founder-login-form");
 if (form) {

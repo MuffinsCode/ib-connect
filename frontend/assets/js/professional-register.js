@@ -10,7 +10,10 @@ import {
   serverTimestamp,
   writeBatch
 } from "firebase/firestore";
-import { auth, db } from "./firebase.js";
+import {
+  auth,
+  db
+} from "./firebase.js";
 
 (() => {
   const form = document.getElementById("professional-registration-form");
@@ -103,9 +106,9 @@ import { auth, db } from "./firebase.js";
 
   function validatePasswords() {
     confirmPassword.setCustomValidity(
-      confirmPassword.value && confirmPassword.value !== password.value
-        ? "Your passwords do not match."
-        : ""
+      confirmPassword.value && confirmPassword.value !== password.value ?
+      "Your passwords do not match." :
+      ""
     );
   }
 
@@ -168,7 +171,7 @@ import { auth, db } from "./firebase.js";
       return;
     }
 
-    const turnstileToken = window.turnstile?.getResponse() || "";
+    const turnstileToken = window.turnstile ?.getResponse() || "";
     if (!turnstileToken) {
       showMessage("Please complete the security check before submitting your application.", "error");
       return;
@@ -184,12 +187,16 @@ import { auth, db } from "./firebase.js";
     try {
       const securityResponse = await fetch("/api/verify-turnstile", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ token: turnstileToken })
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          token: turnstileToken
+        })
       });
       const securityResult = await securityResponse.json().catch(() => ({}));
       if (!securityResponse.ok) {
-        window.turnstile?.reset();
+        window.turnstile ?.reset();
         throw new Error(securityResult.error || "Please complete the security check and try again.");
       }
 
@@ -254,18 +261,18 @@ import { auth, db } from "./firebase.js";
       }
 
       form.reset();
-      window.turnstile?.reset();
+      window.turnstile ?.reset();
       document.getElementById("profile-image-preview").textContent = "Image preview";
       document.getElementById("cover-image-preview").textContent = "Cover preview";
       document.getElementById("gallery-image-preview").textContent = "Your selected work images will appear here.";
 
       const imageNote = " Your selected images were only previewed; image uploads will be enabled after secure Storage setup.";
-      const verificationNote = verificationSent
-        ? " Check your inbox for the email verification link."
-        : " We couldn't send the verification email. Contact support for help verifying your address.";
-      const sessionNote = signedOut
-        ? " You can now return to the professional login page."
-        : " Your account is still signed in on this device; sign out before using another account.";
+      const verificationNote = verificationSent ?
+        " Check your inbox for the email verification link." :
+        " We couldn't send the verification email. Contact support for help verifying your address.";
+      const sessionNote = signedOut ?
+        " You can now return to the professional login page." :
+        " Your account is still signed in on this device; sign out before using another account.";
 
       showMessage(
         "Your professional account and application have been saved successfully. Your application is pending founder review and your business is not public yet." +
@@ -273,7 +280,7 @@ import { auth, db } from "./firebase.js";
         "success"
       );
     } catch (error) {
-      window.turnstile?.reset();
+      window.turnstile ?.reset();
       console.error("Professional registration failed:", error);
 
       if (createdUser && !applicationSaved) {

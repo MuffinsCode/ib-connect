@@ -1,6 +1,15 @@
-import { onAuthStateChanged, signOut } from "firebase/auth";
-import { doc, getDoc } from "firebase/firestore";
-import { auth, db } from "./firebase.js";
+import {
+  onAuthStateChanged,
+  signOut
+} from "firebase/auth";
+import {
+  doc,
+  getDoc
+} from "firebase/firestore";
+import {
+  auth,
+  db
+} from "./firebase.js";
 
 const loginUrl = "./founder-login.html";
 const founderDisplayName = "Hakeem Popoola";
@@ -19,7 +28,7 @@ function redirectToLogin() {
 }
 
 async function setFounderGreeting(user) {
-  let name = user.displayName?.trim();
+  let name = user.displayName ?.trim();
 
   if (!name) {
     try {

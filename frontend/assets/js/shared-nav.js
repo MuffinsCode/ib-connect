@@ -104,8 +104,8 @@ document.addEventListener('click', async (event) => {
     const isOpen = menu.classList.toggle('open');
     menuButton.setAttribute('aria-expanded', String(isOpen));
     menu.setAttribute('aria-hidden', String(!isOpen));
-    icon?.classList.toggle('fa-bars', !isOpen);
-    icon?.classList.toggle('fa-xmark', isOpen);
+    icon ?.classList.toggle('fa-bars', !isOpen);
+    icon ?.classList.toggle('fa-xmark', isOpen);
     return;
   }
 
@@ -113,11 +113,11 @@ document.addEventListener('click', async (event) => {
     const menu = document.getElementById('mobile-menu');
     const button = document.getElementById('menu-btn');
     const icon = document.getElementById('menu-icon');
-    menu?.classList.remove('open');
-    menu?.setAttribute('aria-hidden', 'true');
-    button?.setAttribute('aria-expanded', 'false');
-    icon?.classList.add('fa-bars');
-    icon?.classList.remove('fa-xmark');
+    menu ?.classList.remove('open');
+    menu ?.setAttribute('aria-hidden', 'true');
+    button ?.setAttribute('aria-expanded', 'false');
+    icon ?.classList.add('fa-bars');
+    icon ?.classList.remove('fa-xmark');
     return;
   }
 
@@ -128,7 +128,11 @@ document.addEventListener('click', async (event) => {
   signOutButton.disabled = true;
   signOutButton.textContent = 'Signing out…';
   try {
-    const [{ signOut }, { auth }] = await Promise.all([
+    const [{
+      signOut
+    }, {
+      auth
+    }] = await Promise.all([
       import('firebase/auth'),
       import('./firebase.js')
     ]);
@@ -158,8 +162,8 @@ document.addEventListener('click', async (event) => {
       button.setAttribute('aria-label', `Switch to ${nextTheme} mode`);
       button.setAttribute('title', `Switch to ${nextTheme} mode`);
       const icon = button.querySelector('i');
-      icon?.classList.toggle('fa-sun', theme === 'dark');
-      icon?.classList.toggle('fa-moon', theme !== 'dark');
+      icon ?.classList.toggle('fa-sun', theme === 'dark');
+      icon ?.classList.toggle('fa-moon', theme !== 'dark');
     });
   };
 
@@ -179,9 +183,11 @@ document.addEventListener('click', async (event) => {
     updateThemeButtons();
   });
 
-  window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', (event) => {
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener ?.('change', (event) => {
     let savedTheme = null;
-    try { savedTheme = localStorage.getItem(storageKey); } catch {}
+    try {
+      savedTheme = localStorage.getItem(storageKey);
+    } catch {}
     if (!savedTheme) {
       document.documentElement.dataset.theme = event.matches ? 'dark' : 'light';
       updateThemeButtons();
@@ -200,7 +206,9 @@ document.addEventListener('click', async (event) => {
     });
   };
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', syncThemeToggle, { once: true });
+    document.addEventListener('DOMContentLoaded', syncThemeToggle, {
+      once: true
+    });
   } else {
     syncThemeToggle();
   }

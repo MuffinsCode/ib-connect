@@ -1,5 +1,10 @@
-import { doc, getDocFromServer } from "firebase/firestore";
-import { db } from "./firebase.js";
+import {
+  doc,
+  getDocFromServer
+} from "firebase/firestore";
+import {
+  db
+} from "./firebase.js";
 
 document.addEventListener("DOMContentLoaded", async () => {
   const params = new URLSearchParams(window.location.search);
@@ -33,9 +38,9 @@ document.addEventListener("DOMContentLoaded", async () => {
       return;
     }
 
-    const photos = Array.isArray(business.galleryImages)
-      ? business.galleryImages.filter((item) => item?.url).slice(0, 30)
-      : [];
+    const photos = Array.isArray(business.galleryImages) ?
+      business.galleryImages.filter((item) => item ?.url).slice(0, 30) :
+      [];
 
     title.textContent = business.businessName || "Business gallery";
     category.textContent = business.category || "Professional";
@@ -132,7 +137,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       document.body.classList.remove("gallery-viewer-open");
       preview.removeAttribute("src");
       setZoom(1);
-      lastTrigger?.focus();
+      lastTrigger ?.focus();
     };
 
     const movePhoto = (direction) => {
@@ -183,7 +188,9 @@ document.addEventListener("DOMContentLoaded", async () => {
       if (viewer.hidden) return;
       event.preventDefault();
       setZoom(scale + (event.deltaY < 0 ? 0.2 : -0.2));
-    }, { passive: false });
+    }, {
+      passive: false
+    });
 
     // Pinch to zoom on touchscreens. A one-finger drag pans only when zoomed;
     // it never changes to another photo, preventing accidental gallery swipes.
@@ -200,7 +207,9 @@ document.addEventListener("DOMContentLoaded", async () => {
         panOriginX = translateX;
         panOriginY = translateY;
       }
-    }, { passive: true });
+    }, {
+      passive: true
+    });
 
     preview.addEventListener("touchmove", (event) => {
       if (event.touches.length === 2 && touchStartDistance) {
@@ -216,11 +225,15 @@ document.addEventListener("DOMContentLoaded", async () => {
         translateY = panOriginY + event.touches[0].clientY - panStartY;
         applyZoom();
       }
-    }, { passive: false });
+    }, {
+      passive: false
+    });
 
     preview.addEventListener("touchend", (event) => {
       if (event.touches.length < 2) touchStartDistance = 0;
-    }, { passive: true });
+    }, {
+      passive: true
+    });
 
     // Double-click / double-tap toggles a useful 2x view.
     preview.addEventListener("dblclick", () => setZoom(scale > 1 ? 1 : 2));

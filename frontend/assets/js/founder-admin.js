@@ -1,6 +1,17 @@
-import { onAuthStateChanged } from "firebase/auth";
-import { collection, onSnapshot, doc, updateDoc, serverTimestamp } from "firebase/firestore";
-import { auth, db } from "./firebase.js";
+import {
+  onAuthStateChanged
+} from "firebase/auth";
+import {
+  collection,
+  onSnapshot,
+  doc,
+  updateDoc,
+  serverTimestamp
+} from "firebase/firestore";
+import {
+  auth,
+  db
+} from "./firebase.js";
 
 const tableBody = document.getElementById("founder-artisan-list");
 
@@ -11,13 +22,19 @@ if (tableBody) {
   };
 
   const escapeHTML = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
   })[char]);
 
   const formatDate = (value) => {
-    if (!value?.toDate) return "—";
+    if (!value ?.toDate) return "—";
     return value.toDate().toLocaleDateString("en-NG", {
-      day: "numeric", month: "short", year: "numeric"
+      day: "numeric",
+      month: "short",
+      year: "numeric"
     });
   };
 
@@ -109,7 +126,7 @@ if (tableBody) {
 
     if (services === null) return;
     if (businessName.trim().length < 2 || !category.trim() || !location.trim() ||
-        !phone.trim() || description.trim().length < 1 || description.trim().length > 600) {
+      !phone.trim() || description.trim().length < 1 || description.trim().length > 600) {
       window.alert("Please provide a business name, category, location, phone number and a description (maximum 600 characters).");
       return;
     }
@@ -145,9 +162,9 @@ if (tableBody) {
     if (!profile) return;
 
     const action = currentlyActive ? "deactivate" : "reactivate";
-    const confirmation = currentlyActive
-      ? `Deactivate ${profile.businessName || "this professional"}? Their profile will be hidden from the public directory, but their record and data will be kept. You can reactivate them later.`
-      : `Reactivate ${profile.businessName || "this professional"}? Their approved profile will become visible in the public directory again.`;
+    const confirmation = currentlyActive ?
+      `Deactivate ${profile.businessName || "this professional"}? Their profile will be hidden from the public directory, but their record and data will be kept. You can reactivate them later.` :
+      `Reactivate ${profile.businessName || "this professional"}? Their approved profile will become visible in the public directory again.`;
 
     if (!window.confirm(confirmation)) return;
 
@@ -224,7 +241,10 @@ if (tableBody) {
       tableBody.innerHTML = '<tr><td colspan="10">Connecting to live professional records…</td></tr>';
 
       onSnapshot(collection(db, "professionals"), (snapshot) => {
-        professionals = snapshot.docs.map((entry) => ({ id: entry.id, ...entry.data() }));
+        professionals = snapshot.docs.map((entry) => ({
+          id: entry.id,
+          ...entry.data()
+        }));
         professionalsReady = true;
         renderFounderDirectory();
       }, (error) => {
