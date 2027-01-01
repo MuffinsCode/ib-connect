@@ -109,3 +109,27 @@ html[data-theme="dark"] .founder-directory-btn.founder-activate-btn {
   border-color: #166534;
   color: #a7f3d0;
 }
+
+
+/* Professional authentication pages: consistent premium layout and responsive form controls. */
+.professional-auth-page .page-hero{padding:68px 0 48px;background:radial-gradient(circle at 85% 15%,rgba(45,212,191,.18),transparent 28%),linear-gradient(120deg,#07152c 0%,#102d55 58%,#123b59 100%);color:#fff}
+.professional-auth-page .page-hero .eyebrow{color:#8ee7dc}
+.professional-auth-page .page-hero h1{color:#fff;letter-spacing:-.04em}
+.professional-auth-page .page-hero .lead{color:#c4d5e9}
+.professional-auth-page .section{padding:42px 0 72px}
+.professional-auth-page .section>.container{display:flex;justify-content:center}
+.professional-auth-page .card{width:min(100%,520px);padding:clamp(22px,4vw,36px);border:1px solid #e2e8f0;border-radius:20px;box-shadow:0 20px 55px rgba(15,39,64,.09)}
+.professional-auth-page .form{width:100%;max-width:none;gap:18px}
+.professional-auth-page .field{gap:9px;color:#334155;font-size:.9rem}
+.professional-auth-page .field input{min-height:50px;border-radius:11px;padding:13px 14px;font-size:.95rem}
+.professional-auth-page .form>.btn-primary{min-height:50px;width:100%;margin-top:3px}
+.professional-auth-page .card>.muted{margin:22px 0 0;padding-top:18px;border-top:1px solid #edf1f6;text-align:center;font-size:.88rem}
+.professional-auth-page .login-message:empty{display:none}
+.professional-auth-page .login-message:not(:empty){padding:11px 13px;border-radius:10px;background:#fef2f2}
+.professional-auth-page .password-toggle{right:7px}
+.professional-auth-page .password-field-wrap input{padding-right:48px}
+@media(max-width:600px){.professional-auth-page .page-hero{padding:48px 0 34px}.professional-auth-page .section{padding:26px 0 48px}.professional-auth-page .card{border-radius:16px}.professional-auth-page .nav{gap:12px}}
+html[data-theme="dark"] .professional-auth-page .card{background:#111c2e;border-color:#2b3b52;box-shadow:0 18px 48px rgba(0,0,0,.22)}
+html[data-theme="dark"] .professional-auth-page .field{color:#dbe5f2}
+html[data-theme="dark"] .professional-auth-page .card>.muted{border-color:#2b3b52}
+html[data-theme="dark"] .professional-auth-page .login-message:not(:empty){background:#3a1d27;color:#fecdd3}
