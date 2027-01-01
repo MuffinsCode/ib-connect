@@ -148,6 +148,14 @@ html[data-theme="dark"] .privacy-page .section > .container > .card {
   .track-page .page-hero { padding:54px 0 42px; }
 }
 
+/* Keep the floating homepage cards readable against their white surfaces in light mode. */
+.home-page .hero-visual .hero-card{color:#1e293b}
+.home-page .hero-visual .hero-main-card h3,
+.home-page .hero-visual .hero-small-card,
+.home-page .hero-visual .hero-bottom-card{color:#1e293b}
+.home-page .hero-visual .hero-main-card p{color:#64748b}
+.home-page .hero-visual .hero-rating{color:#1e293b}
+
 /* Directory cards are rendered dynamically; style their direct card elements consistently. */
 .directory-page .directory-artisan-grid > * {
   border:1px solid #e4eaf2;
