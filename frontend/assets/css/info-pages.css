@@ -72,6 +72,6 @@ html[data-theme="dark"] .info-help-strip span{color:#aab9cc}
 @media(max-width:600px){.info-hero{padding:62px 0 55px}.info-content{padding:43px 0 55px}.info-card-grid,.info-grid,.info-contact-options{grid-template-columns:1fr}.info-card{padding:21px}.info-cta{align-items:flex-start;flex-direction:column;padding:23px}.info-cta .btn{width:100%}.info-help-strip{align-items:flex-start;flex-wrap:wrap}.info-help-strip a{margin-left:39px}}
 
 
-/* Align the three upgraded information pages with the site's standard gutters. */
-.info-page .container{width:min(1280px,calc(100% - 48px));margin-inline:auto}
-@media(max-width:640px){.info-page .container{width:calc(100% - 32px)}}
+/* Match the exact content width and side gutters used across the rest of IB Connect. */
+.info-page .container{width:min(1160px,calc(100% - 40px));max-width:1160px;margin-inline:auto}
+@media(max-width:760px){.info-page .container{width:calc(100% - 28px)}}
