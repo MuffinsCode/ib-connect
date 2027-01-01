@@ -1,0 +1,177 @@
+/* Shared premium visual refresh for public-facing pages.
+   Layout widths and existing horizontal gutters are intentionally preserved. */
+.home-page .hero,
+.public-page-hero,
+#directory-hero,
+.page-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 82% 18%, rgba(45,212,191,.18), transparent 27%),
+    linear-gradient(120deg,#07152c 0%,#102d55 58%,#123b59 100%);
+  color: #fff;
+}
+.home-page .hero::after,
+#directory-hero::after,
+.page-hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 430px;
+  height: 430px;
+  right: -150px;
+  bottom: -280px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 50%;
+  box-shadow: 0 0 0 48px rgba(255,255,255,.035),0 0 0 96px rgba(255,255,255,.025);
+  pointer-events: none;
+}
+.home-page .hero-title,
+.home-page .hero h1,
+#directory-hero .directory-title,
+.page-hero h1 {
+  color: #fff;
+  letter-spacing: -.045em;
+}
+.home-page .hero-description,
+.page-hero .lead,
+#directory-hero .directory-description {
+  color: #c4d5e9;
+}
+.home-page .hero-badge {
+  background: rgba(255,255,255,.1);
+  color: #8ee7dc;
+  border: 1px solid rgba(142,231,220,.24);
+}
+.home-page .hero .btn-primary,
+#directory-hero .btn-primary,
+.page-hero .btn-primary {
+  background: #2b75ee;
+  box-shadow: 0 10px 24px rgba(4,13,32,.25);
+}
+.home-page .hero .btn-outline,
+#directory-hero .btn-outline,
+.page-hero .btn-outline {
+  border-color: rgba(255,255,255,.42);
+  background: rgba(255,255,255,.08);
+  color: #fff;
+}
+.home-page .section-title,
+.home-page .section-heading h2 {
+  letter-spacing: -.035em;
+}
+.home-page .category-card,
+.home-page .artisan-card,
+.home-page .process-card {
+  border: 1px solid #e4eaf2;
+  border-radius: 20px;
+  box-shadow: 0 14px 38px rgba(15,39,64,.07);
+}
+.home-page .category-card:hover,
+.home-page .artisan-card:hover,
+.home-page .process-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 22px 48px rgba(15,39,64,.12);
+}
+.directory-page #directory-hero {
+  background:
+    radial-gradient(circle at 84% 15%,rgba(45,212,191,.18),transparent 27%),
+    linear-gradient(120deg,#07152c 0%,#102d55 58%,#123b59 100%);
+  color:#fff;
+}
+.directory-page #directory-hero .directory-title { color:#fff; letter-spacing:-.045em; }
+.directory-page #directory-hero .directory-description { color:#c4d5e9; }
+.directory-page .directory-search {
+  border:1px solid #e3eaf2;
+  border-radius:18px;
+  box-shadow:0 18px 45px rgba(4,13,32,.14);
+}
+.directory-page .directory-artisan-card {
+  border:1px solid #e4eaf2;
+  border-radius:18px;
+  box-shadow:0 12px 32px rgba(15,39,64,.07);
+  overflow:hidden;
+  transition:transform .22s ease,box-shadow .22s ease;
+}
+.directory-page .directory-artisan-card:hover {
+  transform:translateY(-4px);
+  box-shadow:0 20px 42px rgba(15,39,64,.12);
+}
+.profile-page #artisan-profile { background:#f5f8fc; }
+.profile-page .profile-main-card,
+.profile-page .booking-card {
+  border:1px solid #e3eaf2;
+  border-radius:22px;
+  box-shadow:0 16px 42px rgba(15,39,64,.08);
+}
+.profile-page .profile-title { letter-spacing:-.035em; }
+.gallery-page .business-gallery-heading {
+  padding:clamp(26px,5vw,54px);
+  border-radius:22px;
+  background:
+    radial-gradient(circle at 85% 15%,rgba(45,212,191,.18),transparent 28%),
+    linear-gradient(120deg,#07152c,#123b59);
+  color:#fff;
+  margin-bottom:28px;
+}
+.gallery-page .business-gallery-heading h1,
+.gallery-page .business-gallery-heading .lead { color:#fff; }
+.gallery-page .business-gallery-heading .eyebrow { color:#8ee7dc; }
+.gallery-page .business-gallery-heading #gallery-status { color:#c4d5e9; }
+.privacy-page .page-hero,
+.track-page .page-hero {
+  padding:76px 0 62px;
+  background:
+    radial-gradient(circle at 82% 18%,rgba(45,212,191,.18),transparent 27%),
+    linear-gradient(120deg,#07152c,#123b59);
+}
+.privacy-page .page-hero h1,
+.track-page .page-hero h1 { color:#fff; letter-spacing:-.04em; }
+.privacy-page .page-hero .lead,
+.track-page .page-hero .lead { color:#c4d5e9; }
+.privacy-page .section > .container > .card {
+  border:1px solid #e3eaf2;
+  border-radius:20px;
+  box-shadow:0 14px 40px rgba(15,39,64,.06);
+}
+html[data-theme="dark"] .profile-page #artisan-profile { background:#0a1423; }
+html[data-theme="dark"] .profile-page .profile-main-card,
+html[data-theme="dark"] .profile-page .booking-card,
+html[data-theme="dark"] .privacy-page .section > .container > .card {
+  border-color:#293b54;
+  box-shadow:none;
+}
+@media(max-width:700px) {
+  .home-page .hero { background-position:center; }
+  .privacy-page .page-hero,
+  .track-page .page-hero { padding:54px 0 42px; }
+}
+
+/* Directory cards are rendered dynamically; style their direct card elements consistently. */
+.directory-page .directory-artisan-grid > * {
+  border:1px solid #e4eaf2;
+  border-radius:18px;
+  box-shadow:0 12px 32px rgba(15,39,64,.07);
+  overflow:hidden;
+  transition:transform .22s ease,box-shadow .22s ease;
+}
+.directory-page .directory-artisan-grid > *:hover {
+  transform:translateY(-4px);
+  box-shadow:0 20px 42px rgba(15,39,64,.12);
+}
+/* Give the request tracker the same refined surface as the other public pages. */
+.track-page .track-wrap { max-width:760px; margin:56px auto 76px; }
+.track-page .track-card {
+  border:1px solid #e3eaf2;
+  border-radius:24px;
+  box-shadow:0 22px 60px rgba(15,39,64,.10);
+}
+.track-page .track-card .eyebrow { color:#087f8c; font-weight:700; letter-spacing:.12em; }
+html[data-theme="dark"] .track-page .track-card {
+  border-color:#293b54;
+  box-shadow:0 18px 48px rgba(0,0,0,.22);
+}
+@media(max-width:640px) {
+  .track-page .track-wrap { margin:34px auto 48px; padding-inline:16px; }
+}
