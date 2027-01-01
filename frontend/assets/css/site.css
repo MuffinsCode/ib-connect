@@ -133,3 +133,15 @@ html[data-theme="dark"] .professional-auth-page .card{background:#111c2e;border-
 html[data-theme="dark"] .professional-auth-page .field{color:#dbe5f2}
 html[data-theme="dark"] .professional-auth-page .card>.muted{border-color:#2b3b52}
 html[data-theme="dark"] .professional-auth-page .login-message:not(:empty){background:#3a1d27;color:#fecdd3}
+/* Keep professional registration focused on small screens. */
+@media(max-width:600px){
+  .professional-register-page .register-intro{display:none}
+  .professional-register-page .register-hero{padding:34px 0 24px}
+  .professional-register-page .register-hero h1{font-size:clamp(1.8rem,8vw,2.35rem);line-height:1.12;margin:10px 0}
+  .professional-register-page .register-hero .lead{font-size:.92rem;line-height:1.55;margin:0;max-width:34rem}
+  .professional-register-page .register-section{padding-top:20px}
+  .professional-register-page .register-form-heading{padding-bottom:18px}
+  .professional-register-page .register-form{padding-top:19px}
+  .professional-register-page .register-fieldset{padding-bottom:2px}
+  .professional-register-page .register-upload-intro{font-size:.82rem;line-height:1.5}
+}
