@@ -2261,3 +2261,19 @@ html[data-theme="dark"] .professional-dashboard-page .dashboard-request-status.d
   opacity: 1 !important;
   text-shadow: none !important;
 }
+
+/* Registration badges need their own contrast inside dark form cards. */
+html[data-theme="dark"] .professional-register-page .register-optional {
+  color: #cbd5e1 !important;
+  background: #26364b !important;
+  border: 1px solid #40536c;
+}
+html[data-theme="dark"] .professional-register-page .register-fieldset legend span {
+  color: #bfdbfe !important;
+  background: #1b3554 !important;
+  border: 1px solid #315783;
+}
+html[data-theme="dark"] .professional-register-page .register-step {
+  color: #bfdbfe !important;
+  -webkit-text-fill-color: #bfdbfe !important;
+}
