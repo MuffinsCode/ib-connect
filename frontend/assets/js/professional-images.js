@@ -1,5 +1,5 @@
 import { onAuthStateChanged } from "firebase/auth";
-import { doc, onSnapshot, updateDoc, serverTimestamp } from "firebase/firestore";
+import { doc, onSnapshot } from "firebase/firestore";
 import { auth, db } from "./firebase.js";
 
 const CLOUD_NAME = "kqwy7v2f";
@@ -101,16 +101,28 @@ function renderImages() {
 async function saveImageFields(fields) {
   if (!currentUser) throw new Error("Your session has expired. Please sign in again.");
   const nextImages = { ...images, ...fields };
-  await updateDoc(doc(db, "professionals", currentUser.uid), {
-    profileImage: nextImages.profileImage || null,
-    coverImage: nextImages.coverImage || null,
-    galleryImages: nextImages.galleryImages || [],
-    updatedAt: serverTimestamp()
+  const idToken = await currentUser.getIdToken();
+  const response = await fetch("/api/save-professional-images", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${idToken}`
+    },
+    body: JSON.stringify({
+      profileImage: nextImages.profileImage || null,
+      coverImage: nextImages.coverImage || null,
+      galleryImages: nextImages.galleryImages || []
+    })
   });
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok || !result.saved) {
+    const error = new Error(result.error || "We couldn't save your images. Please try again.");
+    if (response.status === 403) error.code = "permission-denied";
+    throw error;
+  }
   images = nextImages;
   renderImages();
 }
-
 async function uploadToCloudinary(file) {
   const data = new FormData();
   data.append("file", file);
@@ -152,7 +164,7 @@ async function handleSingleUpload(input, field, label) {
     return;
   }
   await withBusy(async () => {
-    feedback("Uploading " + label.toLowerCase() + "…");
+    feedback("Uploading " + label.toLowerCase() + "â€¦");
     const uploaded = await uploadToCloudinary(file);
     await saveImageFields({ [field]: uploaded });
     feedback(label + " uploaded and synced to your IB Connect account.", "is-success");
@@ -177,12 +189,12 @@ galleryInput?.addEventListener("change", async () => {
     return;
   }
   await withBusy(async () => {
-    feedback("Uploading " + files.length + " selected photo(s)…");
+    feedback("Uploading " + files.length + " selected photo(s)â€¦");
     let completed = 0;
     const uploaded = await Promise.all(files.map(async (file) => {
       const image = await uploadToCloudinary(file);
       completed += 1;
-      feedback("Uploaded " + completed + " of " + files.length + " photos. Saving your gallery…");
+      feedback("Uploaded " + completed + " of " + files.length + " photos. Saving your galleryâ€¦");
       return image;
     }));
     await saveImageFields({ galleryImages: [...images.galleryImages, ...uploaded] });
@@ -216,7 +228,7 @@ document.addEventListener("click", async (event) => {
   if (!window.confirm("Permanently delete this image from Cloudinary and remove it from your IB Connect profile? This cannot be undone.")) return;
 
   await withBusy(async () => {
-    feedback("Permanently deleting image…");
+    feedback("Permanently deleting imageâ€¦");
     await deleteImageOnServer(publicId, slot);
     if (slot === "galleryImages") {
       images.galleryImages = images.galleryImages.filter(image => image.publicId !== publicId);
@@ -234,7 +246,7 @@ onAuthStateChanged(auth, (user) => {
   renderImages();
   if (!user) return;
 
-  feedback("Syncing your saved business images…");
+  feedback("Syncing your saved business imagesâ€¦");
   stopImagesListener = onSnapshot(
     doc(db, "professionals", user.uid),
     (snapshot) => {
