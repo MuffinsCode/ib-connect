@@ -26,7 +26,7 @@ export default async function handler(req, res) {
     return send(res, 405, { error: "Method not allowed." });
   }
 
-  const token = String(req.headers.authorization || "").match(/^Bearer\\s+(.+)$/i)?.[1];
+  const token = String(req.headers.authorization || "").match(/^Bearer\s+(.+)$/i)?.[1];
   if (!token) return send(res, 401, { error: "Please sign in again." });
 
   try {
