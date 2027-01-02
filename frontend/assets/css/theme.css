@@ -2303,3 +2303,8 @@ html[data-theme="dark"] .professional-register-page .register-field input[type="
   color: #bfdbfe !important;
   border: 1px solid #365477 !important;
 }
+
+/* Keep saved gallery previews visible and stable while image files load. */
+.professional-dashboard-page .dashboard-gallery-item img { display:block; min-height:105px; background:#e2e8f0; object-fit:cover; }
+.professional-dashboard-page .dashboard-gallery-item img.image-load-failed { object-fit:contain; padding:12px; color:#64748b; background:#e2e8f0; }
+html[data-theme="dark"] .professional-dashboard-page .dashboard-gallery-item img { background:#1b2a40; border-color:#40536c; }

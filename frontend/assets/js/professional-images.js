@@ -39,8 +39,12 @@ function imageElement(record, alt) {
   const img = document.createElement("img");
   img.src = record.url;
   img.alt = alt;
-  img.loading = "lazy";
+  img.loading = "eager";
   img.referrerPolicy = "no-referrer";
+  img.addEventListener("error", () => {
+    img.classList.add("image-load-failed");
+    img.alt = "Image preview unavailable";
+  }, { once: true });
   return img;
 }
 
@@ -173,13 +177,16 @@ galleryInput?.addEventListener("change", async () => {
     return;
   }
   await withBusy(async () => {
-    const uploaded = [];
-    for (let index = 0; index < files.length; index++) {
-      feedback(`Uploading gallery image ${index + 1} of ${files.length}…`);
-      uploaded.push(await uploadToCloudinary(files[index]));
-    }
+    feedback("Uploading " + files.length + " selected photo(s)…");
+    let completed = 0;
+    const uploaded = await Promise.all(files.map(async (file) => {
+      const image = await uploadToCloudinary(file);
+      completed += 1;
+      feedback("Uploaded " + completed + " of " + files.length + " photos. Saving your gallery…");
+      return image;
+    }));
     await saveImageFields({ galleryImages: [...images.galleryImages, ...uploaded] });
-    feedback(`${uploaded.length} gallery image(s) uploaded and synced to your account.`, "is-success");
+    feedback(uploaded.length + " photo(s) added to your gallery.", "is-success");
   });
 });
 
@@ -242,7 +249,6 @@ onAuthStateChanged(auth, (user) => {
         galleryImages: Array.isArray(data.galleryImages) ? data.galleryImages.slice(0, MAX_GALLERY) : []
       };
       renderImages();
-      if (!busy) feedback("Your saved images are synced with this account.", "is-success");
     },
     (error) => {
       console.error("Could not sync saved business images:", error);
