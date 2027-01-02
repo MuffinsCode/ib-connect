@@ -29,7 +29,7 @@ service cloud.firestore {
               && image.keys().hasAll(['url', 'publicId'])
               && image.url is string
               && image.url.size() <= 1000
-              && image.url.matches('^https://res\\.cloudinary\\.com/kqwy7v2f/image/upload/.+')
+              && image.url.matches('^https://res[.]cloudinary[.]com/kqwy7v2f/image/upload/.+')
               && image.publicId is string
               && image.publicId.size() >= 1
               && image.publicId.size() <= 255);
