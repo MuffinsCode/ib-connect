@@ -164,7 +164,7 @@ async function handleSingleUpload(input, field, label) {
     return;
   }
   await withBusy(async () => {
-    feedback("Uploading " + label.toLowerCase() + "â€¦");
+    feedback("Uploading " + label.toLowerCase() + "...");
     const uploaded = await uploadToCloudinary(file);
     await saveImageFields({ [field]: uploaded });
     feedback(label + " uploaded and synced to your IB Connect account.", "is-success");
@@ -189,16 +189,16 @@ galleryInput?.addEventListener("change", async () => {
     return;
   }
   await withBusy(async () => {
-    feedback("Uploading " + files.length + " selected photo(s)â€¦");
+    feedback(`Uploading ${files.length} selected ${files.length === 1 ? "photo" : "photos"}...`);
     let completed = 0;
     const uploaded = await Promise.all(files.map(async (file) => {
       const image = await uploadToCloudinary(file);
       completed += 1;
-      feedback("Uploaded " + completed + " of " + files.length + " photos. Saving your galleryâ€¦");
+      feedback("Uploaded " + completed + " of " + files.length + " photos. Saving your gallery...");
       return image;
     }));
     await saveImageFields({ galleryImages: [...images.galleryImages, ...uploaded] });
-    feedback(uploaded.length + " photo(s) added to your gallery.", "is-success");
+    feedback(`${uploaded.length} ${uploaded.length === 1 ? "photo" : "photos"} added to your gallery.`, "is-success");
   });
 });
 
@@ -228,7 +228,7 @@ document.addEventListener("click", async (event) => {
   if (!window.confirm("Permanently delete this image from Cloudinary and remove it from your IB Connect profile? This cannot be undone.")) return;
 
   await withBusy(async () => {
-    feedback("Permanently deleting imageâ€¦");
+    feedback("Permanently deleting image...");
     await deleteImageOnServer(publicId, slot);
     if (slot === "galleryImages") {
       images.galleryImages = images.galleryImages.filter(image => image.publicId !== publicId);
@@ -246,7 +246,7 @@ onAuthStateChanged(auth, (user) => {
   renderImages();
   if (!user) return;
 
-  feedback("Syncing your saved business imagesâ€¦");
+  feedback("Syncing your saved business images...");
   stopImagesListener = onSnapshot(
     doc(db, "professionals", user.uid),
     (snapshot) => {
